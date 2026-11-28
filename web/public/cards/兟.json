@@ -42,12 +42,16 @@
   },
   {
    "key": "cankao",
-   "label": "參證字形（先）",
+   "label": "參證字形（先、兂）",
    "text": "",
    "cimgs": [
     {
      "f": "兟/cankao/01.png",
      "cap": "先"
+    },
+    {
+     "f": "兟/cankao/02.png",
+     "cap": "兂"
     }
    ]
   },
