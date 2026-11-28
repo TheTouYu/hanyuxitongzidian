@@ -14,7 +14,7 @@
   "num": 597,
   "name": "用"
  },
- "level": 2,
+ "level": 4,
  "sections": [
   {
    "key": "benyi",
@@ -127,5 +127,11 @@
    "caption": ""
   }
  ],
- "parent": "用"
+ "parent": "康",
+ "rootChain": [
+  "用",
+  "庚",
+  "康",
+  "繭"
+ ]
 }
