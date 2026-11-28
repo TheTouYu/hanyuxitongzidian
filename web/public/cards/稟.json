@@ -9,7 +9,7 @@
   "num": 592,
   "name": "冬"
  },
- "level": 2,
+ "level": 3,
  "sections": [
   {
    "key": "benyi",
@@ -171,5 +171,10 @@
    ]
   }
  ],
- "parent": "冬"
+ "parent": "㐭",
+ "rootChain": [
+  "冬",
+  "㐭",
+  "稟"
+ ]
 }
