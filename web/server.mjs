@@ -44,8 +44,9 @@ function renderCard(ch){
   let _gN=0;
   try { const gi=glyphInfo(d.char); if (gi && gi.files && gi.files.length){ h+='<div class="gs">'+gi.files.map((u)=>'<figure><img src="'+u+'?v='+Date.now()+'" alt="字形'+(++_gN)+'"><figcaption>'+String(_gN).padStart(2,'0')+'</figcaption></figure>').join('')+'</div>'; } } catch(e){}
   let _photosH='';
+  // extra.files 可选：只借该字字形序列的一个子集；省略则取全序列。
   try { const ex=((loadGlyphIndex().chars||{})[d.char]||{}).extra||[];
-    for (const e of ex){ const g2=glyphInfo(e.char); if(!g2 || !g2.files || !g2.files.length) continue;
+    for (const e of ex){ const g2=glyphInfo(e.char, e.files); if(!g2 || !g2.files || !g2.files.length) continue;
       h+='<p><b><a class="al" href="/card/'+encodeURIComponent(e.char)+'">'+escH(e.label||e.char)+'</a></b></p><div class="gs">'+g2.files.map((u,i)=>'<figure><img src="'+u+'?v='+Date.now()+'" alt="字形'+(++_gN)+'"><figcaption>'+String(_gN).padStart(2,'0')+'</figcaption></figure>').join('')+'</div>'; }
   } catch(e){}
   try { const gi2=glyphInfo(d.char); const ps=(gi2&&gi2.photos)||[]; if (ps.length){ _photosH='<h3>插图</h3><div class="gs">'+ps.map(p=>{const f=(typeof p==='string')?p:(p.file||p.name||'');const cap=(typeof p==='object'&&p.caption)?p.caption:'';return '<figure><img src="'+escH((String(f).startsWith('/')?f:('/glyphs/photos/'+encodeURIComponent(d.char)+'/'+encodeURIComponent(f)))+'?v=20261127d')+'" alt="'+escH(cap||'插图')+'" style="'+(ps.length===1?'max-width:100%;height:auto':'height:170px')+'"><figcaption>'+escH(cap||'')+'</figcaption></figure>';}).join('')+'</div>'; } } catch(e){}
@@ -402,7 +403,7 @@ function familyInfo(ch) {
   });
 }
 
-function glyphInfo(ch) {
+function glyphInfo(ch, only) {
   const idx = loadGlyphIndex();
   let key = ch;
   let e = idx.chars && idx.chars[key];
@@ -415,7 +416,8 @@ function glyphInfo(ch) {
       ph = (idx.photos && idx.photos[alt]) || [];
     }
   }
-  const files = (e && Array.isArray(e.files) ? e.files : []).map((f) => '/glyphs/' + (String(f).includes('/') ? String(f) : key + '/' + String(f)).split('/').map(encodeURIComponent).join('/'));
+  const src = (Array.isArray(only) && only.length) ? only : (e && Array.isArray(e.files) ? e.files : []);
+  const files = src.map((f) => '/glyphs/' + (String(f).includes('/') ? String(f) : key + '/' + String(f)).split('/').map(encodeURIComponent).join('/'));
   const photos = photoList(ph);
   if (!files.length && !photos.length) return null;
   return {

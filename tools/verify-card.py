@@ -624,7 +624,8 @@ def check_page(card, ch, base):
     for e in (g.get("extra") or []):
         c2 = e.get("char") if isinstance(e, dict) else e
         g2 = GLYPH_INDEX.get("chars", {}).get(c2) or {}
-        exp += len(g2.get("files") or [])
+        sub = e.get("files") if isinstance(e, dict) else None
+        exp += len(sub) if sub else len(g2.get("files") or [])
     for s in sections(card):
         exp += len(s.get("cimgs") or [])
     if figs != exp:
