@@ -115,6 +115,7 @@ function renderCard(ch){
       }
       if(cur!==null) h+='</p>';
     }
+    if (s.links && s.links.length) h+='<p>'+s.links.map(l=>'<a class="jl" href="/card/'+encodeURIComponent(l.ch)+'">'+escH(l.label||l.ch)+'</a>').join(' · ')+'</p>';
   }
   h+=_photosH;
   return h;
