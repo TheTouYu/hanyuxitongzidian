@@ -2,8 +2,8 @@
  "char": "慮",
  "head": "慮（虑）",
  "pinyin": "lǜ",
- "level": 3,
- "parent": "盧",
+ "level": 2,
+ "parent": "虍",
  "bus": {
   "num": 48,
   "name": "虎"
@@ -191,6 +191,9 @@
   "𧆣",
   "𧆨"
  ],
- "grade": "三级字根",
- "rootLevel": 3
+ "grade": "二级字根",
+ "rootChain": [
+  "虍",
+  "慮"
+ ]
 }
