@@ -2,8 +2,8 @@
  "char": "旡",
  "head": "旡（㒫𠘸𠑶𨀶）",
  "pinyin": "jì",
- "level": 2,
- "parent": "欠",
+ "level": 1,
+ "parent": null,
  "bus": {
   "num": 5,
   "name": "欠"
@@ -158,9 +158,5 @@
     }
    ]
   }
- ],
- "rootChain": [
-  "欠",
-  "旡"
  ]
 }
