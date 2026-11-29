@@ -30,7 +30,7 @@
   "num": 41,
   "name": "戈"
  },
- "level": 2,
+ "level": 3,
  "sections": [
   {
    "key": "benyi",
@@ -227,7 +227,7 @@
    ]
   }
  ],
- "parent": "戈",
+ "parent": "或",
  "photos": [
   {
    "file": "01.png",
@@ -240,6 +240,7 @@
  ],
  "rootChain": [
   "戈",
+  "或",
   "國"
  ]
 }
