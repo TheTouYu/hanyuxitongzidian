@@ -29,6 +29,38 @@ function ext(s){
   }
   return out;
 }
+// 章卡「音系表」的卷/部目跳转：部号 → 部头卡
+// （先取与部目同名的卡，其次该部唯一的一级字根，再退到括注里含该部名者）
+let buHeadCache = { at: 0, byNo: null };
+function buHeadByNo() {
+  if (buHeadCache.byNo && Date.now() - buHeadCache.at < 300_000) return buHeadCache.byNo;
+  const byNo = {};
+  try {
+    const idx = JSON.parse(readFileSync(join(CARDDIR, 'index.json'), 'utf8'));
+    const items = Array.isArray(idx) ? idx : (idx.items || []);
+    for (const it of items) {
+      if (!it || !it.b || !it.c) continue;
+      const k = String(it.b);
+      (byNo[k] = byNo[k] || []).push({ c: String(it.c), lv: it.lv, h: String(it.h || '') });
+    }
+  } catch (e) { log('部号索引读取失败:', e.message); }
+  buHeadCache = { at: Date.now(), byNo };
+  return byNo;
+}
+function buLinkTarget(no, name) {
+  const list = buHeadByNo()[String(no)] || [];
+  let hit = list.find((x) => x.c === name);
+  if (!hit) {
+    const lv1 = list.filter((x) => x.lv === 1);
+    if (lv1.length === 1) hit = lv1[0];
+  }
+  if (!hit && name) hit = list.find((x) => x.h.indexOf(name) >= 0);
+  return hit ? hit.c : '';
+}
+function cardAnchor(ch, inner) {
+  return existsSync(join(CARDDIR, ch + '.json')) ? '<a href="/card/' + encodeURIComponent(ch) + '">' + inner + '</a>' : inner;
+}
+
 function renderCard(ch){
   const fp=join(CARDDIR, ch+'.json');
   if (!existsSync(fp)) return null;
@@ -70,7 +102,11 @@ function renderCard(ch){
     h+="<p><b>"+ext(s.label||"")+"</b> "+((s.gimgs||[]).map(f=>"<img class=\"cim\" src=\"/glyphs/"+String(f).split("/").map(encodeURIComponent).join("/")+"\" style=\"height:2.2em;margin:0 6px 0 2px\">").join(""))+"</p>";
   }
   for (const s of (d.sections||[])){ if (s.key==="ziatt") continue;
-    if (s.label==='所属卷'){ h+='<h3>所属卷</h3><p>'+(((s.links&&s.links.length?s.links:(d.links||[]))).map(l=>'<a class="jl" href="/card/'+encodeURIComponent(l.ch)+'">'+escH(l.label||l.ch)+'</a>').join(' · '))+'</p>'; continue; }
+    if (s.label==='所属卷'){
+      // 章（level 0）统辖数卷，不隶属任何一卷——即便旧数据带了这一栏也不显示
+      if (d.level === 0) continue;
+      h+='<h3>所属卷</h3><p>'+(((s.links&&s.links.length?s.links:(d.links||[]))).map(l=>'<a class="jl" href="/card/'+encodeURIComponent(l.ch)+'">'+escH(l.label||l.ch)+'</a>').join(' · '))+'</p>'; continue;
+    }
     h+='<h3>'+escH(s.label||s.key)+'</h3>';
     if (s.key==='erji' && s.links && s.links.length){
       h+='<p>'+s.links.map(l=>'<a class="jl" href="/card/'+encodeURIComponent(l.ch)+'">'+escH(l.label||l.ch)+'</a>').join(' · ')+'</p>';
@@ -97,12 +133,32 @@ function renderCard(ch){
         if (g.title && !_ph) h+='<p><b>'+escH(g.no||'')+ext(g.title)+'</b></p>';
         if (g.note) h+='<p style="color:#666">'+ext(g.note)+'</p>';
         const head=(String(g.title||'').indexOf('部目')>=0)?['部目','字根','中心义','字族']:(g.header||['字','读音','类属','取义落点']);
+        // 章卡的音系表只有「卷 / 部目」两栏：卷名跳到卷卡，每个「N.某部」跳到该部部头卡
+        const isChapterTable = String(head[0])==='卷' && String(head[1]||'').indexOf('部目')>=0;
         h+='<table><tr>'+head.map(t=>'<th>'+escH(t)+'</th>').join('')+'</tr>';
-        for (const r of (g.rows||[])) h+='<tr>'+r.map((x,i)=>{
-          let cell=ext(x);
-          try { if (i===0 && String(head[0])==='部目'){ const m=/^(.+?)部$/.exec(String(x||'').trim()); if(m && existsSync(join(CARDDIR,m[1]+'.json'))) cell='<a href="/card/'+encodeURIComponent(m[1])+'">'+cell+'</a>'; } } catch(e){}
-          return '<td>'+cell+'</td>';
-        }).join('')+'</tr>';
+        for (const r of (g.rows||[])){
+          const tds=[];
+          for (let i=0;i<head.length;i++){
+            const x=(r && r[i]!=null)?r[i]:'';
+            let cell=ext(x);
+            if (isChapterTable && i===0 && x){
+              cell=cardAnchor(String(x).trim(), cell);
+            } else if (isChapterTable && i===1 && x){
+              cell=String(x).split('、').map(seg=>{
+                const s2=seg.trim();
+                const m=/^(\d+)\.(.+?)部$/.exec(s2);
+                if (!m) return ext(seg);
+                const t=buLinkTarget(m[1], m[2]);
+                return t ? '<a href="/card/'+encodeURIComponent(t)+'">'+ext(s2)+'</a>' : ext(s2);
+              }).join('、');
+            } else if (i===0 && String(head[0])==='部目'){
+              const m=/^(.+?)部$/.exec(String(x||'').trim());
+              if (m) cell=cardAnchor(m[1], cell);
+            }
+            tds.push('<td>'+cell+'</td>');
+          }
+          h+='<tr>'+tds.join('')+'</tr>';
+        }
         h+='</table>';
       }
     } else if (s.cimgs) { h+='<div class="gsbar"><button class="gsnav gsl" aria-label="左翻" onclick="var s=this.parentNode.querySelector(\'.gs\');s.scrollBy({left:-260,behavior:\'smooth\'})">‹</button><div class="gs">'+s.cimgs.map(f=>{const o=(typeof f==='string')?{f:f}:(f||{});const src='/glyphs/'+String(o.f||'').split('/').map(encodeURIComponent).join('/');return '<figure><img src="'+src+'" alt="'+escH(o.cap||'参证')+'" style="height:88px"><figcaption>'+escH(o.cap||'')+'</figcaption></figure>';}).join('')+'<button class="gsnav gsr" aria-label="右翻" onclick="var s=this.parentNode.querySelector(\'.gs\');s.scrollBy({left:260,behavior:\'smooth\'})">›</button></div>'; } else if (Array.isArray(s.paras) && s.paras.length) { h+=s.paras.map(pp=>{ const parts=[]; let tx=String(pp).replace(/\{\{([^}]+)\}\}/g,(m,f)=>{parts.push(((s.gdir||'')+'/'+f)); return '\u0002'+(parts.length-1)+'\u0003';}); tx=ext(tx); tx=tx.replace(/\u0002(\d+)\u0003/g,(m,i)=>'<img class="cim" src="/glyphs/'+String(parts[+i]).split('/').map(encodeURIComponent).join('/')+'?v=20261127d">'); return '<p>'+tx+'</p>'; }).join(''); } else if (s.text) { const parts=[]; let tx=String(s.text).replace(/\{\{([^}]+)\}\}/g,(m,f)=>{parts.push(((s.gdir||'')+'/'+f)); return '\u0002'+(parts.length-1)+'\u0003';}); tx=ext(tx); tx=tx.replace(/\u0002(\d+)\u0003/g,(m,i)=>'<img class="cim" src="/glyphs/'+String(parts[+i]).split('/').map(encodeURIComponent).join('/')+'?v=20261127d">'); h+='<p>'+tx+'</p>'; }
