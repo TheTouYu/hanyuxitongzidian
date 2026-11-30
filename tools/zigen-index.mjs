@@ -84,7 +84,7 @@ const out = {
   source: 'knowledge/hanzi-origin/mulu.md',
   generated: new Date().toISOString(),
   total: nums.length,
-  expected: 608, // 609 部中第223部原书目录即缺
+  expected: 609, // 原文目录缺第223部，本库据卷四十「五部」二级字根「互」补设为223互部
   missing,
   unnamed,
   chapters,
@@ -94,10 +94,10 @@ const out = {
 
 // 完整性自检：部数、章数、卷数、部号连续
 const problems = [];
-if (nums.length !== 608) problems.push(`部数 ${nums.length} ≠ 608`);
+if (nums.length !== 609) problems.push(`部数 ${nums.length} ≠ 609`);
 if (juan.length !== 100) problems.push(`卷数 ${juan.length} ≠ 100`);
 if (chapters.length !== 12) problems.push(`章数 ${chapters.length} ≠ 12`);
-if (missing.join(',') !== '223') problems.push(`缺部号 ${missing.join(',')}`);
+if (missing.length) problems.push(`缺部号 ${missing.join(',')}`);
 
 if (process.argv.includes('--check')) {
   console.log(JSON.stringify({ total: out.total, juan: juan.length, chapters: chapters.length, missing, problems }, null, 2));
