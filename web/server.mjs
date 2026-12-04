@@ -58,7 +58,15 @@ function buLinkTarget(no, name) {
   return hit ? hit.c : '';
 }
 function cardAnchor(ch, inner) {
-  return existsSync(join(CARDDIR, ch + '.json')) ? '<a href="/card/' + encodeURIComponent(ch) + '">' + inner + '</a>' : inner;
+  // 卡文件名与字头/部名不一致时（如 曾部→曽.json、危部→厃.json），按 alias-index 再找一次
+  let t = String(ch == null ? '' : ch).trim();
+  if (!t) return inner;
+  if (!existsSync(join(CARDDIR, t + '.json'))) {
+    const a = aliasOf(t);
+    if (!a || !existsSync(join(CARDDIR, a + '.json'))) return inner;
+    t = a;
+  }
+  return '<a href="/card/' + encodeURIComponent(t) + '">' + inner + '</a>';
 }
 
 function renderCard(ch){
