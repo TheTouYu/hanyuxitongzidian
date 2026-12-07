@@ -14,6 +14,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif SC",
 header{padding:18px 22px 10px;border-bottom:1px solid var(--line);background:linear-gradient(#fffdf8,#fbf7f0)}
 h1{margin:0;font-size:20px;letter-spacing:.08em}
 .sub{color:var(--mut);font-size:13px;margin-top:4px}
+.top{display:flex;align-items:center;gap:16px}
+.toptxt{min-width:0;flex:1}
+.aboutlink{flex:0 0 auto;display:flex;align-items:center;gap:9px;text-decoration:none;color:#8a5a2b}
+.aboutlink img{display:block;border-radius:2px;border:1px solid #e3d9c8;box-shadow:0 2px 6px rgba(60,40,20,.18)}
+.aboutlink:hover .abouttip{text-decoration:underline}
+.abouttip{font-size:12.5px;line-height:1.4;letter-spacing:.04em}
+.aboutdim{color:#a2927d}
 .wrap{display:grid;grid-template-columns:320px 1fr;gap:0;height:calc(100vh - 74px)}
 aside{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 .search{padding:12px}
@@ -96,6 +103,11 @@ main{overflow:auto;padding:20px 26px}
 @media (max-width: 480px){
   .sub{display:none}
 }
+/* 窄屏页头改为两列，只留书影；标题区不再被长句挤出版面 */
+@media (max-width: 600px){
+  .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+  .abouttip{display:none}
+}
 </style>
 </head>
 <body>
@@ -103,14 +115,14 @@ main{overflow:auto;padding:20px 26px}
 window.addEventListener('error',function(e){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;right:0;background:#b00020;color:#fff;padding:8px 10px;font:13px/1.5 ui-monospace,Menlo,monospace;z-index:99999';d.textContent='[页面出错] '+(e.message||'')+' @ '+(e.filename||'')+':'+(e.lineno||'');document.body.appendChild(d);});
 window.addEventListener('unhandledrejection',function(e){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;right:0;background:#8a5a00;color:#fff;padding:8px 10px;font:13px/1.5 ui-monospace,monospace;z-index:99999';d.textContent='[异步出错] '+(e.reason&&(e.reason.message||e.reason)||'');document.body.appendChild(d);});
 </script>
-<header style="display:flex;align-items:center;gap:16px">
-  <div style="min-width:0;flex:1">
+<header class="top">
+  <div class="toptxt">
     <h1>系统汉语字典</h1>
     <div class="sub">按字、拼音或卡片正文检索；点左侧结果看五步卡。数据来自李银《系统汉语》（ISBN 978-7-5126-6003-8）。</div>
   </div>
-  <a href="/about" title="关于本书《系统汉语》" style="flex:0 0 auto;display:flex;align-items:center;gap:9px;text-decoration:none;color:#8a5a2b">
-    <img src="/img/cover.jpg" alt="《系统汉语》封面" width="43" height="58" style="display:block;border-radius:2px;border:1px solid #e3d9c8;box-shadow:0 2px 6px rgba(60,40,20,.18)">
-    <span style="font-size:12.5px;line-height:1.4;letter-spacing:.04em">关于本书<br><span style="color:#a2927d">书影 · 点评 · 作者</span></span>
+  <a class="aboutlink" href="/about" title="关于本书《系统汉语》">
+    <img src="/img/cover.jpg" alt="《系统汉语》封面" width="43" height="58">
+    <span class="abouttip">关于本书<br><span class="aboutdim">书影 · 点评 · 作者</span></span>
   </a>
 </header>
 <div class="wrap">
