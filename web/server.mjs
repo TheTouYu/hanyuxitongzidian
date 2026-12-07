@@ -9,6 +9,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, extname, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
+import zlib from 'node:zlib';
 import { Shop, TIERS, TRIAL_LIMIT, DAILY_CAP, readCookie } from './member.mjs';
 
 const WEB = fileURLToPath(new URL('.', import.meta.url));
@@ -69,19 +70,102 @@ function cardAnchor(ch, inner) {
   return '<a href="/card/' + encodeURIComponent(t) + '">' + inner + '</a>';
 }
 
-function renderCard(ch){
+// ---- SEO：标题 / 摘要 / 规范链接 / 结构化数据 / 面包屑 ----
+const SITE = (process.env.SITE_URL || '').replace(/\/+$/, '');
+
+function originOf(req) {
+  if (SITE) return SITE;
+  const host = (req && req.headers && req.headers.host) || '127.0.0.1:8088';
+  return /^(localhost|127\.)/.test(host) ? 'http://' + host : 'https://' + host;
+}
+
+function plainTextOf(d) {
+  const parts = [];
+  for (const s of d.sections || []) {
+    if (s.text) parts.push(String(s.text));
+    for (const sub of s.subs || []) for (const p of sub.paras || []) parts.push(String(p));
+    for (const g of s.groups || []) for (const r of g.rows || []) parts.push((r || []).join(' '));
+  }
+  return parts.join(' ').replace(/\{\{[^}]+\}\}/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function clipText(s, n = 140) {
+  const t = String(s || '');
+  if (t.length <= n) return t;
+  const cut = t.slice(0, n);
+  const i = Math.max(cut.lastIndexOf('。'), cut.lastIndexOf('！'), cut.lastIndexOf('？'), cut.lastIndexOf('；'));
+  return i >= 60 ? cut.slice(0, i + 1) : cut + '…';
+}
+
+function cardSeo(ch, d, origin) {
+  const raw = String(d.char || ch);
+  const head = String(d.head || raw);
+  const py = String(d.pinyin || '').trim();
+  const body = plainTextOf(d);
+  let title, desc, type = 'DefinedTerm';
+  if (/^第.+章/.test(raw)) {
+    title = head + '｜系统汉字 · 章目录';
+    desc = clipText(body) || head + '：系统汉字章目录，按卷查部、按部查字。';
+    type = 'CollectionPage';
+  } else if (/^卷/.test(raw)) {
+    title = head + (py ? '（' + py + '）' : '') + '｜系统汉字 · 卷目录';
+    desc = clipText(body) || head + '：系统汉字卷目录，收录该卷各部与字族。';
+    type = 'CollectionPage';
+  } else {
+    title = head + (py ? '（' + py + '）' : '') + '的本义、字形与字族｜系统汉字';
+    desc = clipText(body) || head + '：字形、字根、本义、转义与字族，逐条标注出处。';
+  }
+  const canonical = origin + '/card/' + encodeURIComponent(ch);
+  const jsonld = { '@context': 'https://schema.org', '@type': type, name: head, description: desc, url: canonical, citation: '李银《系统汉语》ISBN 978-7-5126-6003-8' };
+  if (type === 'DefinedTerm') jsonld.inDefinedTermSet = { '@type': 'DefinedTermSet', name: '系统汉字', url: origin + '/' };
+  return { title, desc, canonical, jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c') };
+}
+
+function breadcrumbOf(ch, d) {
+  const raw = String(d.char || ch);
+  const parts = ['<a href="/">系统汉字</a>', '<a href="/zibiao">目录</a>'];
+  try {
+    if (!/^第.+章/.test(raw) && !/^卷/.test(raw)) {
+      const z = loadZigenIndex();
+      const b0 = Array.isArray(d.bus) ? d.bus[0] : d.bus;
+      if (b0 && b0.name) {
+        const name = String(b0.name).replace(/部$/, '');
+        const info = z.byName && z.byName[name];
+        if (info) {
+          const j = (z.juan || [])[info.juanNo - 1];
+          if (j) {
+            const jc = '卷' + juanCn(j.no) + j.name;
+            parts.push('<a href="/card/' + encodeURIComponent(jc) + '">卷' + juanCn(j.no) + '　' + escH(j.name) + '</a>');
+          }
+          parts.push('<a href="/card/' + encodeURIComponent(name) + '">' + escH(name) + '部</a>');
+        }
+      }
+      parts.push(escH(String(d.head || raw)));
+    }
+  } catch (e) {}
+  return '<nav class="bc">' + parts.join(' › ') + '</nav>';
+}
+
+function renderCard(ch, req){
   const fp=join(CARDDIR, ch+'.json');
   if (!existsSync(fp)) return null;
   const d=JSON.parse(readFileSync(fp,'utf8'));
-  let h='<!doctype html><meta charset="utf-8"><title>'+escH(d.head||d.char)+'</title>';
+  const _origin = originOf(req);
+  const _seo = cardSeo(ch, d, _origin);
+  let h='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escH(_seo.title)+'</title>';
+  h+='<meta name="description" content="'+escH(_seo.desc)+'"><link rel="canonical" href="'+escH(_seo.canonical)+'">';
+  h+='<meta property="og:type" content="article"><meta property="og:site_name" content="系统汉字"><meta property="og:title" content="'+escH(_seo.title)+'"><meta property="og:description" content="'+escH(_seo.desc)+'"><meta property="og:url" content="'+escH(_seo.canonical)+'">';
+  h+='<script type="application/ld+json">'+_seo.jsonld+'</script>';
+  h+='<style>.bc{font-size:13px;color:#8a8a8a;margin:0 0 10px;line-height:1.9}.bc a{color:#8a5a2b;text-decoration:none;border-bottom:1px dashed #d8b48a}.bc a:hover{border-bottom-style:solid}</style>';
+
   h+='<style>.jl{color:inherit;text-decoration:none;border-bottom:1px dashed #c9b79a}.al{color:#8a5a2b;text-decoration:none;border-bottom:1px dashed #d8b48a}body{font:16px/1.85 "Microsoft YaHei",sans-serif;max-width:1000px;margin:22px auto;padding:0 18px;color:#222}h2{font-size:40px;margin:0 0 4px}h3{color:#a33;margin:24px 0 6px;font-size:19px}h4.sub{color:#8a5a2b;margin:14px 0 2px;font-size:16px}table{border-collapse:collapse;width:100%;margin:6px 0 12px}td,th{border:1px solid #dcdcdc;padding:7px 9px;vertical-align:top;font-size:15px}th{background:#f3ece0;text-align:left}.cch{height:1.05em;vertical-align:-0.12em}'+
-  '<style>.cim{height:2.1em;vertical-align:-0.45em;margin:0 2px}.ciw{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.ciw{align-items:flex-end}.ciw .cibw{display:inline-block;text-align:center;margin:2px 4px 8px 0}.ciw .ciblab{display:inline-block;color:#8a6d3b;font-size:15px;margin:0 14px 26px 2px}.ciw img{height:104px;border:1px solid #e7e0d2;border-radius:6px;background:#fff}.gs{display:flex;gap:10px;overflow-x:auto;padding:6px 0 10px}.gs figure{margin:0;text-align:center}.gs img{height:110px;border:1px solid #e7e0d2;border-radius:6px;background:#fff}.gsbar{position:relative}.gsbar .gs{padding:6px 34px}.gsnav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:28px;height:60px;border:1px solid #e0d8c8;border-radius:6px;background:rgba(255,252,245,.92);color:#8a6d3b;font-size:20px;line-height:56px;text-align:center;cursor:pointer;user-select:none}.gsnav:hover{background:#fff}.gsl{left:0}.gsr{right:0}.gs figcaption{font-size:11px;color:#999}.pill{display:inline-block;margin:2px 0 8px;padding:1px 10px;border:1px solid #ddd;border-radius:12px;color:#666;font-size:13px}small{color:#888;font-weight:400}.back{display:inline-block;margin-bottom:10px;color:#06c}.yx{table-layout:fixed}.yx th:nth-child(1){width:8%}.yx th:nth-child(2){width:7%}.yx th:nth-child(3){width:31%}.yx th:nth-child(4){width:54%}</style>';
+  '<style>.cim{height:2.1em;vertical-align:-0.45em;margin:0 2px}.ciw{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.ciw{align-items:flex-end}.ciw .cibw{display:inline-block;text-align:center;margin:2px 4px 8px 0}.ciw .ciblab{display:inline-block;color:#8a6d3b;font-size:15px;margin:0 14px 26px 2px}.ciw img{height:104px;border:1px solid #e7e0d2;border-radius:6px;background:#fff}.gs{display:flex;gap:10px;overflow-x:auto;padding:6px 0 10px}.gs figure{margin:0;text-align:center}.gs img{height:110px;border:1px solid #e7e0d2;border-radius:6px;background:#fff}.gsbar{position:relative}.gsbar .gs{padding:6px 34px}.gsnav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:28px;height:60px;border:1px solid #e0d8c8;border-radius:6px;background:rgba(255,252,245,.92);color:#8a6d3b;font-size:20px;line-height:56px;text-align:center;cursor:pointer;user-select:none}.gsnav:hover{background:#fff}.gsl{left:0}.gsr{right:0}.gs figcaption{font-size:11px;color:#999}.pill{display:inline-block;margin:2px 0 8px;padding:1px 10px;border:1px solid #ddd;border-radius:12px;color:#666;font-size:13px}small{color:#888;font-weight:400}.back{display:inline-block;margin-bottom:10px;color:#06c}.yx{table-layout:fixed}.yx th:nth-child(1){width:8%}.yx th:nth-child(2){width:7%}.yx th:nth-child(3){width:31%}.yx th:nth-child(4){width:54%}.famt{table-layout:fixed}.famt th:first-child,.famt td:first-child{width:2.6em;text-align:center;padding-left:3px;padding-right:3px}.famt th:nth-child(2){width:4.4em}.famt th:nth-child(3){width:2.6em}@media(max-width:640px){body{padding:0 10px;font-size:15px;line-height:1.8}h2{font-size:30px}h3{font-size:17px;margin:18px 0 4px}h4.sub{font-size:15px}table{font-size:13px}td,th{padding:5px 6px}.yx{table-layout:auto}.famt th:first-child,.famt td:first-child{width:2.2em;padding-left:2px;padding-right:2px}.famt th:nth-child(2){width:3.8em}.famt th:nth-child(3){width:2.2em}.gs img{height:80px;max-width:100%}.cim{height:1.9em}.back{margin-bottom:8px}.bc{font-size:12px;line-height:1.7}}</style>';
   const _hd=String(d.head||d.char);const _m=_hd.match(/^([^（(]+)[（(]([^）)]*)[）)]\s*$/);const _hl=_m?escH(_m[1])+'（'+Array.from(_m[2]).map(a=>'<a class="al" href="/card/'+encodeURIComponent(a)+'">'+ext(a)+'</a>').join('')+'）':ext(_hd);
   // 卷卡：卷头作「卷一　雞」，章链接移到正文后作「所属章」
   const _isJuan=/^卷[一二三四五六七八九十百千零〇0-9]/.test(String(d.char||''));
   let _h2=_hl;
   if (_isJuan && d.cname){ const _p=String(d.cname).split(/\s+/).filter(Boolean); if(_p.length>1) _h2=escH(_p[0])+'&nbsp;&nbsp;'+escH(_p.slice(1).join(' ')); }
-  h+='<a class="back" href="/test.html">← 返回检索</a><h2>'+_h2+' <small>'+escH(d.pinyin||'')+'</small></h2>';
+  h+=breadcrumbOf(ch, d)+'<a class="back" href="/">← 返回首页</a><h2>'+_h2+' <small>'+escH(d.pinyin||'')+'</small></h2>';
   let _b0=Array.isArray(d.bus)?d.bus[0]:(d.bus||null);
   try { if(!_b0||!_b0.num){ let pr=d.parent, hop=0; while(pr&&hop<3){ const pf=join(CARDDIR,pr+'.json'); if(existsSync(pf)){ const pd=JSON.parse(readFileSync(pf,'utf8')); const pb=Array.isArray(pd.bus)?pd.bus[0]:pd.bus; if(pb&&pb.num){ _b0=pb; break; } pr=pd.parent; } else break; hop++; } } } catch(e){}
   try { const b0=_b0; const _fam=(d.sections||[]).some(x=>x&&x.key==='zizu'&&(x.groups||[]).length); const lv=d.grade||(d.level===1?'一级字根':d.level===2?'二级字根':(d.level===3&&_fam)?'三级字根':d.level===3?'谐声字':(d.level===4&&_fam)?'四级字根':d.level===4?'谐声字':''); let pill=lv; const _rc=(Array.isArray(d.rootChain)&&d.rootChain.length>1)?(' · '+d.rootChain.join(' → ')):''; if(_rc) pill+=_rc; if(b0&&b0.num>0) pill+=' · 第'+b0.num+'部「'+String(b0.name||'').replace(/部$/,'')+'部」'; else if(b0&&b0.name) pill+=' · 「'+b0.name+'部」'; if(pill) h+='<p class="pill">'+pill+'</p>'; } catch(e){}
@@ -114,6 +198,7 @@ function renderCard(ch){
     h+="<p><b>"+ext(s.label||"")+"</b> "+((s.gimgs||[]).map(f=>"<img class=\"cim\" src=\"/glyphs/"+String(f).split("/").map(encodeURIComponent).join("/")+"\" style=\"height:2.2em;margin:0 6px 0 2px\">").join(""))+"</p>";
   }
   for (const s of (d.sections||[])){ if (s.key==="ziatt") continue;
+    const _isFamily = s.key==='zizu' || /字族衍/.test(String(s.label||''));
     if (s.label==='所属卷'){
       // 章（level 0）统辖数卷，不隶属任何一卷——即便旧数据带了这一栏也不显示
       if (d.level === 0) continue;
@@ -147,12 +232,15 @@ function renderCard(ch){
         const head=(String(g.title||'').indexOf('部目')>=0)?['部目','字根','中心义','字族']:(g.header||['字','读音','类属','取义落点']);
         // 章卡的音系表只有「卷 / 部目」两栏：卷名跳到卷卡，每个「N.某部」跳到该部部头卡
         const isChapterTable = String(head[0])==='卷' && String(head[1]||'').indexOf('部目')>=0;
-        h+='<table'+(String(head[0])==='部目'&&head.length===4?' class="yx"':'')+'><tr>'+head.map(t=>'<th>'+escH(t)+'</th>').join('')+'</tr>';
+        const _tblClass = (String(head[0])==='部目'&&head.length===4) ? ' class="yx"' : (_isFamily ? ' class="famt"' : '');
+        h+='<table'+_tblClass+'><tr>'+head.map(t=>'<th>'+escH(t)+'</th>').join('')+'</tr>';
         for (const r of (g.rows||[])){
           const tds=[];
           for (let i=0;i<head.length;i++){
             const x=(r && r[i]!=null)?r[i]:'';
             let cell=ext(x);
+            // 字族衍义只说明字根/字族体系，首列去掉括号里的异体字，免得把这一栏撑宽
+            if (i===0 && _isFamily) cell = cell.replace(/（[^）]*）/g, '');
             if (isChapterTable && i===0 && x){
               cell=cardAnchor(String(x).trim(), cell);
             } else if (isChapterTable && i===1 && x){
@@ -187,11 +275,16 @@ function renderCard(ch){
   }
   h+=_photosH;
   if (_isJuan && d.chapterCard) h+='<h3>所属章</h3><p><a class="jl" href="/card/'+encodeURIComponent(d.chapterCard)+'">第'+escH(d.chapter||'')+'章&nbsp;&nbsp;'+escH(d.chapterName||'')+'</a></p>';
+  // 出处与版权：每张卡统一署名，兼作实体信息（搜索引擎可识别书名与 ISBN）
+  h+='<p class="src">本卡内容整理自李银《系统汉语》（ISBN 978-7-5126-6003-8），释文与字形图均出自该书；如需引用请注明出处。</p>';
+  h+='<style>.src{color:#8a6a4a;font-size:12.5px;line-height:1.9;border-top:1px dashed #e0d6c6;margin:26px 0 10px;padding-top:10px}</style>';
   return h;
 }
 
 const PUBLIC = join(WEB, 'public');
-const PYEXE = join(ROOT, '.runtime', 'python', 'python.exe');
+const PYEXE = process.env.PYTHON || (process.platform === 'win32'
+  ? join(ROOT, '.runtime', 'python', 'python.exe')
+  : join(ROOT, '.runtime', 'venv', 'bin', 'python'));
 const BRIDGE = join(WEB, 'pkc-bridge.py');
 
 // ---------- 会员 / 订单 ----------
@@ -1549,9 +1642,68 @@ const MIME = new Map([
   ['.webp', 'image/webp'],
   ['.gif', 'image/gif'],
   ['.ico', 'image/x-icon'],
+  ['.xml', 'application/xml; charset=utf-8'],
+  ['.txt', 'text/plain; charset=utf-8'],
 ]);
 
-async function serveStatic(res, pathname) {
+// 统一出口：文本类响应走 gzip。家庭宽带上行只有 ~90KB/s，不压缩的话 4.6MB 的
+// 检索索引要 50 秒，前端看起来就像“打不开”。
+const GZ_EXT = new Set(['.html', '.json', '.js', '.css', '.xml', '.txt', '.svg']);
+
+function sendBuf(req, res, buf, type, cache, ext) {
+  res.setHeader('vary', 'Accept-Encoding');
+  const ae = String(req.headers['accept-encoding'] || '');
+  if (GZ_EXT.has(ext) && buf.length > 512 && /gzip/i.test(ae)) {
+    const gz = zlib.gzipSync(buf, { level: 6 });
+    res.writeHead(200, {
+      'content-type': type,
+      'cache-control': cache,
+      'content-encoding': 'gzip',
+      'content-length': gz.length,
+    });
+    return res.end(gz);
+  }
+  res.writeHead(200, { 'content-type': type, 'cache-control': cache, 'content-length': buf.length });
+  return res.end(buf);
+}
+
+// ---- 服务端检索（替代把 1.8MB 索引丢给浏览器）----
+// 家庭宽带上行 ~90KB/s、国内到 Cloudflare 边缘 ~40KB/s，420KB 的索引要 10 秒，
+// 首屏必然“卡住”。改成服务端匹配、每次只回几十条，首屏 1 秒内可用。
+let SEARCH_IDX = null;
+function searchIndex() {
+  if (SEARCH_IDX) return SEARCH_IDX;
+  try {
+    const raw = JSON.parse(readFileSync(join(PUBLIC, 'cards', 'slim.json'), 'utf8'));
+    SEARCH_IDX = Array.isArray(raw) ? raw : [];
+  } catch (e) {
+    log('检索索引读取失败:', e.message);
+    SEARCH_IDX = [];
+  }
+  return SEARCH_IDX;
+}
+
+function doSearch(q, limit) {
+  const all = searchIndex();
+  const needle = String(q || '').trim().toLowerCase();
+  if (!needle) return { total: all.length, rows: all.slice(0, limit) };
+  const exact = [];
+  const prefix = [];
+  const loose = [];
+  for (const x of all) {
+    const c = String(x.c || '').toLowerCase();
+    const p = String(x.p || '').toLowerCase();
+    const as = (x.a || []).map((v) => String(v).toLowerCase());
+    const vs = (x.v || []).map((v) => String(v).toLowerCase());
+    if (c === needle || as.includes(needle) || vs.includes(needle)) exact.push(x);
+    else if (p.startsWith(needle)) prefix.push(x);
+    else if (c.includes(needle) || p.includes(needle) || as.some((a) => a.includes(needle)) || vs.some((v) => v.includes(needle))) loose.push(x);
+  }
+  const rows = exact.concat(prefix, loose).slice(0, limit);
+  return { total: exact.length + prefix.length + loose.length, rows };
+}
+
+async function serveStatic(req, res, pathname) {
   pathname = pathname.replace(/^\/glyphs\/([^\/]+)\/\1\/(.+)$/, '/glyphs/$1/$2');
   // 字形图目录是中文名，URL 里是百分号编码，必须先解码
   let rel;
@@ -1562,6 +1714,7 @@ async function serveStatic(res, pathname) {
   }
   rel = rel === '/' ? 'index.html' : rel.replace(/^\/+/, '');
   if (rel === 'admin' || rel === 'admin/') rel = 'admin.html';
+  if (rel === 'about' || rel === 'about/') rel = 'about.html';
   const target = normalize(join(PUBLIC, rel));
   if (!target.startsWith(PUBLIC + sep) && target !== join(PUBLIC, 'index.html')) {
     res.writeHead(403).end('forbidden');
@@ -1569,12 +1722,15 @@ async function serveStatic(res, pathname) {
   }
   try {
     const data = await readFile(target);
-    res.writeHead(200, {
-      'content-type': MIME.get(extname(target).toLowerCase()) || 'application/octet-stream',
-      'cache-control': (extname(target).toLowerCase()==='.html'?'no-store':'no-cache'),
-      'content-length': data.length,
-    });
-    res.end(data);
+    const ext = extname(target).toLowerCase();
+    const type = MIME.get(ext) || 'application/octet-stream';
+    const cache =
+      ext === '.html'
+        ? 'no-store'
+        : ['.json', '.xml', '.txt', '.js', '.css'].includes(ext)
+          ? 'public, max-age=3600'
+          : 'public, max-age=86400';
+    return sendBuf(req, res, data, type, cache, ext);
   } catch {
     res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('404');
   }
@@ -1651,7 +1807,7 @@ const server = createServer(async (req, res) => {
         }
       }
     } catch (e) {}
-    const html = renderCard(ch);
+    const html = renderCard(ch, req);
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
     return res.end(html || '<!doctype html><meta charset="utf-8"><p>没有这个字。</p>');
   }
@@ -1679,6 +1835,13 @@ const server = createServer(async (req, res) => {
     if (path === '/api/health') {
       const tree = await getTree();
       return sendJson(res, 200, { ok: true, pkc: '0.2.0rc5', claims: tree.claims, mode: MODE });
+    }
+
+    if (path === '/api/search') {
+      const q = url.searchParams.get('q') || '';
+      const limit = Math.min(200, Math.max(1, Number(url.searchParams.get('limit')) || 200));
+      const out = doSearch(q, limit);
+      return sendJson(res, 200, { ok: true, total: out.total, rows: out.rows });
     }
 
     if (path === '/api/tree') {
@@ -1931,7 +2094,27 @@ const server = createServer(async (req, res) => {
       return await handleAsk(req, res, ip, meter);
     }
 
-    if (req.method === 'GET') return await serveStatic(res, path);
+    // SEO 静态件：sitemap / robots / 目录页（由 tools/seo-build.mjs 生成）
+    if (path === '/robots.txt' || path === '/sitemap.xml' || path === '/zibiao') {
+      const file = path === '/zibiao' ? 'zibiao.html' : path.slice(1);
+      try {
+        const data = await readFile(join(PUBLIC, file));
+        const ext = file.endsWith('.html') ? '.html' : file.endsWith('.xml') ? '.xml' : '.txt';
+        const type =
+          path === '/robots.txt'
+            ? 'text/plain; charset=utf-8'
+            : path === '/sitemap.xml'
+              ? 'application/xml; charset=utf-8'
+              : 'text/html; charset=utf-8';
+        return sendBuf(req, res, data, type, 'public, max-age=3600', ext);
+      } catch (e) {
+        res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('404');
+        return;
+      }
+    }
+
+    // 允许 HEAD：百度/必应等抓取与站点验证会先发 HEAD 探活，只给 GET 会返回 405
+    if (req.method === 'GET' || req.method === 'HEAD') return await serveStatic(req, res, path);
 
     res.writeHead(405).end('method not allowed');
   } catch (e) {

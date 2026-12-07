@@ -1,10 +1,11 @@
-﻿﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="baidu-site-verification" content="codeva-UkKIHYpFSs" />
 <title>系统汉语字典</title>
 <style>
 :root{--ink:#1f1b16;--mut:#8a7f70;--line:#e6ddd0;--bg:#fbf7f0;--card:#fffdf8;--acc:#8c2f1e}
@@ -58,6 +59,7 @@ main{overflow:auto;padding:20px 26px}
 .ph{display:flex;gap:10px;align-items:baseline;margin:6px 0 10px}.ph .ch{font-size:40px;line-height:1}
 
 .ct td:first-child,.ct th:first-child{white-space:nowrap;width:1%}.ct.yx{table-layout:fixed}.ct.yx th:nth-child(1){width:8%}.ct.yx th:nth-child(2){width:7%}.ct.yx th:nth-child(3){width:31%}.ct.yx th:nth-child(4){width:54%}
+.ct.famt{table-layout:fixed}.ct.famt td:first-child,.ct.famt th:first-child{width:2.6em;text-align:center;padding-left:3px;padding-right:3px}.ct.famt th:nth-child(2){width:4.4em}.ct.famt th:nth-child(3){width:2.6em}.ct.famt td.zc{font-size:inherit;font-weight:inherit}
 .ch,.card,.famln,.gscroll figcaption{font-family:"Microsoft YaHei","SimSun-ExtB","Segoe UI Symbol",sans-serif}
 @font-face{font-family:'SimSunExtB';src:url('fonts/SimSunExtB.ttf') format('truetype');font-display:swap}
 .card,.ch,.famln,.ct td,.ct th,.item b{font-family:'Microsoft YaHei','SimSunExtB','SimSun-ExtB','Segoe UI Symbol',sans-serif}
@@ -65,6 +67,35 @@ main{overflow:auto;padding:20px 26px}
 .cim{height:2.1em;vertical-align:-0.45em;margin:0 2px}.chead .ch .cim{height:2.1em;vertical-align:-0.45em;margin:0 2px}
 .cib{height:104px;margin:4px 6px 4px 0;border:1px solid #e7e0d2;border-radius:6px;background:#fff}.cib:hover{outline:2px solid #d9c9a8}
 .ciw{align-items:flex-end}.cibw{display:inline-block;text-align:center;margin:2px 4px 10px 0}.ciblab{display:inline-block;color:#8a6d3b;font-size:15px;margin:0 14px 28px 2px}
+
+/* ---- 手机 / 平板：单栏，检索框吸顶，结果以浮层出现 ---- */
+@media (max-width: 820px){
+  .wrap{display:block;height:auto}
+  aside{position:sticky;top:0;z-index:30;background:var(--bg);border-right:0;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(60,45,30,.05)}
+  .search{padding:10px 12px}
+  .hint{margin:6px 2px 0;font-size:11.5px}
+  .list{display:none;max-height:46vh;overflow:auto;background:#fffdf8;border-top:1px solid var(--line)}
+  body.searching .list{display:block}
+  main{padding:12px 12px 44px}
+  .card{padding:14px;border-radius:10px}
+  .chead{flex-wrap:wrap;gap:4px}
+  .chead .ch{font-size:22px}
+  .chead .bu{margin-left:0;width:100%;order:9}
+  .sec p{font-size:15px;line-height:1.85}
+  .sec h3{font-size:14px}
+  .ct{font-size:13px}
+  .ct th,.ct td{padding:5px 6px}
+  .ct.yx{table-layout:auto}
+  .gscroll img{height:78px}
+  .pscroll img{max-height:180px}
+  header{padding:12px 14px 8px}
+  h1{font-size:17px}
+  .sub{font-size:12px;line-height:1.6;margin-top:3px}
+  .rootbox{padding:8px 10px}
+}
+@media (max-width: 480px){
+  .sub{display:none}
+}
 </style>
 </head>
 <body>
@@ -72,9 +103,15 @@ main{overflow:auto;padding:20px 26px}
 window.addEventListener('error',function(e){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;right:0;background:#b00020;color:#fff;padding:8px 10px;font:13px/1.5 ui-monospace,Menlo,monospace;z-index:99999';d.textContent='[页面出错] '+(e.message||'')+' @ '+(e.filename||'')+':'+(e.lineno||'');document.body.appendChild(d);});
 window.addEventListener('unhandledrejection',function(e){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;right:0;background:#8a5a00;color:#fff;padding:8px 10px;font:13px/1.5 ui-monospace,monospace;z-index:99999';d.textContent='[异步出错] '+(e.reason&&(e.reason.message||e.reason)||'');document.body.appendChild(d);});
 </script>
-<header>
-  <h1>系统汉语字典</h1>
-  <div class="sub">按字、拼音或卡片正文检索；点左侧结果看五步卡。数据来自 <code>/cards/&lt;字&gt;.json</code> 与 <code>/glyphs/</code>。</div>
+<header style="display:flex;align-items:center;gap:16px">
+  <div style="min-width:0;flex:1">
+    <h1>系统汉语字典</h1>
+    <div class="sub">按字、拼音或卡片正文检索；点左侧结果看五步卡。数据来自李银《系统汉语》（ISBN 978-7-5126-6003-8）。</div>
+  </div>
+  <a href="/about" title="关于本书《系统汉语》" style="flex:0 0 auto;display:flex;align-items:center;gap:9px;text-decoration:none;color:#8a5a2b">
+    <img src="/img/cover.jpg" alt="《系统汉语》封面" width="43" height="58" style="display:block;border-radius:2px;border:1px solid #e3d9c8;box-shadow:0 2px 6px rgba(60,40,20,.18)">
+    <span style="font-size:12.5px;line-height:1.4;letter-spacing:.04em">关于本书<br><span style="color:#a2927d">书影 · 点评 · 作者</span></span>
+  </a>
 </header>
 <div class="wrap">
   <aside>
@@ -90,7 +127,7 @@ window.addEventListener('unhandledrejection',function(e){var d=document.createEl
 const $=s=>document.querySelector(s);
 let IDX=[], GLYPH={}, cur='';
 const norm=s=>(s||'').toLowerCase();
-fetch('cards/index.json?v='+Date.now()).then(r=>r.json()).then(d=>{IDX=d;$('#hint').textContent=`共 ${d.length} 张卡`;render('');}).catch(e=>$('#hint').textContent='索引加载失败：'+e);
+// 检索走服务端 /api/search：每次只返回当前结果，首屏不再等 420KB 的索引
 const GLYPH_P=fetch('glyphs/index.json').then(r=>r.json()).then(d=>{GLYPH=d.chars||d;}).catch(()=>{});
 fetch('glyphs/photos/index.json?v='+Date.now()).then(r=>r.json()).then(d=>{window.PHOTO=d.photos||d;}).catch(()=>{}); fetch('glyphs/photos/captions.json?v='+Date.now()).then(r=>r.json()).then(d=>{window.CAPS=d.captions||d;}).catch(()=>{});
 function match(q){
@@ -131,10 +168,22 @@ const famln=(ch,raw)=>{const it=IDX.find(x=>x.c===ch)||IDX.find(x=>((x.a||[]).in
 window.bindHint=()=>{document.querySelectorAll('#hint a[data-c]').forEach(a=>a.onclick=()=>open(a.dataset.c));};
 // 卷卡＝「卷＋数字」的整卷卡（卷一雞、卷一百壽…）；单选字「卷」本身是𢍏部二级字根，不是卷卡
 const isJuanCard=ch=>/^卷[一二三四五六七八九十百千零〇0-9]/.test(ch||'');
+let _seq=0;
 function render(q){
-  const rows=match(q);
+  const seq=++_seq;
+  const qq=q||'';
+  fetch('/api/search?q='+encodeURIComponent(qq)).then(r=>r.json()).then(j=>{
+    if(seq!==_seq) return;
+    paint(qq, j.rows||[], j.total||0);
+  }).catch(function(){
+    if(seq!==_seq) return;
+    paint(qq, [], 0);
+  });
+}
+function paint(q, rows, total){
+  IDX=rows;
   $('#list').innerHTML=rows.map(x=>`<div class="item${x.c===cur?' on':''}" data-c="${x.c}"><b>${x.c}</b><span class="m">${x.p||''}</span><span class="m">${x.ch?(function(){var L='第'+x.ch+'章'+(x.cn?' '+x.cn:'');return (x.cc?('<a href="javascript:void(0)" class="chp" onclick="goCard(\''+x.cc+'\')">'+L+'</a>'):L);}()):(x.b?('第'+x.b+'部'):'')} ${x.ch?'':(x.n||'')}</span></div>`).join('')||'<div class="empty">无结果</div>';
-  const base=q?`命中 ${rows.length} 张`:`共 ${IDX.length} 张卡`;
+  const base=q?`命中 ${total} 张`:`共 ${total} 张卡`;
   let rel='';
   if(q){
     const byChar=ch=>IDX.find(x=>x.c===ch)||IDX.filter(x=>((x.a||[]).includes(ch))).sort((p,q)=>{const s=y=>((y.a||[])[0]===ch?0:1);return ((q.b||0)-(p.b||0))||(s(p)-s(q));})[0];
@@ -157,7 +206,7 @@ function render(q){
     }
   }
   $('#hint').innerHTML=base+rel;
-  bindHint();
+  if(typeof bindHint==='function') bindHint();
   $('#list').querySelectorAll('.item').forEach(el=>el.onclick=()=>open(el.dataset.c));
 }
 function PX(s){const A=(s&&s.paras)||[];if(!A.length)return '';return A.map(x=>'<p>'+esc(x)+'</p>').join('');}
@@ -173,7 +222,7 @@ const buMap=()=>{if(_BUMAP)return _BUMAP;_BUMAP={};(IDX||[]).forEach(x=>{if(!x.b
 const buTarget=(no,name)=>{const list=buMap()[String(no)]||[];let h=list.find(x=>x.c===name);if(!h){const lv1=list.filter(x=>x.lv===1);if(lv1.length===1)h=lv1[0];}if(!h)h=list.find(x=>String(x.h||'').indexOf(name)>=0);return h?h.c:'';};
 const cgo=(ch,inner)=>'<a href="javascript:void(0)" onclick="goCard(\''+ch+'\')">'+inner+'</a>';
 const jl=(name,inner)=>{const t=String(name||'').trim();return (t&&cardSet().has(t))?cgo(t,inner):inner;};
-const GGRP=s=>{if(!s.groups||!s.groups.length)return '';return ((s.paras&&s.paras.length)?s.paras.map(x=>'<p class="gnote">'+esc(x)+'</p>').join(''):(s.text?'<p class="gnote">'+esc(s.text)+'</p>':''))+s.groups.map(g=>`<div class="grp">${(g.title&&!PHG(s))?'<h4>'+esc(g.no||'')+esc(g.title)+'</h4>':''}<p class="gnote">${esc(g.note||'')}</p><table class="ct${(((g.title||'').indexOf('部目')>=0)||(((g.header||[])[0])==='部目'))?' yx':''}"><thead><tr>${(((g.title||'').indexOf('部目')>=0)?['部目','字根','中心义','字族']:(g.header||((g.rows&&g.rows[0]&&String(g.rows[0][0]).slice(-1)==='部')?['部目','字根','中心义','字族']:['字','读音','类属','取义落点']))).map(t=>'<th>'+esc(t)+'</th>').join('')}</tr></thead><tbody>${g.rows.map((r,i)=>`<tr><td class="${g.header?'':'zc'}">${(g.links&&g.links[i])?('<a href="javascript:void(0)" onclick="goCard(\''+g.links[i]+'\')">'+esc2(r[0])+'</a>'):esc2(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>`).join('');};
+const GGRP=s=>{if(!s.groups||!s.groups.length)return '';return ((s.paras&&s.paras.length)?s.paras.map(x=>'<p class="gnote">'+esc(x)+'</p>').join(''):(s.text?'<p class="gnote">'+esc(s.text)+'</p>':''))+s.groups.map(g=>`<div class="grp">${(g.title&&!PHG(s))?'<h4>'+esc(g.no||'')+esc(g.title)+'</h4>':''}<p class="gnote">${esc(g.note||'')}</p><table class="ct${(((g.title||'').indexOf('部目')>=0)||(((g.header||[])[0])==='部目'))?' yx':((s.key==='zizu'||/字族衍/.test(String(s.label||'')))?' famt':'')}"><thead><tr>${(((g.title||'').indexOf('部目')>=0)?['部目','字根','中心义','字族']:(g.header||((g.rows&&g.rows[0]&&String(g.rows[0][0]).slice(-1)==='部')?['部目','字根','中心义','字族']:['字','读音','类属','取义落点']))).map(t=>'<th>'+esc(t)+'</th>').join('')}</tr></thead><tbody>${g.rows.map((r,i)=>`<tr><td class="${g.header?'':'zc'}">${(g.links&&g.links[i])?('<a href="javascript:void(0)" onclick="goCard(\''+g.links[i]+'\')">'+esc2(String(r[0]).replace(/（[^）]*）/g,''))+'</a>'):esc2(String(r[0]).replace(/（[^）]*）/g,''))}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>`).join('');};
 const TTBL=s=>{if(!s.rows||s.rows.length<3)return '';const head='<tr><th>字</th><th>类属</th><th>取义落点</th></tr>';return `<table class="ct"><thead>${head}</thead><tbody>${s.rows.map(r=>`<tr><td class="zc">${esc2(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>`;};
 const secHTML=(s,ch2)=>{ const g2=(GLYPH[ch2]&&(GLYPH[ch2].files||[]))||[]; const st=g2.length?('<div class="gscroll">'+g2.map((f,i)=>'<figure><img loading="lazy" src="'+encodeURI('glyphs/'+ch2+'/'+(String(f).startsWith(ch2+'/')?String(f).slice(ch2.length+1):f))+'" alt=""><figcaption>'+String(i+1).padStart(2,'0')+'</figcaption></figure>').join('')+'</div>'):''; const zx=(s.key==='zixing'||/字形|古文字/.test(s.label||''))?st:''; let body=''; try{ body=GGRP(s)+TTBL(s); }catch(e){ body='<p class="err">表格渲染失败：'+esc(String(e))+'</p>'; } let txt=''; if(!(s.groups&&s.groups.length)){  if(s.paras&&s.paras.length){ txt=s.paras.map(x=>'<p>'+(s.gdir?gt(x,s.gdir):esc(x))+'</p>').join(''); }  else if(s.text){ const t2=String(s.text);   if(s.gdir){ txt='<p>'+gt(t2,s.gdir)+'</p>'; }   else if(t2.indexOf('gscroll')>=0){ txt=t2; }   else { txt='<p>'+esc(t2).replace(/\{\{gin:([^}]+)\}\}/g,'<img class="gin" src="$1" alt="字形">')+'</p>'; }  } } const gimgs=(s.gimgs||[]).map(f=>'<img class="gin" src="glyphs/'+f+'">').join(''); const cimgs=(s.cimgs&&s.cimgs.length)?('<div style="display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px">'+s.cimgs.map(f=>{const o=(typeof f==='string')?{f:f}:(f||{});return '<figure style="margin:0;text-align:center"><img style="height:88px;border:1px solid #e7e0d2;border-radius:6px;background:#fff" src="glyphs/'+encodeURI(o.f||'')+'" alt="参证字形"><figcaption style="font-size:11px;color:#999">'+esc(o.cap||'')+'</figcaption></figure>';}).join('')+'</div>'):''; return '<div class="sec"><h3>'+esc(s.label||s.key)+'</h3>'+body+txt+zx+gimgs+cimgs+LKR(s)+'</div>';};
 let VARIANT_MAP=null;
@@ -200,7 +249,8 @@ const g0=g.base||[], gx=g.ex||[]; let gn=0;const gfig=f=>`<figure><img loading="
     const head=((g.title||'').indexOf('部目')>=0?['部目','字根','中心义','字族']:(g.header||((g.rows&&g.rows[0]&&String(g.rows[0][0]).slice(-1)==='部')?['部目','字根','中心义','字族']:['字','读音','类属','取义落点'])));
     const isJuan=String(head[0])==='卷'&&String(head[1]||'').indexOf('部目')>=0;
     const body=(g.rows||[]).map((r,i)=>'<tr>'+head.map((h,j)=>{
-      let cell=esc2(r[j]==null?'':r[j]);
+      const _isFam=(s.key==='zizu'||/字族衍/.test(String(s.label||'')));const _raw=(_isFam&&j===0)?String(r[j]==null?'':r[j]).replace(/（[^）]*）/g,''):(r[j]==null?'':r[j]);
+      let cell=esc2(_raw);
       if(j===0){
         if(isJuan) cell=jl(r[0],cell);
         else if(String(head[0])==='部目'){ const m=/^(.+?)部$/.exec(String(r[0]||'').trim()); if(m) cell=jl(m[1],cell); }
@@ -209,7 +259,7 @@ const g0=g.base||[], gx=g.ex||[]; let gn=0;const gfig=f=>`<figure><img loading="
       }
       return '<td class="'+(j===0?'zc':'')+'">'+cell+'</td>';
     }).join('')+'</tr>').join('');
-    return `<div class="grp">${(g.title&&!PHG(s))?'<h4>'+esc(g.no||'')+esc(g.title)+'</h4>':''}<p class="gnote">${esc(g.note||'')}</p><table class="ct${String(head[0])==='部目'?' yx':''}"><thead><tr>${head.map(t=>'<th>'+esc(t)+'</th>').join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+    return `<div class="grp">${(g.title&&!PHG(s))?'<h4>'+esc(g.no||'')+esc(g.title)+'</h4>':''}<p class="gnote">${esc(g.note||'')}</p><table class="ct${String(head[0])==='部目'?' yx':((s.key==='zizu'||/字族衍/.test(String(s.label||'')))?' famt':'')}"><thead><tr>${head.map(t=>'<th>'+esc(t)+'</th>').join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
   }).join('');
 };
 const tbl=s=>{ if(!s.rows||s.rows.length<3) return '';
@@ -242,6 +292,7 @@ const ss=(d.level===0)?null:(d.sections||[]).find(s=>s.label==='所属卷'); con
   return `${vhtml}<div class="card"><div class="chead"><div class="ch">${_jhead?_jhead:(d.chapterCard?('<a href="javascript:void(0)" class="chp" onclick="goCard(\''+d.chapterCard+'\')">第'+(d.chapter||'')+'章 '+esc(d.chapterName||'')+'</a>'):sm(d.head||d.cname||ch))}${(!_isJ&&d.bus&&d.bus[0]&&(d.bus[0].name||'').indexOf('卷')===0)?(' · '+sm(d.head||d.cname||ch)):''}${(d.simp&&!d.cname&&!(d.head||'').includes('（'))?`（${esc(d.simp)}）`:''}</div><div class="py">${esc(d.pinyin||'')}</div><div class="bu">${lvlTag}${d.chapterCard?'':('第'+String(b.num||'?')+'部 '+esc(b.name||''))}</div></div>${strip}${secs}${(opt&&opt.noPhoto)?'':photoBlock}${rootLink}${d.noRoot?'':parentBlock}${ss?'<div class="sec"><h3>所属卷</h3>'+(LKR(ss)||(ss.text?'<p>'+esc(ss.text)+'</p>':''))+'</div>':''}${_jzhang}</div>`;
 }
 async function open(ch){
+  showList(false);
   const _it=(Array.isArray(IDX)?(IDX.find(x=>x.c===ch)||IDX.find(x=>((x.a||[]).includes(ch)))||IDX.find(x=>((x.v||[]).includes(ch)))):null);
   const _c=_it?_it.c:ch;
   cur=_c; render($('#q').value);
@@ -251,7 +302,11 @@ async function open(ch){
   catch(e){ main.innerHTML='<div class="empty">没有这张卡：'+esc(ch)+'</div>'; return; }
 main.innerHTML = await cardBody(_c,d);
 }
-$('#q').addEventListener('input',e=>render(e.target.value));
+let _deb=null;
+function showList(on){document.body.classList.toggle('searching',!!on);}
+$('#q').addEventListener('input',e=>{showList(true);const v=e.target.value;clearTimeout(_deb);_deb=setTimeout(()=>render(v),260);});
+$('#q').addEventListener('focus',()=>showList(true));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')showList(false);});
 try{window.goCard=open;}catch(e){}
   async function tryDirect(ch){
   try{ const r=await fetch('cards/'+encodeURIComponent(ch)+'.json?v='+Date.now()); if(!r.ok) return false; const d=await r.json(); if(!d||!d.sections) return false;
@@ -262,8 +317,13 @@ $('#q').addEventListener('keydown',async e=>{
   const q=e.target.value.trim();
   if(q.length===1 && !IDX.some(x=>x.c===q)){ if(await tryDirect(q)) open(q); else render(q); }
 });
+// 首屏：拉一次默认结果（服务端只回 200 条，秒开）
+render('');
 
 </script>
 <script>document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;var f=t.closest('figure');if(f){f.parentNode.removeChild(f);}else{t.style.display='none';}},true);</script>
+<footer style="max-width:1000px;margin:36px auto 0;padding:18px 18px 30px;font-size:13px;color:#8a6d3b;border-top:1px solid #eee">
+<a href="/zibiao" style="color:#8a5a2b">全库目录</a> · <a href="/about" style="color:#8a5a2b">关于本书</a> · 12 章 / 100 卷 / 608 部 · 数据来自李银《系统汉语》（ISBN 978-7-5126-6003-8）
+</footer>
 </body>
 </html>
