@@ -11,7 +11,7 @@ web/
 ├── server.mjs          零依赖 Node 服务（HTTP + SSE + 静态文件 + 字卡编排 + 会员闸门）
 ├── member.mjs          会员 / 试用 / 兑换码 / 订单（零依赖，JSON 单文件存储）
 ├── pkc-bridge.py       调 pkc 的桥：强制 UTF-8、补 mingit PATH、参数不过 shell
-├── public/zigen.json   部/卷/章索引（608 部 / 100 卷 / 12 章，由 tools/zigen-index.mjs 生成）
+├── public/zigen.json   部/卷/章索引（609 部 / 100 卷 / 12 章，由 tools/zigen-index.mjs 生成）
 ├── public/index.html   单文件前端（字卡 / 问答两种模式、引用芯片可点开原文、开通会员面板）
 ├── public/admin.html   后台（生成开通码、会员、订单、收入），地址 `/admin`
 ├── public/glyphs/      字形图 + 实物配图（5507 字条 / 2502 个有图字 / 20498 图 + 956 张配图 + 1244 条字族表，由 tools/extract-glyphs.mjs 全量生成；每字不设上限，原稿有几张收几张）
@@ -170,3 +170,60 @@ D:\系统汉字\web\bin\cloudflared.exe tunnel --url http://127.0.0.1:8088 --no-
 ## 改知识库后
 
 网页不用重启（每次提问都现查）；`/api/tree` 有 60 秒缓存。改库仍然只走 `pkc knowledge-plan` 那套流程，见项目根 `AGENTS.md`。
+
+## 正式域名（2026-12-07 起）
+
+线上地址 **https://xitonghanzi.com** ，走 Cloudflare 命名隧道（不走 quick tunnel）：
+
+| 项 | 位置 |
+| --- | --- |
+| 隧道连接器 token | `web\data\tunnel-token.txt`（gitignore，勿外传） |
+| 开关与站点地址 | `web\data\named-tunnel.txt`，内容 `https://xitonghanzi.com` |
+| 保活 | 沿用「系统汉字-网页守护」计划任务，每分钟检查「服务在不在 + token 隧道在不在」，缺谁拉谁 |
+| SITE_URL | keepalive 启动服务前从 `named-tunnel.txt` 读出并注入环境变量 |
+
+**注意**：`cloudflared tunnel login` 在本机不可用（`login.cloudflareaccess.org` 连不通），隧道是用 Cloudflare API 建的，连上去靠的是上面那个 token。想换域名/换隧道，按 `deploy\README.md` 的「B1 落地记录」重来一遍。
+
+## 性能（2026-12-07 修）
+
+家庭宽带上行只有 ~90KB/s，之前首页要拉 4.6MB 的检索索引，看起来像“打不开”。现在：
+
+| 措施 | 效果 |
+| --- | --- |
+| 服务端 gzip（`sendBuf`，文本类 >512B 才压） | 4.5MB 索引 → 650KB；首页 29KB → 10KB |
+| 精简索引 `cards/slim.json`（`tools/build-slim-index.mjs` 生成，去掉了 UI 不用的 `t`/`h`/`cname` 等字段） | 4.5MB → 1.8MB |
+| 同内容再出 `cards/slim.js`（`window.__IDX__=…`），首页用 `<script src>` 加载 | Cloudflare 默认只缓存静态扩展名，`.js` 能进边缘缓存（实测 `cf-cache-status: HIT`），`.json` 是 `DYNAMIC` |
+| 静态资源 `Cache-Control: public, max-age=3600`（图片 86400） | 浏览器与边缘都缓存，回访秒开 |
+
+**改完卡片后要重跑两个生成器**（否则搜索索引是旧的）：
+
+```powershell
+node tools\build-slim-index.mjs   # 检索索引
+node tools\seo-build.mjs          # sitemap / robots / 目录页
+```
+
+## SEO（2026-12-07 起）
+
+搜索引擎是这类站的主要流量入口，所以把每个卡都做成可被抓取的页面：
+
+| 项 | 位置 | 说明 |
+| --- | --- | --- |
+| 站点地图 | `public/sitemap.xml` + `sitemap-1..6.xml` | 索引页 + 6 个分片，共 25,033 条 URL（12 章 + 100 卷 + 608 部 + 24,910 个有内容的字卡）；单条只留 loc/lastmod，去掉被引擎忽略的 priority/changefreq |
+| 抓取规则 | `public/robots.txt` | 允许全站，屏蔽 `/api/`、`/admin`、`/app.html`、`/test.html`，末尾指向 sitemap |
+| 目录页 | `public/zibiao.html`（路由 `/zibiao`） | 按章列卷、按卷列部，全部是服务端 HTML 链接，是爬虫进站的主入口 |
+| 卡片页 head | `server.mjs` 的 `cardSeo()` / `renderCard()` | 每页 `<title>`、`<meta description>`、`<link rel="canonical">`、og 标签、`DefinedTerm` JSON-LD（含 `citation`）、面包屑（首页 › 目录 › 卷 › 部 › 字），页脚统一署名「本卡内容整理自李银《系统汉语》（ISBN 978-7-5126-6003-8）」 |
+
+重新生成（新增卷/补字之后要跑一次）：
+
+```powershell
+# 未上域名前（占位域名，仅供结构验证）
+node tools\seo-build.mjs
+
+# 上域名之后（正式，务必用它）
+$env:SITE_URL = "https://你的域名"
+node tools\seo-build.mjs
+```
+
+**上域名那天要做三件事**：① 用 `SITE_URL` 重跑 `tools\seo-build.mjs`；② 在守护脚本里给服务设同名 `SITE_URL` 环境变量（否则卡片页 canonical 会跟着请求的临时隧道域走）；③ 到百度搜索资源平台 / 必应 / Google Search Console 提交 `https://域名/sitemap.xml`。
+
+抓取容量提示：sitemap 已接近 26k 条，单文件上限是 5 万条 / 50MB，暂时不用拆分；到 4 万条以上再拆成 `sitemap-zi-1.xml` 并用 `sitemap.xml` 做索引。

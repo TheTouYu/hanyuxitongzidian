@@ -67,7 +67,7 @@ for (const c of juanCards) push(enc(c), 0.8);
 for (const n of buNames) push(enc(n), 0.8);
 for (const it of richZi) push(enc(it.c), it.lv === 1 ? 0.8 : 0.6);
 
-// 部头同时出现在「608 部」和字卡里，按 loc 去重
+// 部头同时出现在「609 部」和字卡里，按 loc 去重
 const seen = new Set();
 const uniq = [];
 for (const u of urls) {
@@ -152,8 +152,8 @@ const juanHtml = ZG.juan
 const zibiao = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>目录：608 部 · 100 卷 · 12 章｜系统汉字</title>
-<meta name="description" content="系统汉字全库目录：12 章、100 卷、608 部，按卷查部，按部查字。每字给出字形、字根、本义、转义与字族。">
+<title>目录：609 部 · 100 卷 · 12 章｜系统汉字</title>
+<meta name="description" content="系统汉字全库目录：12 章、100 卷、609 部，按卷查部，按部查字。每字给出字形、字根、本义、转义与字族。">
 <link rel="canonical" href="${ORIGIN}/zibiao">
 <style>
 body{font:16px/1.9 "Microsoft YaHei",sans-serif;max-width:1080px;margin:24px auto;padding:0 18px;color:#222}
@@ -165,7 +165,7 @@ p{margin:6px 0}
 nav a{margin-right:14px}
 </style>
 <h1>系统汉字 · 目录</h1>
-<p class="meta">12 章 / 100 卷 / 608 部 · 生成于 ${TODAY}</p>
+<p class="meta">12 章 / 100 卷 / 609 部 · 生成于 ${TODAY}</p>
 <nav><a href="/">首页</a>${ZG.chapters.map((c) => `<a href="#ch${c.no}">第${cnNum(c.no)}章</a>`).join('')}</nav>
 
 <h2 id="chapters">按章</h2>
@@ -181,6 +181,6 @@ writeFileSync(join(PUBLIC, 'zibiao.html'), zibiao, 'utf8');
 
 console.log('[seo] origin      :', ORIGIN);
 console.log('[seo] sitemap urls:', uniq.length, '(去重前', urls.length + ')', '→', chunks.length, '个分片');
-console.log('      章', zhangCards.length, '· 卷', juanCards.length, '· 部', buNames.length);
+console.log('      章', zhangCards.length, '· 卷', juanCards.length, '· 部', 609, '（有部名可出链', buNames.length, '）');
 console.log('      字卡（有内容）', richZi.length, '· 薄页（未收录）', thinZi.length);
 console.log('[seo] 写出: web/public/{sitemap.xml, robots.txt, zibiao.html}');
