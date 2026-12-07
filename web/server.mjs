@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import zlib from 'node:zlib';
 import { Shop, TIERS, TRIAL_LIMIT, DAILY_CAP, readCookie } from './member.mjs';
+import { createGuard } from './guard.mjs';
 
 const WEB = fileURLToPath(new URL('.', import.meta.url));
 const ROOT = normalize(join(WEB, '..'));
@@ -291,6 +292,15 @@ const BRIDGE = join(WEB, 'pkc-bridge.py');
 
 const shop = new Shop(join(WEB, 'data'));
 
+// 反爬守卫：一切请求先过这里（真实 IP、UA、内部路径、限速、卡片数据闸门、零宽水印）
+// 详见 web/guard.mjs 与 deploy/ANTI-SCRAPE.md
+// GUARD_DATA_DIR 只给测试用：让 8099 的联调日志/封禁不污染线上的 web/data
+const guard = createGuard({
+  dataDir: process.env.GUARD_DATA_DIR || join(WEB, 'data'),
+  secret: shop.secret,
+  log,
+});
+
 const ADMIN_FILE = join(WEB, 'data', 'admin.key');
 let ADMIN_PW = process.env.ADMIN_PASSWORD || '';
 if (!ADMIN_PW) {
@@ -332,8 +342,6 @@ const RETRIEVE_LIMIT = 8;
 const CONTEXT_CLAIMS = 8;
 const MAX_QUESTION = 200;
 const MAX_BODY = 64 * 1024;
-const RATE_MAX = 20;
-const RATE_WINDOW = 60_000;
 
 // ---------- 成本闸门 ----------
 // 按 deepseek-flash 的「高峰价」保守计价（实际多数时候是空闲价的一半），
@@ -1422,22 +1430,10 @@ async function handleCard(emit, res, question, ch, ip, meter) {
 }
 
 // ---------- 限流 ----------
-
-const buckets = new Map();
+// 通用限速已上移到 web/guard.mjs（按真实 IP、按请求类别分桶），这里只留会员登录的防爆破计数。
 
 // 会员登录失败计数（IP + 手机号），10 分钟内最多 8 次
 const loginTries = new Map();
-
-function rateLimited(ip) {
-  const now = Date.now();
-  const b = buckets.get(ip);
-  if (!b || now > b.reset) {
-    buckets.set(ip, { count: 1, reset: now + RATE_WINDOW });
-    return false;
-  }
-  b.count += 1;
-  return b.count > RATE_MAX;
-}
 
 // ---------- HTTP ----------
 
@@ -1446,6 +1442,7 @@ function sendJson(res, code, obj) {
   res.writeHead(code, {
     'content-type': 'application/json; charset=utf-8',
     'cache-control': 'no-store',
+    'x-robots-tag': 'noindex',
     'content-length': Buffer.byteLength(body),
   });
   res.end(body);
@@ -1652,6 +1649,8 @@ const GZ_EXT = new Set(['.html', '.json', '.js', '.css', '.xml', '.txt', '.svg']
 
 function sendBuf(req, res, buf, type, cache, ext) {
   res.setHeader('vary', 'Accept-Encoding');
+  // 卡片 JSON / 脚本不进索引（人是通过 /card/ 页面读的）
+  if (ext === '.json' || ext === '.js') res.setHeader('x-robots-tag', 'noindex');
   const ae = String(req.headers['accept-encoding'] || '');
   if (GZ_EXT.has(ext) && buf.length > 512 && /gzip/i.test(ae)) {
     const gz = zlib.gzipSync(buf, { level: 6 });
@@ -1721,9 +1720,11 @@ async function serveStatic(req, res, pathname) {
     return;
   }
   try {
-    const data = await readFile(target);
+    let data = await readFile(target);
     const ext = extname(target).toLowerCase();
     const type = MIME.get(ext) || 'application/octet-stream';
+    // 回给读者的 HTML 页统一加零宽水印与蜜罐链接（抄走的正文可溯源）
+    if (ext === '.html' && req.__guard) data = Buffer.from(guard.inject(data.toString('utf8'), req.__guard));
     const cache =
       ext === '.html'
         ? 'no-store'
@@ -1770,9 +1771,15 @@ function gateAsk(req, res) {
 }
 
 const server = createServer(async (req, res) => {
-  const ip = (req.socket.remoteAddress || '0.0.0.0').replace('::ffff:', '');
   const url = new URL(req.url || '/', `http://${HOST}:${PORT}`);
   const path = url.pathname;
+
+  // 反爬：一切请求先过守卫（这里是唯一的入口，路由之前）
+  const g = await guard.check(req, res, url);
+  if (g.action === 'block') return guard.reject(res, g);
+  const ip = g.ip;
+  req.__guard = g;
+
   if (path.startsWith('/card/')) {
     let ch = decodeURIComponent(path.slice(6)).replace(/\.html$/, '');
     try {
@@ -1807,9 +1814,12 @@ const server = createServer(async (req, res) => {
         }
       }
     } catch (e) {}
-    const html = renderCard(ch, req);
+    const html = guard.inject(
+      renderCard(ch, req) || '<!doctype html><meta charset="utf-8"><p>没有这个字。</p>',
+      req.__guard
+    );
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-    return res.end(html || '<!doctype html><meta charset="utf-8"><p>没有这个字。</p>');
+    return res.end(html);
   }
 
   try {
@@ -2075,12 +2085,9 @@ const server = createServer(async (req, res) => {
     }
 
     if (path === '/api/ask' && req.method === 'POST') {
-      if (rateLimited(ip)) {
-        res.writeHead(429, { 'content-type': 'application/json; charset=utf-8' });
-        return res.end(JSON.stringify({ ok: false, error: '问得太快了，歇一分钟再来。' }));
-      }
-      const g = gateAsk(req, res);
-      if (!g.ok) return sendJson(res, g.status, g.body);
+      // 限速已在守卫里按真实 IP 做过（20 次/分钟），这里只剩会员/试用闸门
+      const gate = gateAsk(req, res);
+      if (!gate.ok) return sendJson(res, gate.status, gate.body);
       let failed = false;
       const meter = { yuan: 0, inTok: 0, outTok: 0 };
       const origWrite = res.write.bind(res);
@@ -2089,7 +2096,7 @@ const server = createServer(async (req, res) => {
         return origWrite(chunk, ...rest);
       };
       res.on('finish', () => {
-        if (!failed) g.settle(meter.yuan);
+        if (!failed) gate.settle(meter.yuan);
       });
       return await handleAsk(req, res, ip, meter);
     }

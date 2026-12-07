@@ -30,6 +30,9 @@ try {
     $node = 'C:\Users\萧磊\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe'
     if (-not (Test-Path $node)) { $node = 'node' }
     $cf = Join-Path $web 'bin\cloudflared.exe'
+    # 有正式域名时注入 SITE_URL（启动服务时子进程继承）
+    $namedUrlFile = Join-Path $web 'data\named-tunnel.txt'
+    if (Test-Path $namedUrlFile) { $env:SITE_URL = (Get-Content $namedUrlFile -Raw -Encoding UTF8).Trim() }
     $serverErr = Join-Path $cache 'server.err.log'
     $serverOut = Join-Path $cache 'server.log'
     $tunnelErr = Join-Path $cache 'tunnel.err.log'
@@ -105,27 +108,65 @@ try {
 
     $actions = @()
 
+    # 就地重启：部署时由 tools\restart-web.ps1（或手工）写 web\data\restart.request，
+    # 本轮先停掉 8088 上的旧进程，再按下面的常规逻辑拉起新代码。计划任务每分钟跑一轮，
+    # 所以最迟一分钟内生效；不需要管理员权限，也不用 ssh 进会话。
+    $restartFile = Join-Path $web 'data\restart.request'
+    if (Test-Path $restartFile) {
+        $pid8088 = $null
+        foreach ($l in (netstat -ano | Select-String ':8088\s')) {
+            if ($l.Line -match 'LISTENING\s+(\d+)\s*$') { $pid8088 = [int]$Matches[1] }
+        }
+        if ($pid8088) {
+            Log ('按 restart.request 重启服务：停止 PID ' + $pid8088)
+            Stop-Process -Id $pid8088 -Force -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 2
+        } else {
+            Log '按 restart.request 重启服务：没找到 8088 监听进程'
+        }
+        Remove-Item $restartFile -Force -ErrorAction SilentlyContinue
+        $actions += '重启服务'
+    }
+
     if (-not (Test-WebPort)) {
         if (Start-WebServer) { $actions += '服务' }
     }
 
-    $tunnelAlive = @(Get-Process cloudflared -ErrorAction SilentlyContinue).Count -gt 0
+    # 命名隧道模式：由这里的 token 连接器托管（复用已有的“网页守护”计划任务，无需管理员权限）
+    $namedTunnel = Test-Path (Join-Path $web 'data\named-tunnel.txt')
+    if ($namedTunnel) {
+        $tokFile = Join-Path $web 'data\tunnel-token.txt'
+        $tokProc = Get-CimInstance Win32_Process -Filter "Name='cloudflared.exe'" -ErrorAction SilentlyContinue |
+            Where-Object { $_.CommandLine -like '*run*--token*' }
+        if (-not $tokProc -and (Test-Path $tokFile)) {
+            $tok = (Get-Content $tokFile -Raw).Trim()
+            Start-Process -FilePath $cf -ArgumentList @('tunnel','--no-autoupdate','run','--token',$tok) `
+                -WindowStyle Hidden -RedirectStandardOutput (Join-Path $cache 'nt.out.log') -RedirectStandardError (Join-Path $cache 'nt.err.log')
+            $actions += '命名隧道'
+        }
+    }
+    $tunnelAlive = $namedTunnel -or (@(Get-Process cloudflared -ErrorAction SilentlyContinue).Count -gt 0)
     if (-not $tunnelAlive) {
         Start-Tunnel
         $bad = 0
         $actions += '隧道'
     } elseif (Test-WebPort) {
         # 进程在但地址文件可能过期：以日志最新地址为准
-        $logged = Get-LoggedUrl
-        if ($logged) { Save-Url $logged | Out-Null }
         $u = ''
-        if (Test-Path $urlf) { $u = (Get-Content $urlf -Raw -Encoding UTF8).Trim() }
+        if ($namedTunnel) {
+            $nf = Join-Path $web 'data\named-tunnel.txt'
+            if (Test-Path $nf) { $u = (Get-Content $nf -Raw -Encoding UTF8).Trim() }
+        } else {
+            $logged = Get-LoggedUrl
+            if ($logged) { Save-Url $logged | Out-Null }
+            if (Test-Path $urlf) { $u = (Get-Content $urlf -Raw -Encoding UTF8).Trim() }
+        }
         if (Test-PublicHealth $u) {
             $bad = 0
         } else {
             $bad++
             Log ('公网健康检查失败（连续第 ' + $bad + ' 次）address=' + $u)
-            if ($bad -ge 3) {
+            if ($bad -ge 3 -and -not $namedTunnel) {
                 Log '公网连续不通，重启隧道换地址'
                 Stop-Process -Name cloudflared -Force -ErrorAction SilentlyContinue
                 Start-Sleep -Seconds 2

@@ -227,3 +227,18 @@ node tools\seo-build.mjs
 **上域名那天要做三件事**：① 用 `SITE_URL` 重跑 `tools\seo-build.mjs`；② 在守护脚本里给服务设同名 `SITE_URL` 环境变量（否则卡片页 canonical 会跟着请求的临时隧道域走）；③ 到百度搜索资源平台 / 必应 / Google Search Console 提交 `https://域名/sitemap.xml`。
 
 抓取容量提示：sitemap 已接近 26k 条，单文件上限是 5 万条 / 50MB，暂时不用拆分；到 4 万条以上再拆成 `sitemap-zi-1.xml` 并用 `sitemap.xml` 做索引。
+
+## 反爬（2026-12-07 起）
+
+对外内容被整站镜像的风险，按「边缘挡 UA → 源站限速并锁数据入口 → 内容埋水印」三层做。**完整说明、阈值、验收与取证流程见 [`deploy/ANTI-SCRAPE.md`](../deploy/ANTI-SCRAPE.md)**，这里只记代码位置。
+
+| 文件 | 作用 |
+| --- | --- |
+| `web/guard.mjs` | 守卫本体：真实 IP（`CF-Connecting-IP`，只信回环对端）、UA/路径分类、令牌桶限速、爬取形态判定、卡片 JSON 闸门、蜜罐拉黑、零宽水印、`web/data/guard.log` 与 `guard-blocks.json` |
+| `web/bots.mjs` | 爬虫特征库；`tools/seo-build.mjs` 生成 robots 的 AI 组也从这里读，改一处三处生效 |
+| `web/server.mjs` | 请求入口第一行 `await guard.check(...)`；`/cards/*.json` 走闸门；HTML 响应 `guard.inject()` 加水印 |
+| `web/guard-report.mjs` | 看日志：`node web/guard-report.mjs --days 7`；水印溯源：`--canary "粘贴正文"` |
+| `web/test-guard.mjs` / `web/test-guard-live.mjs` | 单元测试 / 起服务后的端到端测试（后者默认打 8099） |
+| `deploy/cloudflare/anti-scrape.ps1` | 把 AI UA、内部路径、字卡限速、图片缓存推到 Cloudflare 边缘（`-Verify` / 预演 / `-Apply`） |
+
+要点：`/cards/index.json`、`/cards/slim.json`、`/claims-index.json` 等**对外 404**（本机直连仍可取，`app.html`/`test.html` 请在本机 8088 用）；裸抓 `/cards/<字>.json` 返回 403，必须由站内页面发起；`x-guard-key` 请求头是运维口令（`web/data/guard-token.txt`），本机 curl 自测与监控探活用它。

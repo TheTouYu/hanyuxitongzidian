@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { AI_BOTS, SEO_BOTS } from '../web/bots.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -109,21 +110,24 @@ writeFileSync(join(PUBLIC, 'sitemap.xml'), indexXml, 'utf8');
 
 /* ------------------------------------------------------------------ robots */
 
-writeFileSync(
-  join(PUBLIC, 'robots.txt'),
-  [
-    'User-agent: *',
-    'Allow: /',
-    'Disallow: /api/',
-    'Disallow: /admin',
-    'Disallow: /app.html',
-    'Disallow: /test.html',
-    '',
-    'Sitemap: ' + ORIGIN + '/sitemap.xml',
-    '',
-  ].join('\n'),
-  'utf8'
-);
+// 两组：默许正常读者与搜索引擎；AI 训练/商业抓取器一律全站拒。
+// 名单从 web/bots.mjs 读，跟源站守卫同一份，不要在别处再抄一遍。
+const ROBOTS = [
+  'User-agent: *',
+  'Allow: /',
+  'Disallow: /api/',
+  'Disallow: /cards/',
+  'Disallow: /admin',
+  'Disallow: /app.html',
+  'Disallow: /test.html',
+  '',
+  '# 本站内容受著作权保护，不授权用于模型训练或数据集镜像',
+  ...AI_BOTS.flatMap((ua) => [`User-agent: ${ua}`, 'Disallow: /', '']),
+  ...SEO_BOTS.flatMap((ua) => [`User-agent: ${ua}`, 'Disallow: /', '']),
+  'Sitemap: ' + ORIGIN + '/sitemap.xml',
+  '',
+].join('\n');
+writeFileSync(join(PUBLIC, 'robots.txt'), ROBOTS, 'utf8');
 
 /* ------------------------------------------------------------------ 目录页 */
 
