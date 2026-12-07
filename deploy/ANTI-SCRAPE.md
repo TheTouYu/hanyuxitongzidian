@@ -39,6 +39,8 @@
 | `GUARD_CANARY` | `1` | 页面零宽水印，`0` 关 |
 | `GUARD_KEY` | 自动生成 | 运维口令，见 `web/data/guard-token.txt`；请求头 `x-guard-key` |
 | `GUARD_CRAWL_MAX` | `250` | 15 分钟内不同卡片数上限 |
+| `GUARD_UA_MAX` | `50` | 同一 IP 10 分钟内被 UA 拒多少次后升级为封 IP（6 小时） |
+| `GUARD_INTERNAL_MAX` | `8` | 同一 IP 1 小时内探内部路径几次后封 IP（2 小时） |
 | `GUARD_STRIKES_MAX` | `5` | 触发限速后再犯几次升级为封禁 |
 | `GUARD_HONEYPOT_BLOCK_MS` | `86400000` | 探路路径（`/wp-admin`、`/__hp/`、`/knowledge/` 等）命中封多久 |
 | `GUARD_LOG_MAX` | `8388608` | 日志到 8MB 滚一份 `.1` |
@@ -137,7 +139,8 @@ node web\guard-report.mjs --canary "<粘贴的正文片段>"
 
 - **自己或监控被拦**：用 `x-guard-key` 请求头（`web/data/guard-token.txt`），不要把自己的 IP 写进白名单代码。
 - **临时全关**：`$env:GUARD_MODE='off'` 后重启；只在排障时用。
-- **解封某个 IP**：删 `web/data/guard-blocks.json` 里对应条目（或整个文件），守卫 5 分钟内会重写；重启服务立即生效。
+- **解封某个 IP**：把 `web/data/guard-blocks.json` 里对应条目删掉（或整个文件写成 `{}`）。下一次该 IP 的请求会触发重载，当场放行，**不用重启**；5 分钟一轮的巡检也会重载。注意别在爬虫正猛的时候改，它可能刚被封又被写回去——先看清 `until` 与 `reason`。
+- **守护脚本的公网健康检查**会带 `x-guard-key`，所以本机 IP 被自己限速时不会误报「公网不通」。
 - **内部工具页**：`/app.html`、`/test.html` 现在线上不可用（robots 屏蔽 + 守卫 404），需要时在本机 `http://127.0.0.1:8088/app.html` 打开。
 - **SEO 页面被 429**：先查 `guard.log` 里该路径的原因；`card` 类 429 多是同一 IP 短时间翻太多字卡，属正常保护。
 

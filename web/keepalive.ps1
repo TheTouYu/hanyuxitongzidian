@@ -92,9 +92,13 @@ try {
         param([string]$Url)
         if (-not $Url) { return $false }
         $target = $Url.TrimEnd('/') + '/api/health'
+        # 带上运维口令：本机公网健康检查不该被自己的反爬限速挡成 429
+        $key = ''
+        $kf = Join-Path $web 'data\guard-token.txt'
+        if (Test-Path $kf) { $key = (Get-Content $kf -Raw -Encoding UTF8).Trim() }
         # 两次尝试：链路偶发抖动不该被当成故障去换隧道（换一次地址就变一次）
         for ($k = 0; $k -lt 2; $k++) {
-            & $node -e "fetch(process.argv[1],{signal:AbortSignal.timeout(20000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" $target 2>$null | Out-Null
+            & $node -e "fetch(process.argv[1],{signal:AbortSignal.timeout(20000),headers:{'x-guard-key':process.argv[2]||''}}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" $target $key 2>$null | Out-Null
             if ($LASTEXITCODE -eq 0) { return $true }
             if ($k -eq 0) { Start-Sleep -Seconds 4 }
         }

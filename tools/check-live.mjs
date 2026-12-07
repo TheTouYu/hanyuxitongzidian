@@ -2,9 +2,11 @@
 //
 // 用法：node tools/check-live.mjs
 //       SITE_URL=https://你的域名 node tools/check-live.mjs
+//       GUARD_SKIP_INTERNAL=1 node tools/check-live.mjs   # 跳过两个内部路径探测
 //
-// 期望：正常页面 200、裸取数据 403/404、AI 爬虫 403、搜索引擎 200。
-// 注意：本机 IP 若已在源站黑名单里会整体 429，先等一会儿或删 web/data/guard-blocks.json。
+// 注意：本脚本会探两个内部路径（/cards/index.json、/claims-index.json），
+// 每次运行算 2 次「内部路径探测」；守卫的上限是 1 小时 8 次，所以一小时内别跑超过 4 次，
+// 否则本机公网 IP 会被封 2 小时。
 
 import { decodeCanary } from '../web/guard.mjs';
 
@@ -47,10 +49,14 @@ async function main() {
   ok('站内 fetch 可取卡片 JSON（200）', same.status === 200, String(same.status));
   ok('卡片 JSON 带 noindex', String(same.headers.get('x-robots-tag') || '') === 'noindex');
 
-  const idx = await get('/cards/index.json');
-  ok('全量索引对外 404', idx.status === 404, String(idx.status));
-  const claims = await get('/claims-index.json');
-  ok('claims-index 对外 404', claims.status === 404, String(claims.status));
+  if (process.env.GUARD_SKIP_INTERNAL === '1') {
+    console.log('  --   跳过内部路径检查（GUARD_SKIP_INTERNAL=1）');
+  } else {
+    const idx = await get('/cards/index.json');
+    ok('全量索引对外 404', idx.status === 404, String(idx.status));
+    const claims = await get('/claims-index.json');
+    ok('claims-index 对外 404', claims.status === 404, String(claims.status));
+  }
 
   const gpt = await get('/', { 'user-agent': 'GPTBot/1.1' });
   ok('GPTBot 被 403', gpt.status === 403, String(gpt.status));

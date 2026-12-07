@@ -79,10 +79,10 @@ const CONFIG = {
   uaBlock: num('GUARD_UA_BLOCK_MS', 6 * HOUR),
   honeypotBlock: num('GUARD_HONEYPOT_BLOCK_MS', 24 * HOUR),
   crawlBlock: num('GUARD_CRAWL_BLOCK_MS', 60 * MIN),
-  // 内部路径探测：3 次 / 小时 → 封 6 小时
-  internalMax: num('GUARD_INTERNAL_MAX', 3),
+  // 内部路径探测：1 小时 8 次 → 封 2 小时（读者点到旧链接不该被重罚，扫描器会连试几十个）
+  internalMax: num('GUARD_INTERNAL_MAX', 8),
   internalWindow: num('GUARD_INTERNAL_WINDOW_MS', 60 * MIN),
-  internalBlock: num('GUARD_INTERNAL_BLOCK_MS', 6 * HOUR),
+  internalBlock: num('GUARD_INTERNAL_BLOCK_MS', 2 * HOUR),
 };
 
 const COOKIE = 'sh_g';
@@ -236,20 +236,29 @@ export function createGuard(opts) {
   const stats = { since: Date.now(), requests: 0, blocked: 0, limited: 0, byReason: {} };
   let logSize = 0;
   let dirty = false;
+  let blockMtime = 0;
 
   try {
     logSize = existsSync(LOG_FILE) ? statSync(LOG_FILE).size : 0;
   } catch {
     logSize = 0;
   }
-  try {
-    const raw = JSON.parse(readFileSync(BLOCK_FILE, 'utf8'));
-    for (const [ip, v] of Object.entries(raw || {})) {
-      if (v && Number(v.u) > Date.now()) blocks.set(ip, { until: Number(v.u), reason: String(v.r || '') });
+
+  function loadBlocks() {
+    blocks.clear();
+    blockMtime = 0;
+    dirty = false;
+    try {
+      blockMtime = statSync(BLOCK_FILE).mtimeMs;
+      const raw = JSON.parse(readFileSync(BLOCK_FILE, 'utf8'));
+      for (const [ip, v] of Object.entries(raw || {})) {
+        if (v && Number(v.u) > Date.now()) blocks.set(ip, { until: Number(v.u), reason: String(v.r || '') });
+      }
+    } catch {
+      /* 没有封禁文件，或内容坏了：就当全空 */
     }
-  } catch {
-    /* 首次运行没有封禁文件 */
   }
+  loadBlocks();
 
   // ---- 日志 ----
   function logLine(obj) {
@@ -291,6 +300,7 @@ export function createGuard(opts) {
     for (const [ip, v] of blocks) if (v.until > now) out[ip] = { u: v.until, r: v.reason };
     try {
       writeFileSync(BLOCK_FILE, JSON.stringify(out));
+      blockMtime = statSync(BLOCK_FILE).mtimeMs;
     } catch {
       /* 忽略 */
     }
@@ -486,8 +496,19 @@ export function createGuard(opts) {
       return fail(info, 404, 'internal');
     }
 
-    // 3) 已在黑名单
-    const bl = blocks.get(ip);
+    // 3) 已在黑名单（封禁文件被人工改过就先重载，便于就地解封，不必重启）
+    let bl = blocks.get(ip);
+    if (bl && bl.until > now) {
+      try {
+        const m = existsSync(BLOCK_FILE) ? statSync(BLOCK_FILE).mtimeMs : 0;
+        if (m !== blockMtime) {
+          loadBlocks();
+          bl = blocks.get(ip);
+        }
+      } catch {
+        /* 忽略 */
+      }
+    }
     if (bl) {
       if (bl.until > now) {
         blockLog({ t: now, ip, m: method, p: path, s: 429, r: bl.reason, until: bl.until });
@@ -616,6 +637,14 @@ export function createGuard(opts) {
     for (const [k, v] of internalHits) if (now - v.at > cfg.internalWindow) internalHits.delete(k);
     for (const [k, v] of botCache) if (v.until < now) botCache.delete(k);
     for (const [k, v] of blocks) if (v.until < now) blocks.delete(k);
+    // 运维手工改过封禁文件（删条目 = 解封）→ 自动重载，不用重启服务；
+    // 放在回写之前，免得把人工改动盖掉
+    try {
+      const m = existsSync(BLOCK_FILE) ? statSync(BLOCK_FILE).mtimeMs : 0;
+      if (m !== blockMtime) loadBlocks();
+    } catch {
+      /* 忽略 */
+    }
     if (dirty) saveBlocks();
   }, 5 * MIN);
   if (sweeper.unref) sweeper.unref();
