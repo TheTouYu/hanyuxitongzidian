@@ -40,34 +40,47 @@ if (-not $Token) {
 }
 $Headers = @{ Authorization = "Bearer $Token"; 'Content-Type' = 'application/json' }
 
-function Get-ErrorDetail($err) {
-    # 取 Cloudflare 返回的 JSON 正文；PS 5.1（WebResponse）与 PS 7（HttpResponseMessage）两条路都试
-    $text = ''
-    try {
-        $resp = $err.Exception.Response
-        if ($resp) {
-            if ($resp -is [System.Net.Http.HttpResponseMessage]) {
-                $text = $resp.Content.ReadAsStringAsync().GetAwaiter().GetResult()
-            } elseif ($resp.GetResponseStream) {
-                $sr = New-Object System.IO.StreamReader($resp.GetResponseStream())
-                $text = $sr.ReadToEnd()
-                $sr.Close()
-            }
-        }
-    } catch { }
-    if (-not $text) { try { $text = $err.ErrorDetails.Message } catch { } }
-    return [string]$text
-}
+# 用 HttpClient 而不是 Invoke-RestMethod：后者出错时经常拿不到响应正文，
+# 而 Cloudflare 的 400 只有正文里的 errors[].message 才说清哪个字段不对。
+try { Add-Type -AssemblyName System.Net.Http -ErrorAction Stop } catch { }
+$script:httpClient = $null
+try {
+    $script:httpClient = New-Object System.Net.Http.HttpClient
+    $script:httpClient.Timeout = [TimeSpan]::FromSeconds(40)
+} catch { }
 
 function Api {
     param([string]$Method, [string]$Path, $Body)
+    $json = $null
+    if ($null -ne $Body) { $json = ($Body | ConvertTo-Json -Depth 12 -Compress) }
+    if ($ShowPayload -and $json) { Write-Host ('  [发送] ' + $json) -ForegroundColor DarkGray }
+
+    if ($script:httpClient) {
+        $req = New-Object System.Net.Http.HttpRequestMessage
+        $req.Method = New-Object System.Net.Http.HttpMethod($Method)
+        $req.RequestUri = New-Object Uri("$API$Path")
+        $req.Headers.Authorization = New-Object System.Net.Http.Headers.AuthenticationHeaderValue('Bearer', $Token)
+        if ($json) {
+            $req.Content = New-Object System.Net.Http.StringContent($json, [Text.Encoding]::UTF8, 'application/json')
+        }
+        $resp = $script:httpClient.SendAsync($req).GetAwaiter().GetResult()
+        $text = $resp.Content.ReadAsStringAsync().GetAwaiter().GetResult()
+        if (-not $resp.IsSuccessStatusCode) {
+            if (-not $text) { $text = '(Cloudflare 未返回正文)' }
+            throw "Cloudflare API $Method $Path → HTTP $([int]$resp.StatusCode)`n$text"
+        }
+        if (-not $text) { return $null }
+        return ($text | ConvertFrom-Json)
+    }
+
+    # 兜底（拿不到 HttpClient 时）
     $call = @{ Method = $Method; Uri = "$API$Path"; Headers = $Headers; TimeoutSec = 40 }
-    if ($null -ne $Body) { $call.Body = ($Body | ConvertTo-Json -Depth 12 -Compress) }
-    if ($ShowPayload -and $call.Body) { Write-Host ('  [发送] ' + $call.Body) -ForegroundColor DarkGray }
+    if ($json) { $call.Body = $json }
     try {
         return Invoke-RestMethod @call
     } catch {
-        $detail = Get-ErrorDetail $_
+        $detail = ''
+        try { $detail = $_.ErrorDetails.Message } catch { }
         if (-not $detail) { $detail = '(无响应正文)' }
         throw "Cloudflare API $Method $Path 失败：$($_.Exception.Message)`n$detail"
     }
@@ -106,10 +119,10 @@ $aiUas = @(
     'perplexity', 'cohere', 'meta-externalagent', 'amazonbot', 'diffbot', 'imagesift',
     'omgili', 'youbot', 'timpibot', 'webzio', 'bytespider'
 )
-$uaExpr = '(' + (($aiUas | ForEach-Object { '(lower(http.user_agent) contains "' + $_ + '")' }) -join ' or ') + ')'
+$uaExpr = '(' + (($aiUas | ForEach-Object { '(http.user_agent contains "' + $_ + '")' }) -join ' or ') + ')'
 
 $toolUas = @('curl/', 'wget/', 'python-requests', 'python-urllib', 'scrapy', 'headlesschrome', 'puppeteer', 'playwright', 'go-http-client', 'okhttp', 'java/')
-$toolExpr = '(' + (($toolUas | ForEach-Object { '(lower(http.user_agent) contains "' + $_ + '")' }) -join ' or ') + ')'
+$toolExpr = '(' + (($toolUas | ForEach-Object { '(http.user_agent contains "' + $_ + '")' }) -join ' or ') + ')'
 
 $internalPaths = @(
     '/claims-index.json', '/docx-index.json', '/photo-index.json', '/photo-audit.json',
@@ -122,9 +135,15 @@ $probeExpr = '((starts_with(http.request.uri.path, "/__hp/")) or (starts_with(ht
 $customRules = @(
     [ordered]@{
         action      = 'block'
-        description = '[sh-guard] 拒绝 AI 训练与自动化抓取 UA'
+        description = '[sh-guard] 拒绝 AI 训练爬虫 UA'
         enabled     = $true
-        expression  = "$uaExpr or $toolExpr or (http.user_agent eq "")"
+        expression  = $uaExpr
+    },
+    [ordered]@{
+        action      = 'block'
+        description = '[sh-guard] 拒绝脚本/自动化工具 UA'
+        enabled     = $true
+        expression  = $toolExpr
     },
     [ordered]@{
         action      = 'block'
@@ -211,7 +230,7 @@ foreach ($spec in $specs) {
     $rs = Get-Ruleset $spec.Phase
     $keep = @()
     if ($rs -and $rs.rules) {
-        $keep = @($rs.rules | Where-Object { $_.description -notlike '[sh-guard]*' })
+        $keep = @($rs.rules | Where-Object { -not ([string]$_.description).StartsWith('[sh-guard]') })
         Write-Host ("  现有 {0} 条，其中保留（非本脚本）{1} 条" -f @($rs.rules).Count, $keep.Count)
     }
     $merged = @($keep) + @($spec.Rules)
@@ -221,7 +240,7 @@ foreach ($spec in $specs) {
     }
     if (-not $Apply) {
         Write-Host '  [预演] 将提交以下规则：' -ForegroundColor Yellow
-        $merged | Where-Object { $_.description -like '[sh-guard]*' } | ForEach-Object {
+        $merged | Where-Object { ([string]$_.description).StartsWith('[sh-guard]') } | ForEach-Object {
             Write-Host ("    - {0}：{1}" -f $_.description, $_.expression)
         }
         continue
