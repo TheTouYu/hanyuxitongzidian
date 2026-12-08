@@ -29,6 +29,10 @@ param(
 $ErrorActionPreference = 'Stop'
 $API = 'https://api.cloudflare.com/client/v4'
 
+# Windows PowerShell 5.1 在部分机器上默认只开 TLS 1.0，调 Cloudflare API 会报
+# 「无法建立 SSL/TLS 的安全通道」；这里显式开 1.2（PowerShell 7 会忽略）。
+try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch { }
+
 if (-not $Token) {
     throw '缺 API 令牌：先 set $env:CF_API_TOKEN，或 -Token 传入。核心规则要 Zone.WAF Edit + Zone.Zone Read；带缓存规则再加 Zone.Cache Rules Edit（找不到权限就加 -SkipCache）。'
 }
