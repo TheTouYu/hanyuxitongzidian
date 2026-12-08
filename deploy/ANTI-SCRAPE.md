@@ -89,12 +89,14 @@ curl.exe -s -o NUL -w "%{http_code}`n" https://xitonghanzi.com/cards/index.json
 curl.exe -s -o NUL -w "%{http_code}`n" -A "GPTBot/1.1" https://xitonghanzi.com/
 ```
 
-本机自测若被限速挡住，用运维口令：
+本机自测若被限速挡住，用运维口令（**只在源站有效**）：
 
 ```powershell
 $k = Get-Content web\data\guard-token.txt -Raw
-curl.exe -s -o NUL -w "%{http_code}`n" -H "x-guard-key: $($k.Trim())" -A "curl/8.5.0" https://xitonghanzi.com/
+curl.exe -s -o NUL -w "%{http_code}`n" -H "x-guard-key: $($k.Trim())" -A "curl/8.5.0" http://127.0.0.1:8088/
 ```
+
+> 边缘规则上线后，公网请求若自称 `curl/`、`python-requests`、`headlesschrome` 等，会在 Cloudflare 入口就被 403，**根本到不了源站**，运维口令自然也救不了。公网自测请带浏览器 UA（`tools\check-live.mjs` 已经这么做）；确实要用 curl 测公网，就临时在面板给这条 IP 加一条 Skip 规则，测完删掉。
 
 **边缘（一次性）**
 
@@ -142,8 +144,8 @@ node web\guard-report.mjs --canary "<粘贴的正文片段>"
 
 ## 5. 误伤与解封
 
-- **自己或监控被拦**：用 `x-guard-key` 请求头（`web/data/guard-token.txt`），不要把自己的 IP 写进白名单代码。
-- **临时全关**：`$env:GUARD_MODE='off'` 后重启；只在排障时用。
+- **自己或监控被拦**：区分两层——被源站拦（429/403 `ua`）用 `x-guard-key` 请求头（`web/data/guard-token.txt`）；被边缘拦（403，事件里显示 `[sh-guard]` 规则）则运维口令无效，得改 UA 或在面板加 Skip 规则。不要把自己的 IP 写进白名单代码。
+- **临时全关**：`$env:GUARD_MODE='off'` 后重启（只关源站守卫，不关边缘）；只在排障时用。
 - **解封某个 IP**：把 `web/data/guard-blocks.json` 里对应条目删掉（或整个文件写成 `{}`）。下一次该 IP 的请求会触发重载，当场放行，**不用重启**；5 分钟一轮的巡检也会重载。注意别在爬虫正猛的时候改，它可能刚被封又被写回去——先看清 `until` 与 `reason`。
 - **守护脚本的公网健康检查**会带 `x-guard-key`，所以本机 IP 被自己限速时不会误报「公网不通」。
 - **内部工具页**：`/app.html`、`/test.html` 现在线上不可用（robots 屏蔽 + 守卫 404），需要时在本机 `http://127.0.0.1:8088/app.html` 打开。
