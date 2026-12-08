@@ -21,14 +21,16 @@ param(
     [string]$Zone = 'xitonghanzi.com',
     [string]$Token = $env:CF_API_TOKEN,
     [switch]$Apply,
-    [switch]$Verify
+    [switch]$Verify,
+    # 只建 WAF 三条 + 限速，不碰缓存规则（令牌没有 Cache Rules 权限时用）
+    [switch]$SkipCache
 )
 
 $ErrorActionPreference = 'Stop'
 $API = 'https://api.cloudflare.com/client/v4'
 
 if (-not $Token) {
-    throw '缺 API 令牌：先 set $env:CF_API_TOKEN，或 -Token 传入。权限要 Zone.WAF Edit、Zone.Cache Rules Edit、Zone Read。'
+    throw '缺 API 令牌：先 set $env:CF_API_TOKEN，或 -Token 传入。核心规则要 Zone.WAF Edit + Zone.Zone Read；带缓存规则再加 Zone.Cache Rules Edit（找不到权限就加 -SkipCache）。'
 }
 $Headers = @{ Authorization = "Bearer $Token"; 'Content-Type' = 'application/json' }
 
@@ -165,11 +167,18 @@ if ($Verify) {
     exit 0
 }
 
-foreach ($spec in @(
-        @{ Phase = 'http_request_firewall_custom'; Rules = $customRules; Label = '自定义 WAF' },
-        @{ Phase = 'http_ratelimit'; Rules = $rateRules; Label = '限速' },
-        @{ Phase = 'http_request_cache_settings'; Rules = $cacheRules; Label = '缓存' }
-    )) {
+$specs = @(
+    @{ Phase = 'http_request_firewall_custom'; Rules = $customRules; Label = '自定义 WAF' },
+    @{ Phase = 'http_ratelimit'; Rules = $rateRules; Label = '限速' }
+)
+if (-not $SkipCache) {
+    $specs += @{ Phase = 'http_request_cache_settings'; Rules = $cacheRules; Label = '缓存' }
+} else {
+    Write-Host "`n（-SkipCache：跳过缓存规则，只推 WAF 与限速）" -ForegroundColor DarkYellow
+}
+
+$failed = @()
+foreach ($spec in $specs) {
     Write-Host "`n=== $($spec.Label)：$($spec.Phase) ===" -ForegroundColor Cyan
     $rs = Get-Ruleset $spec.Phase
     $keep = @()
@@ -189,8 +198,14 @@ foreach ($spec in @(
         }
         continue
     }
-    $out = Put-Ruleset $spec.Phase $merged ("[sh-guard] " + $spec.Label)
-    Write-Host ("  已提交，边缘现有 {0} 条" -f @($out.rules).Count) -ForegroundColor Green
+    try {
+        $out = Put-Ruleset $spec.Phase $merged ("[sh-guard] " + $spec.Label)
+        Write-Host ("  已提交，边缘现有 {0} 条" -f @($out.rules).Count) -ForegroundColor Green
+    } catch {
+        $failed += $spec.Label
+        Write-Host ("  [失败] {0} 未提交：{1}" -f $spec.Label, $_.Exception.Message) -ForegroundColor Red
+        Write-Host '         继续处理其余 phase。' -ForegroundColor Yellow
+    }
 }
 
 if (-not $Apply) {
@@ -206,4 +221,12 @@ if (-not $Apply) {
     Write-Host '  3) 不建议默认开：同页筛选 Client-side abuse → Hotlink Protection。'
     Write-Host '     开了能挡盗链，但 Cloudflare 明说会让图片在 Google 图片里不显示；真发现盗链再开。'
     Write-Host '  4) 安全级别保持默认 Medium，不要常开 Under Attack（会挑战搜索引擎）。'
+}
+
+if ($failed.Count -gt 0) {
+    Write-Host ("`n未成功：{0}。" -f ($failed -join '、')) -ForegroundColor Yellow
+    Write-Host 'WAF 与限速只要成功了，反爬核心就已生效；缓存规则是加速用的，可稍后再补：' -ForegroundColor Yellow
+    Write-Host '  · 令牌补上 Zone.Cache Rules Edit 后重跑；或' -ForegroundColor Yellow
+    Write-Host '  · 加 -SkipCache 只推核心规则。' -ForegroundColor Yellow
+    exit 1
 }
