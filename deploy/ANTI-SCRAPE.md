@@ -1,4 +1,4 @@
-# 反爬与防盗用（2026-12-07 起）
+﻿# 反爬与防盗用（2026-12-07 起）
 
 > 一句话：**边缘挡明显是抓取器的、源站按真实 IP 限速并锁住数据入口、内容里埋可溯源的零宽水印。**
 > 目标是让「整站镜像」从「一个脚本跑一夜」变成「要几十条代理、跑好几天、还留下可对质的痕迹」。
@@ -99,7 +99,7 @@ curl.exe -s -o NUL -w "%{http_code}`n" -H "x-guard-key: $($k.Trim())" -A "curl/8
 **边缘（一次性）**
 
 ```powershell
-$env:CF_API_TOKEN = '面板 → 我的资料 → API 令牌 → 编辑区域 WAF + 缓存规则 + 区域读取'
+$env:CF_API_TOKEN = '面板 → 头像 → 设置（Settings）→ User settings → API credentials → API tokens；权限 Zone.WAF Edit + Zone.Cache Rules Edit + Zone.Zone Read（新版界面已没有 My Profile，直接开 dash.cloudflare.com/profile/api-tokens 也行）'
 .\deploy\cloudflare\anti-scrape.ps1 -Verify     # 看现在有什么
 .\deploy\cloudflare\anti-scrape.ps1             # 预演
 .\deploy\cloudflare\anti-scrape.ps1 -Apply      # 提交

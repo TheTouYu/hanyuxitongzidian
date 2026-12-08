@@ -10,7 +10,7 @@
 # 手建的其他规则；若同 phase 还没有入口规则集，会改为新建。
 #
 # 用法：
-#   $env:CF_API_TOKEN = '在 Cloudflare 面板 → 我的资料 → API 令牌 里建，权限 Zone.WAF Edit + Zone.Cache Rules Edit'
+#   $env:CF_API_TOKEN = '面板 → 头像 → 设置（Settings）→ User settings → API credentials → API tokens 里建；'`n#                       权限 Zone.WAF Edit + Zone.Cache Rules Edit + Zone.Zone Read（新版界面已没有 My Profile 入口）
 #   .\deploy\cloudflare\anti-scrape.ps1                      # 只打印，不提交（默认）
 #   .\deploy\cloudflare\anti-scrape.ps1 -Apply               # 真的提交
 #   .\deploy\cloudflare\anti-scrape.ps1 -Verify              # 看边缘现在有什么规则
