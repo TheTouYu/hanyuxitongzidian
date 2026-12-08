@@ -453,6 +453,7 @@ JSON 结构：
 | `check-cardhygiene.py` | 栏文是否残留「本義：」等标签、zizu.text 是否等于组题 | 每次 |
 | `check-luodian.py <部…>` | 桥句长度/连词/复述（F1–F8） | 新卡严格模式必跑 |
 | `check-shiyi.py` | 全库族卡釋義 vs 原稿（需 `.tmp-charmap.json`） | 整部合并后 |
+| `check-section-source.py` | 每卡正文栏（本義/轉義/辯證/音源/釋義）是否取自「所属卷」原文：A 部头/二级整段在别卷（张冠李戴，退出码 1）、B 三级见别卷（多属卷标问题）、C 全库找不到（早期改写） | 批量脚本改过正文后、或怀疑某卡串了别字时 |
 | `check-aliases.py` / `check-head-alias.py` | 别名缺口/该建未建 | 抽查 |
 | `check-family.py` / `check-groups.py` / `check-prefix.py` | 族表/组题/栏文重复前缀单点检查 | 抽查 |
 | `check-photos.py` | 有图无注/空图注统计 | 图片批次后 |
