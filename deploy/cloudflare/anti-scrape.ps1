@@ -23,7 +23,9 @@ param(
     [switch]$Apply,
     [switch]$Verify,
     # 只建 WAF 三条 + 限速，不碰缓存规则（令牌没有 Cache Rules 权限时用）
-    [switch]$SkipCache
+    [switch]$SkipCache,
+    # 打印实际发送的 JSON（排错用）
+    [switch]$ShowPayload
 )
 
 $ErrorActionPreference = 'Stop'
@@ -38,14 +40,35 @@ if (-not $Token) {
 }
 $Headers = @{ Authorization = "Bearer $Token"; 'Content-Type' = 'application/json' }
 
+function Get-ErrorDetail($err) {
+    # 取 Cloudflare 返回的 JSON 正文；PS 5.1（WebResponse）与 PS 7（HttpResponseMessage）两条路都试
+    $text = ''
+    try {
+        $resp = $err.Exception.Response
+        if ($resp) {
+            if ($resp -is [System.Net.Http.HttpResponseMessage]) {
+                $text = $resp.Content.ReadAsStringAsync().GetAwaiter().GetResult()
+            } elseif ($resp.GetResponseStream) {
+                $sr = New-Object System.IO.StreamReader($resp.GetResponseStream())
+                $text = $sr.ReadToEnd()
+                $sr.Close()
+            }
+        }
+    } catch { }
+    if (-not $text) { try { $text = $err.ErrorDetails.Message } catch { } }
+    return [string]$text
+}
+
 function Api {
     param([string]$Method, [string]$Path, $Body)
     $call = @{ Method = $Method; Uri = "$API$Path"; Headers = $Headers; TimeoutSec = 40 }
     if ($null -ne $Body) { $call.Body = ($Body | ConvertTo-Json -Depth 12 -Compress) }
+    if ($ShowPayload -and $call.Body) { Write-Host ('  [发送] ' + $call.Body) -ForegroundColor DarkGray }
     try {
         return Invoke-RestMethod @call
     } catch {
-        $detail = $_.ErrorDetails.Message
+        $detail = Get-ErrorDetail $_
+        if (-not $detail) { $detail = '(无响应正文)' }
         throw "Cloudflare API $Method $Path 失败：$($_.Exception.Message)`n$detail"
     }
 }
@@ -144,7 +167,8 @@ $cacheRules = @(
         action_parameters = [ordered]@{
             cache    = $true
             edge_ttl = [ordered]@{
-                mode    = 'override_ttl'
+                # Cloudflare 现行取值为 respect_origin / override_origin / bypass_by_default
+                mode    = 'override_origin'
                 default = 2592000
             }
         }
@@ -208,7 +232,39 @@ foreach ($spec in $specs) {
     } catch {
         $failed += $spec.Label
         Write-Host ("  [失败] {0} 未提交：{1}" -f $spec.Label, $_.Exception.Message) -ForegroundColor Red
-        Write-Host '         继续处理其余 phase。' -ForegroundColor Yellow
+        # 多条规则的 phase 失败时，逐条重试，把 Cloudflare 对具体哪一条的报错打出来
+        $rows = @($spec.Rules)
+        if ($rows.Count -gt 1) {
+            Write-Host '  逐条重试，定位不合法的规则：' -ForegroundColor Yellow
+            $good = @()
+            for ($i = 0; $i -lt $rows.Count; $i++) {
+                $r = $rows[$i]
+                try {
+                    $null = Put-Ruleset $spec.Phase @($r) ("[sh-guard] " + $spec.Label)
+                    $good += $r
+                    Write-Host ("    第 {0} 条「{1}」：通过" -f ($i + 1), $r.description) -ForegroundColor Green
+                } catch {
+                    Write-Host ("    第 {0} 条「{1}」：失败" -f ($i + 1), $r.description) -ForegroundColor Red
+                    Write-Host ("      {0}" -f $_.Exception.Message) -ForegroundColor DarkRed
+                }
+            }
+            if ($good.Count -eq $rows.Count) {
+                # 每条单独都能过：把整批再 PUT 一次，恢复成完整三条
+                try {
+                    $null = Put-Ruleset $spec.Phase $good ("[sh-guard] " + $spec.Label)
+                    $failed = @($failed | Where-Object { $_ -ne $spec.Label })
+                    Write-Host '    三条单独都能通过，已按整批重新提交。' -ForegroundColor Green
+                } catch {
+                    Write-Host ("    整批重提交仍失败：{0}" -f $_.Exception.Message) -ForegroundColor Red
+                }
+            } elseif ($good.Count -gt 0) {
+                try {
+                    $null = Put-Ruleset $spec.Phase $good ("[sh-guard] " + $spec.Label)
+                    Write-Host ("    已保留通过的 {0} 条。" -f $good.Count) -ForegroundColor Yellow
+                } catch { }
+            }
+        }
+        Write-Host '  继续处理其余 phase。' -ForegroundColor Yellow
     }
 }
 
