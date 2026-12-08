@@ -458,6 +458,7 @@ JSON 结构：
 | `check-luodian.py <部…>` | 桥句长度/连词/复述（F1–F8） | 新卡严格模式必跑 |
 | `check-shiyi.py` | 全库族卡釋義 vs 原稿（需 `.tmp-charmap.json`） | 整部合并后 |
 | `check-section-source.py` | 每卡正文栏（本義/轉義/辯證/音源/釋義）是否取自「所属卷」原文：A 部头/二级整段在别卷（张冠李戴，退出码 1）、B 三级见别卷（多属卷标问题）、C 全库找不到（早期改写） | 批量脚本改过正文后、或怀疑某卡串了别字时 |
+| `card-audit.py` | **审校指纹**：`stamp` 把当前卡记为已审（基线 `data/card-audit.json`），`check` 列出与基线不符的卡（改/增/删，退出码 1），`stamp --only 字,字` 只盖审过的一批 | 每批改卡之后、每次提交之前；有改动先列给主人复核再盖章 |
 | `check-aliases.py` / `check-head-alias.py` | 别名缺口/该建未建 | 抽查 |
 | `check-family.py` / `check-groups.py` / `check-prefix.py` | 族表/组题/栏文重复前缀单点检查 | 抽查 |
 | `check-photos.py` | 有图无注/空图注统计 | 图片批次后 |
@@ -623,6 +624,8 @@ $env:PYTHONIOENCODING='utf-8'
 .runtime\python\python.exe tools\check-luodian.py 面       # rows N bad 0
 .runtime\python\python.exe tools\check-shiyi.py            # checked N violations 0
 .runtime\python\python.exe tools\build-card-index.py       # index N / alias M
+.runtime\python\python.exe tools\card-audit.py check       # 审校指纹：改动/新增/已删 都应为 0；有则先报主人复核
+.runtime\python\python.exe tools\check-section-source.py   # A 部头/二级整段取自别卷应为 0
 .runtime\python\python.exe tools\audit-photos.py --doc "D:/字谱智能体/卷五十四  网.docx"   # 整卷：未落位 0
 node tools/check-spa-render.mjs --buses 311-311   # 站内 SPA：checked N bad 0
 ```
@@ -659,6 +662,8 @@ node tools/check-spa-render.mjs --buses 311-311   # 站内 SPA：checked N bad 0
 
 页检：`/card/<字>` 图数对、无 `{{`；`/card/<简体>` 200 或 302。
 提交信息：`cards <字>：…`。
+
+**审校指纹（2026-12-08 主人定：免得审定过的字又被改动变错）**：提交前跑 `tools\card-audit.py check`。输出的「改动/新增/已删」就是这批动过的卡；有就先把清单报给主人复核，通过后再 `stamp`（整批）或 `stamp --only 字,字` 盖章。没盖章就提交，等于把未复核的改动混进已审基线。
 
 ### 11.3 整部提交
 
