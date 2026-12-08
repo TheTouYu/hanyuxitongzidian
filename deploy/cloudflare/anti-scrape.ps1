@@ -197,12 +197,13 @@ if (-not $Apply) {
     Write-Host "`n预演结束。确认无误后加 -Apply 真正提交。" -ForegroundColor Yellow
     Write-Host '提交后到面板 → 安全性 → 事件（Security → Analytics → Events），能看到被边缘直接挡掉的请求。'
 } else {
-    Write-Host "`n规则已推到边缘。面板里还有两项，按需开，不是必须：" -ForegroundColor Green
-    Write-Host '  1) 安全性 → 设置（Security → Settings）→ 筛选 Bot traffic → Bot Fight Mode：'
-    Write-Host '     开了会给可疑机器人出 JS 挑战；对百度/必应抓取有误伤风险，建议先不开，'
-    Write-Host '     确有刷量再开，并第二天去百度抓取诊断复查。'
-    Write-Host '  2) 安全性 → 设置 → 筛选 Client-side abuse → Hotlink Protection：'
-    Write-Host '     开了能挡盗链，但 Cloudflare 明说会让图片在 Google 图片里不显示；'
-    Write-Host '     字形图是本站核心内容，建议先不开，发现盗链再开（或只给 /glyphs/ 开）。'
-    Write-Host '  3) 安全级别保持默认 Medium，不要常开 Under Attack（会挑战搜索引擎）。'
+    Write-Host "`n规则已推到边缘。面板里还有可选项，按需处理：" -ForegroundColor Green
+    Write-Host '  1) 推荐：安全性 → 设置（Security → Settings）→ 筛选 Bot traffic →'
+    Write-Host '     AI Crawler and Agent access policies → Training 选 Block（Search 保持 Allow）→ Save。'
+    Write-Host '     这是 Cloudflare 自带的 AI 训练爬虫开关，不挑战搜索引擎。'
+    Write-Host '  2) 不建议：同页的 Bot Fight Mode。免费版会对可疑机器人出 JS 挑战，百度等抓取器有误伤风险；'
+    Write-Host '     源站已按 UA 拦截，够用。'
+    Write-Host '  3) 不建议默认开：同页筛选 Client-side abuse → Hotlink Protection。'
+    Write-Host '     开了能挡盗链，但 Cloudflare 明说会让图片在 Google 图片里不显示；真发现盗链再开。'
+    Write-Host '  4) 安全级别保持默认 Medium，不要常开 Under Attack（会挑战搜索引擎）。'
 }

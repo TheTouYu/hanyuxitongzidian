@@ -7,7 +7,7 @@
 
 | 层 | 位置 | 管的事 |
 | --- | --- | --- |
-| 边缘 | Cloudflare（`deploy/cloudflare/anti-scrape.ps1`） | AI/脚本 UA 直接拒、内部文件拒、`/card/` 每 IP 限速、字形图长缓存、Bot Fight Mode、防盗链 |
+| 边缘 | Cloudflare（`deploy/cloudflare/anti-scrape.ps1`） | AI/脚本 UA 直接拒、内部文件拒、`/card/` 每 IP 限速、字形图长缓存；面板可再开「AI 训练爬虫 Block」 |
 | 源站 | `web/guard.mjs`（`server.mjs` 请求入口） | 取真实 IP、UA 分类、路径白名单、令牌桶限速、爬取形态判定、卡片 JSON 闸门、蜜罐拉黑、日志与水印 |
 | 内容 | `web/public/robots.txt` + 零宽水印 + 版权声明 | 明示不授权训练/镜像；抄走的正文带不可见标记，可反查 IP 与时间 |
 
@@ -24,7 +24,7 @@
 | AI 训练抓取（GPTBot、CCBot、ClaudeBot、Google-Extended、Bytespider…） | robots 全拒 + 源站 UA 403 + 边缘 UA block；名单在 `web/bots.mjs`，改一处三处生效 |
 | 商业 SEO/数据爬虫（Ahrefs、Semrush、MJ12…） | 同上 |
 | 扫描器探 `/wp-admin`、`/.git/`、`/knowledge/` | 命中即封 24 小时 |
-| 盗链字形图 | Cloudflare Hotlink Protection（面板手工开） |
+| 盗链字形图 | 可选：Cloudflare Hotlink Protection（开了会丢 Google 图片展示，按需） |
 | 抄正文改个名字发出去 | 每页正文埋 10 位十六进制零宽水印，`guard.log` 里有 IP、时间、路径，可反查（见 §4） |
 
 **搜索引擎不受影响**：Googlebot / Bingbot / Baiduspider / Sogou / 360 / Yandex 等只要反查 DNS 确认是真身，就给高配额（300 页/分钟）；冒充这些 UA 的拿不到高配额，只能按普通访客算。
@@ -107,11 +107,12 @@ $env:CF_API_TOKEN = '面板 → 我的资料 → API 令牌 → 编辑区域 WAF
 
 > 免费版限速规则只有 **1 条**：计数周期固定 10 秒、缓解时长最长也是 10 秒、计数特征只支持 IP。脚本推的就是这个规格；若你面板里已有一条别的限速规则，`-Apply` 会因超限被拒，先决定留哪条。
 
-面板里还有两项，**按需开，不是必做**（都有代价，看完再决定）：
+面板里还有几项，**按需处理**（都有代价，看完再决定）：
 
-1. 安全性 → 设置（Security → Settings）→ 筛选 **Bot traffic** → **Bot Fight Mode**：给可疑机器人出 JS 挑战。免费版不能对指定路径跳过，百度/必应这类非 Cloudflare 实名名单里的抓取器有误伤风险；**建议先不开**，确有刷量再开，开完第二天去百度抓取诊断复查。
-2. 安全性 → 设置 → 筛选 **Client-side abuse** → **Hotlink Protection**：挡盗链，但 Cloudflare 明确说会让图片在 Google 图片里不显示。字形图是本站核心内容，**建议先不开**；真发现盗链再开，或只对 `/glyphs/` 用配置规则开。
-3. 安全级别保持默认 **Medium**，**不要常开 Under Attack**（会挑战搜索引擎）。
+1. **推荐**：安全性 → 设置（Security → Settings）→ 筛选 **Bot traffic** → **AI Crawler and Agent access policies** → 把 **Training** 设为 **Block**（Search 保持 Allow，Agents 按需）→ Save。这是 Cloudflare 自带的 AI 训练爬虫开关，不挑战搜索引擎。
+2. **不建议**：同页 **Bot Fight Mode**。免费版会对可疑机器人出 JS 挑战，且不能对指定路径跳过，百度等抓取器有误伤风险；源站已按 UA 拦，够用。
+3. **不建议默认开**：同页筛选 **Client-side abuse** → **Hotlink Protection**。能挡盗链，但 Cloudflare 明确说会让图片在 Google 图片里不显示；真发现盗链再开。
+4. 安全级别保持默认 **Medium**，**不要常开 Under Attack**（会挑战搜索引擎）。
 
 上线后到百度搜索资源平台 / 必应 / Google Search Console 各「抓取诊断」一次 `/card/士`，确认仍是 200。若被 429，说明该 IP 被限速，等一分钟重试即可，不要急着关守卫。
 
