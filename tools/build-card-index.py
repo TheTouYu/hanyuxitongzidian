@@ -27,12 +27,20 @@ for fn in sorted(os.listdir(C)):
         "pr":d.get("parent") or "","rc":d.get("rootChain") or [],"rlb":d.get("rootLabel") or "","rc2":d.get("rootChain2") or [],"v":rev.get(c,[])})
 # 或体路由指定（主人 2026-11-22 定）：或体在本部已有正字卡时，让路线落到正字卡，
 # 不让旧落点按文件名序先占。只修 index 的别名数组与 alias-index.json，不动卡。
+# 2026-12-08 补充：被钉走的别名不让它抢路由，但要留在检索面（x 字段），
+# 这样搜「万」时 萬 与 丏 两张卡都出得来（主人：索引同时显示两卡）。
 ALIAS_PIN={"賓":"𡪛","昰":"是","芦":"蘆","仄":"𠨮","熒":"𤇾","猎":"獵","荧":"𤇾",
  "亘":"亙","凛":"凜","卺":"巹","庙":"廟","灭":"滅","糁":"糝","万":"萬","厘":"釐","备":"備",
  "達":"达","达":"达","𨴉":"𨴔","开":"開"}
 for r in rows:
     if not isinstance(r.get("a"),list): continue
-    r["a"]=[a for a in r["a"] if not (a in ALIAS_PIN and ALIAS_PIN[a]!=r["c"] and os.path.exists(os.path.join(C,ALIAS_PIN[a]+".json")))]
+    keep,xs=[],[]
+    for a in r["a"]:
+        pin=ALIAS_PIN.get(a)
+        if pin and pin!=r["c"] and os.path.exists(os.path.join(C,pin+".json")): xs.append(a)
+        else: keep.append(a)
+    r["a"]=keep
+    if xs: r["x"]=xs
 json.dump(rows,io.open(os.path.join(C,"index.json"),"w",encoding="utf-8"),ensure_ascii=False,separators=(",",":"))
 print("index",len(rows))
 # 别名 → 卡文件名（服务端按别名找卡与字形）

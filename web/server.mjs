@@ -1694,9 +1694,16 @@ function doSearch(q, limit) {
     const p = String(x.p || '').toLowerCase();
     const as = (x.a || []).map((v) => String(v).toLowerCase());
     const vs = (x.v || []).map((v) => String(v).toLowerCase());
-    if (c === needle || as.includes(needle) || vs.includes(needle)) exact.push(x);
+    // x：被 ALIAS_PIN 钉走、不参与路由、但仍要能被搜到的别名（如 丏 的「万」）
+    const xs = (x.x || []).map((v) => String(v).toLowerCase());
+    if (c === needle || as.includes(needle) || vs.includes(needle) || xs.includes(needle)) exact.push(x);
     else if (p.startsWith(needle)) prefix.push(x);
-    else if (c.includes(needle) || p.includes(needle) || as.some((a) => a.includes(needle)) || vs.some((v) => v.includes(needle))) loose.push(x);
+    else if (c.includes(needle) || p.includes(needle) || as.some((a) => a.includes(needle)) || vs.some((v) => v.includes(needle)) || xs.some((v) => v.includes(needle))) loose.push(x);
+  }
+  // 简体/异体查询：把该字默认落点的那张卡排在最前（如搜「万」先出 萬，再出同样用「万」的 丏）
+  if (exact.length > 1) {
+    const t = variantOf(needle) || '';
+    if (t) exact.sort((a, b) => (b.c === t) - (a.c === t));
   }
   const rows = exact.concat(prefix, loose).slice(0, limit);
   return { total: exact.length + prefix.length + loose.length, rows };
