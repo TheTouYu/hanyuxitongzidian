@@ -53,9 +53,9 @@ async function main() {
     console.log('  --   跳过内部路径检查（GUARD_SKIP_INTERNAL=1）');
   } else {
     const idx = await get('/cards/index.json');
-    ok('全量索引对外 404', idx.status === 404, String(idx.status));
+    ok('全量索引对外被拒（403/404）', [403, 404].includes(idx.status), String(idx.status));
     const claims = await get('/claims-index.json');
-    ok('claims-index 对外 404', claims.status === 404, String(claims.status));
+    ok('claims-index 对外被拒（403/404）', [403, 404].includes(claims.status), String(claims.status));
   }
 
   const gpt = await get('/', { 'user-agent': 'GPTBot/1.1' });
