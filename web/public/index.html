@@ -148,7 +148,7 @@ const $=s=>document.querySelector(s);
 let IDX=[], GLYPH={}, cur='';
 const norm=s=>(s||'').toLowerCase();
 // 检索走服务端 /api/search：每次只返回当前结果，首屏不再等 420KB 的索引
-const GLYPH_P=fetch('glyphs/index.json').then(r=>r.json()).then(d=>{GLYPH=d.chars||d;}).catch(()=>{});
+const GLYPH_P=fetch('glyphs/index.json?v=__GLYPH_V__').then(r=>r.json()).then(d=>{GLYPH=d.chars||d;}).catch(()=>{});
 fetch('glyphs/photos/index.json?v='+Date.now()).then(r=>r.json()).then(d=>{window.PHOTO=d.photos||d;}).catch(()=>{}); fetch('glyphs/photos/captions.json?v='+Date.now()).then(r=>r.json()).then(d=>{window.CAPS=d.captions||d;}).catch(()=>{});
 function match(q){
   q=norm(q.trim()); if(!q) return IDX.slice(0,200);

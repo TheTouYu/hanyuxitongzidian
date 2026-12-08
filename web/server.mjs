@@ -4,8 +4,8 @@
 
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
-import { readFile } from 'node:fs/promises';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFile, stat } from 'node:fs/promises';
+import { existsSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join, extname, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
@@ -1702,6 +1702,17 @@ function doSearch(q, limit) {
   return { total: exact.length + prefix.length + loose.length, rows };
 }
 
+// 字形索引的版本号（mtime 36 进制）：注入 SPA 的取数 URL，数据一改 URL 就变，
+// 不会被 Cloudflare「/glyphs/ 长缓存」的 4 小时边缘缓存挡住，也不用每次去清缓存。
+let glyphV = { at: 0, v: '0' };
+function glyphVersion() {
+  if (Date.now() - glyphV.at < 2000) return glyphV.v;
+  let v = '0';
+  try { v = Math.floor(statSync(join(WEB, 'public', 'glyphs', 'index.json')).mtimeMs).toString(36); } catch { /* 索引缺失时用 0 */ }
+  glyphV = { at: Date.now(), v };
+  return v;
+}
+
 async function serveStatic(req, res, pathname) {
   pathname = pathname.replace(/^\/glyphs\/([^\/]+)\/\1\/(.+)$/, '/glyphs/$1/$2');
   // 字形图目录是中文名，URL 里是百分号编码，必须先解码
@@ -1724,13 +1735,31 @@ async function serveStatic(req, res, pathname) {
     const ext = extname(target).toLowerCase();
     const type = MIME.get(ext) || 'application/octet-stream';
     // 回给读者的 HTML 页统一加零宽水印与蜜罐链接（抄走的正文可溯源）
-    if (ext === '.html' && req.__guard) data = Buffer.from(guard.inject(data.toString('utf8'), req.__guard));
+    if (ext === '.html') {
+      let html = data.toString('utf8');
+      if (html.includes('__GLYPH_V__')) html = html.split('__GLYPH_V__').join(glyphVersion());
+      if (req.__guard) html = guard.inject(html, req.__guard);
+      data = Buffer.from(html);
+    }
     const cache =
       ext === '.html'
         ? 'no-store'
         : ['.json', '.xml', '.txt', '.js', '.css'].includes(ext)
-          ? 'public, max-age=3600'
+          ? (ext === '.json' ? 'no-cache' : 'public, max-age=3600')
           : 'public, max-age=86400';
+    // 数据文件（卡片 / 字形索引）用「大小+修改时间」做 ETag：客户端带 If-None-Match 且未变更时回
+    // 304，既不用重复传 176KB 的字形索引，也不会像 max-age=3600 那样改完数据浏览器还看旧页。
+    if (ext === '.json') {
+      try {
+        const st = await stat(target);
+        const etag = '"' + st.size.toString(16) + '-' + Math.floor(st.mtimeMs).toString(16) + '"';
+        res.setHeader('etag', etag);
+        if (req.headers['if-none-match'] === etag) {
+          res.writeHead(304, { 'cache-control': cache, etag });
+          return res.end();
+        }
+      } catch { /* 取不到 stat 就照常返回全量 */ }
+    }
     return sendBuf(req, res, data, type, cache, ext);
   } catch {
     res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('404');
