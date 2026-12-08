@@ -693,7 +693,7 @@ node tools/check-spa-render.mjs --buses 311-311   # 站内 SPA：checked N bad 0
 | 讹字组只录行、不建卡 | 旧技能 §1.3 写「讹字/形近字行不建新卡」；2026-11-22 主人改令：形近讹字也要建卡 | 按 §4.3 补讹字卡（`noRoot:true`＋`ezi`）；父卡行保持整行无 `——`；`check-rows-cards` 逐行拦 |
 | 单字建卡改了一堆文档 | 把「记录」当成每字必做 | 三层记录（§11.1）：单字不写 HANDOFF/CURRENT/exegesis/SKILL |
 | 简体表两份改漏一份 | 手改 root 与 cards 两份 | 只改 `cards/variants.json`；root 由 `build-card-index.py` 生成 |
-| 改完字形，页面上还是旧的（本机/域名皆然） | 两层缓存：SPA 的 `glyphs/index.json` 无版本号，浏览器按 `max-age` 缓存 1h；Cloudflare 的「/glyphs/ 长缓存」规则再把它钉 4h（实测 age 3h 仍是旧数据） | 已改成 `fetch('glyphs/index.json?v=__GLYPH_V__')`，`__GLYPH_V__` 由 `server.mjs` 按索引 mtime 注入；JSON 另走 ETag/304。改完 `server.mjs` 写 `web/data/restart.request`，守护任务一分钟内重启生效（`keepalive.ps1`）。仍看到旧页就强刷一次 |
+| 改完字形，页面上还是旧的（本机/域名皆然） | 两层缓存：SPA 的 `glyphs/index.json` 无版本号，浏览器按 `max-age` 缓存 1h；Cloudflare 的「/glyphs/ 长缓存」规则再把它钉 4h（实测 age 3h 仍是旧数据）。重编号后图还会同名不同内容，被浏览器/边缘缓存 24h | 已改成索引与每张字形图都带 `?v=__GLYPH_V__`，`__GLYPH_V__` 由 `server.mjs` 按索引 mtime 注入（图一换 URL 就换，不必清缓存）；JSON 另走 ETag/304。改完 `server.mjs` 写 `web/data/restart.request`，守护任务一分钟内重启生效（`keepalive.ps1`）。仍看到旧页就强刷一次 |
 
 ## 13. 一句话
 
