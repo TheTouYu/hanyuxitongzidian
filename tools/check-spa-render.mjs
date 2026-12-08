@@ -25,6 +25,7 @@ const SKIP = new Set(['index.json', 'variants.json', 'alias-index.json', 'root-v
 function el(id) {
   return {
     id, innerHTML: '', textContent: '', value: '', dataset: {},
+    classList: { add: () => {}, remove: () => {}, toggle: () => {}, contains: () => false },
     querySelectorAll: () => [], addEventListener: () => {}, appendChild: () => {},
   };
 }
@@ -36,7 +37,7 @@ globalThis.document = {
   querySelectorAll: () => [],
   getElementById: (s) => getEl('#' + s),
   createElement: () => el('tmp'),
-  body: { appendChild: () => {} },
+  body: { appendChild: () => {}, classList: { add: () => {}, remove: () => {}, toggle: () => {}, contains: () => false } },
   addEventListener: () => {},
 };
 globalThis.window = globalThis;
