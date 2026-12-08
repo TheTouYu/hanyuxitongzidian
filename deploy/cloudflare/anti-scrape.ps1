@@ -4,9 +4,10 @@
 # 仍然要经过家里的上行带宽。把「明知是抓取器」的请求在 Cloudflare 入口就挡掉，
 # 源站只服务真人和搜索引擎。
 #
-# 免费版额度：自定义 WAF 规则 5 条、限速规则 1 条（10 秒窗口）、缓存规则不限。
-# 本脚本只建 3 条自定义 + 1 条限速 + 1 条图片缓存，标题都带 [sh-guard] 前缀，
-# 重复执行只替换自己那几条，不动你在面板里手建的其他规则。
+# 免费版额度：自定义 WAF 规则 5 条、限速规则 1 条（计数周期固定 10 秒、缓解时长最长也是
+# 10 秒、计数特征只支持 IP）、缓存规则 10 条。本脚本只建 3 条自定义 + 1 条限速 +
+# 1 条图片缓存，标题都带 [sh-guard] 前缀，重复执行只替换自己那几条，不动你在面板里
+# 手建的其他规则；若同 phase 还没有入口规则集，会改为新建。
 #
 # 用法：
 #   $env:CF_API_TOKEN = '在 Cloudflare 面板 → 我的资料 → API 令牌 里建，权限 Zone.WAF Edit + Zone.Cache Rules Edit'
@@ -52,8 +53,21 @@ function Get-Ruleset([string]$Phase) {
     }
 }
 
-function Put-Ruleset([string]$Phase, [object[]]$Rules) {
-    return (Api PUT "/zones/$ZoneId/rulesets/phases/$Phase/entrypoint" @{ rules = $Rules }).result
+function Put-Ruleset([string]$Phase, [object[]]$Rules, [string]$Name) {
+    # 入口规则集已存在时直接 PUT 覆盖；首次（还没建过该 phase）则 POST 新建。
+    try {
+        return (Api PUT "/zones/$ZoneId/rulesets/phases/$Phase/entrypoint" @{ rules = $Rules }).result
+    } catch {
+        if ($_.Exception.Message -notmatch '404|not found|does not exist|2001') { throw }
+        Write-Host "  （该 phase 还没有入口规则集，改为新建）" -ForegroundColor DarkYellow
+        $body = [ordered]@{
+            name  = $Name
+            kind  = 'zone'
+            phase = $Phase
+            rules = $Rules
+        }
+        return (Api POST "/zones/$ZoneId/rulesets" $body).result
+    }
 }
 
 # ---------------------------------------------------------------- 规则内容
@@ -102,12 +116,14 @@ $rateRules = @(
         action      = 'block'
         description = '[sh-guard] 字卡页限速：每 IP 10 秒 25 次'
         enabled     = $true
-        expression  = '(http.request.uri.path matches "^/card/")'
+        expression  = '(starts_with(http.request.uri.path, "/card/"))'
         ratelimit   = [ordered]@{
-            characteristics   = @('ip.src')
+            # 免费版：计数特征只支持 IP（cf.colo.id 由 API 强制带上）、周期固定 10 秒、
+            # 缓解时长最长也是 10 秒、全站只能 1 条限速规则。
+            characteristics   = @('cf.colo.id', 'ip.src')
             period            = 10
             requests_per_period = 25
-            mitigation_timeout = 60
+            mitigation_timeout = 10
             counting_expression = ''
         }
     }
@@ -162,6 +178,10 @@ foreach ($spec in @(
         Write-Host ("  现有 {0} 条，其中保留（非本脚本）{1} 条" -f @($rs.rules).Count, $keep.Count)
     }
     $merged = @($keep) + @($spec.Rules)
+    if ($spec.Phase -eq 'http_ratelimit' -and $keep.Count -gt 0) {
+        Write-Host "  ⚠ 免费版全站只允许 1 条限速规则；现有非本脚本规则 $($keep.Count) 条，提交很可能被拒。" -ForegroundColor Yellow
+        Write-Host '     先决定：保留你原有那条，还是删掉它换成本脚本这条。' -ForegroundColor Yellow
+    }
     if (-not $Apply) {
         Write-Host '  [预演] 将提交以下规则：' -ForegroundColor Yellow
         $merged | Where-Object { $_.description -like '[sh-guard]*' } | ForEach-Object {
@@ -169,16 +189,20 @@ foreach ($spec in @(
         }
         continue
     }
-    $out = Put-Ruleset $spec.Phase $merged
+    $out = Put-Ruleset $spec.Phase $merged ("[sh-guard] " + $spec.Label)
     Write-Host ("  已提交，边缘现有 {0} 条" -f @($out.rules).Count) -ForegroundColor Green
 }
 
 if (-not $Apply) {
     Write-Host "`n预演结束。确认无误后加 -Apply 真正提交。" -ForegroundColor Yellow
-    Write-Host '提交后到面板 → 安全 → 事件，能看到被边缘直接挡掉的请求。'
+    Write-Host '提交后到面板 → 安全性 → 事件（Security → Analytics → Events），能看到被边缘直接挡掉的请求。'
 } else {
-    Write-Host "`n完成。记得在面板手工确认三项（API 建不了）：" -ForegroundColor Green
-    Write-Host '  1) 安全性 → 机器人 → Bot Fight Mode 打开（免费版，只影响已知机器人）'
-    Write-Host '  2) 安全性 → 设置 → 安全级别保持 Medium；不要常开 Under Attack（会误伤 SEO 抓取）'
-    Write-Host '  3) 速度 → 优化 → Hotlink Protection 打开（防别人直接盗链字形图）'
+    Write-Host "`n规则已推到边缘。面板里还有两项，按需开，不是必须：" -ForegroundColor Green
+    Write-Host '  1) 安全性 → 设置（Security → Settings）→ 筛选 Bot traffic → Bot Fight Mode：'
+    Write-Host '     开了会给可疑机器人出 JS 挑战；对百度/必应抓取有误伤风险，建议先不开，'
+    Write-Host '     确有刷量再开，并第二天去百度抓取诊断复查。'
+    Write-Host '  2) 安全性 → 设置 → 筛选 Client-side abuse → Hotlink Protection：'
+    Write-Host '     开了能挡盗链，但 Cloudflare 明说会让图片在 Google 图片里不显示；'
+    Write-Host '     字形图是本站核心内容，建议先不开，发现盗链再开（或只给 /glyphs/ 开）。'
+    Write-Host '  3) 安全级别保持默认 Medium，不要常开 Under Attack（会挑战搜索引擎）。'
 }

@@ -105,11 +105,13 @@ $env:CF_API_TOKEN = '面板 → 我的资料 → API 令牌 → 编辑区域 WAF
 .\deploy\cloudflare\anti-scrape.ps1 -Apply      # 提交
 ```
 
-面板里还有三项 API 建不了，手工点：
+> 免费版限速规则只有 **1 条**：计数周期固定 10 秒、缓解时长最长也是 10 秒、计数特征只支持 IP。脚本推的就是这个规格；若你面板里已有一条别的限速规则，`-Apply` 会因超限被拒，先决定留哪条。
 
-1. 安全性 → 机器人 → **Bot Fight Mode 打开**（免费版，只拦已知机器人，不影响 Googlebot）；
-2. 速度 → 优化 → **Hotlink Protection 打开**（防别人直接盗链字形图）；
-3. 安全性 → 设置 → 安全级别保持 **Medium**，**不要常开 Under Attack**（会挑战搜索引擎）。
+面板里还有两项，**按需开，不是必做**（都有代价，看完再决定）：
+
+1. 安全性 → 设置（Security → Settings）→ 筛选 **Bot traffic** → **Bot Fight Mode**：给可疑机器人出 JS 挑战。免费版不能对指定路径跳过，百度/必应这类非 Cloudflare 实名名单里的抓取器有误伤风险；**建议先不开**，确有刷量再开，开完第二天去百度抓取诊断复查。
+2. 安全性 → 设置 → 筛选 **Client-side abuse** → **Hotlink Protection**：挡盗链，但 Cloudflare 明确说会让图片在 Google 图片里不显示。字形图是本站核心内容，**建议先不开**；真发现盗链再开，或只对 `/glyphs/` 用配置规则开。
+3. 安全级别保持默认 **Medium**，**不要常开 Under Attack**（会挑战搜索引擎）。
 
 上线后到百度搜索资源平台 / 必应 / Google Search Console 各「抓取诊断」一次 `/card/士`，确认仍是 200。若被 429，说明该 IP 被限速，等一分钟重试即可，不要急着关守卫。
 
