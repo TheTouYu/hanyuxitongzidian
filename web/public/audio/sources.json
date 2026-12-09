@@ -1,79 +1,9557 @@
 {
+ "b": {
+  "pinyin": "b",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "b5.2013d660.mp3",
+  "ms": 649
+ },
+ "ba": {
+  "pinyin": "ba",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ba5.72491bab.mp3",
+  "ms": 1014
+ },
+ "bei": {
+  "pinyin": "bei",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bei5.994d3749.mp3",
+  "ms": 640
+ },
+ "biàn": {
+  "pinyin": "biàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bian4.f8597a3b.mp3",
+  "ms": 650
+ },
+ "biào": {
+  "pinyin": "biào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "biao4.4c046f8e.mp3",
+  "ms": 629
+ },
+ "biè": {
+  "pinyin": "biè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bie4.bcf63047.mp3",
+  "ms": 630
+ },
+ "bié": {
+  "pinyin": "bié",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bie2.abe8387f.mp3",
+  "ms": 616
+ },
+ "biān": {
+  "pinyin": "biān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bian1.eed5b5b2.mp3",
+  "ms": 616
+ },
+ "biāo": {
+  "pinyin": "biāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "biao1.0b4d4a17.mp3",
+  "ms": 611
+ },
+ "biē": {
+  "pinyin": "biē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bie1.f7c99d2f.mp3",
+  "ms": 620
+ },
+ "biǎn": {
+  "pinyin": "biǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bian3.ff81f823.mp3",
+  "ms": 660
+ },
+ "biǎo": {
+  "pinyin": "biǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "biao3.af636aed.mp3",
+  "ms": 601
+ },
+ "bà": {
+  "pinyin": "bà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ba4.e6d4c25b.mp3",
+  "ms": 663
+ },
+ "bài": {
+  "pinyin": "bài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bai4.2df26010.mp3",
+  "ms": 663
+ },
+ "bàn": {
+  "pinyin": "bàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ban4.299ad2d6.mp3",
+  "ms": 659
+ },
+ "bàng": {
+  "pinyin": "bàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bang4.f57d240e.mp3",
+  "ms": 601
+ },
+ "bào": {
+  "pinyin": "bào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bao4.ed4ca3c8.mp3",
+  "ms": 605
+ },
+ "bá": {
+  "pinyin": "bá",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ba2.4010e337.mp3",
+  "ms": 572
+ },
+ "bái": {
+  "pinyin": "bái",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bai2.165db407.mp3",
+  "ms": 639
+ },
+ "báng": {
+  "pinyin": "báng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bang2.e586f3cf.mp3",
+  "ms": 568
+ },
+ "báo": {
+  "pinyin": "báo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bao2.cf2ad770.mp3",
+  "ms": 597
+ },
+ "bèi": {
+  "pinyin": "bèi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bei4.c67c3e87.mp3",
+  "ms": 677
+ },
+ "bèn": {
+  "pinyin": "bèn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ben4.f81883c8.mp3",
+  "ms": 645
+ },
+ "bèng": {
+  "pinyin": "bèng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "beng4.2ad9323f.mp3",
+  "ms": 621
+ },
+ "bì": {
+  "pinyin": "bì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bi4.e7247e92.mp3",
+  "ms": 649
+ },
+ "bìn": {
+  "pinyin": "bìn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bin4.6e05afb1.mp3",
+  "ms": 655
+ },
+ "bìng": {
+  "pinyin": "bìng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bing4.911b0407.mp3",
+  "ms": 626
+ },
+ "bí": {
+  "pinyin": "bí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bi2.728c8e1f.mp3",
+  "ms": 617
+ },
+ "bò": {
+  "pinyin": "bò",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bo4.425e1ac1.mp3",
+  "ms": 672
+ },
+ "bó": {
+  "pinyin": "bó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bo2.43f0d8cf.mp3",
+  "ms": 669
+ },
+ "bù": {
+  "pinyin": "bù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bu4.d446a0ef.mp3",
+  "ms": 586
+ },
+ "bú": {
+  "pinyin": "bú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bu2.5953a034.mp3",
+  "ms": 635
+ },
+ "bā": {
+  "pinyin": "bā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ba1.38c266d0.mp3",
+  "ms": 659
+ },
+ "bāi": {
+  "pinyin": "bāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bai1.14326c6d.mp3",
+  "ms": 696
+ },
+ "bān": {
+  "pinyin": "bān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ban1.25e47eaf.mp3",
+  "ms": 644
+ },
+ "bāng": {
+  "pinyin": "bāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bang1.a417b268.mp3",
+  "ms": 577
+ },
+ "bāo": {
+  "pinyin": "bāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bao1.b823e190.mp3",
+  "ms": 630
+ },
+ "bēi": {
+  "pinyin": "bēi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bei1.34def945.mp3",
+  "ms": 634
+ },
+ "bēn": {
+  "pinyin": "bēn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ben1.4ceabde7.mp3",
+  "ms": 567
+ },
+ "bēng": {
+  "pinyin": "bēng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "beng1.0b171b3f.mp3",
+  "ms": 572
+ },
+ "běi": {
+  "pinyin": "běi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bei3.d29342bd.mp3",
+  "ms": 659
+ },
+ "běn": {
+  "pinyin": "běn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ben3.fed6ac33.mp3",
+  "ms": 651
+ },
+ "běng": {
+  "pinyin": "běng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "beng3.455ecb4c.mp3",
+  "ms": 603
+ },
+ "bī": {
+  "pinyin": "bī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bi1.58351f4b.mp3",
+  "ms": 606
+ },
+ "bīn": {
+  "pinyin": "bīn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bin1.73d76005.mp3",
+  "ms": 607
+ },
+ "bīng": {
+  "pinyin": "bīng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bing1.ed716abb.mp3",
+  "ms": 588
+ },
+ "bō": {
+  "pinyin": "bō",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bo1.090527ff.mp3",
+  "ms": 620
+ },
+ "bū": {
+  "pinyin": "bū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bu1.bed86513.mp3",
+  "ms": 558
+ },
+ "bǎ": {
+  "pinyin": "bǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ba3.6c4e1a6d.mp3",
+  "ms": 616
+ },
+ "bǎi": {
+  "pinyin": "bǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bai3.2a803b32.mp3",
+  "ms": 688
+ },
+ "bǎn": {
+  "pinyin": "bǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ban3.2f971445.mp3",
+  "ms": 641
+ },
+ "bǎng": {
+  "pinyin": "bǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bang3.0be606db.mp3",
+  "ms": 583
+ },
+ "bǎo": {
+  "pinyin": "bǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bao3.cd84b625.mp3",
+  "ms": 539
+ },
+ "bǐ": {
+  "pinyin": "bǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bi3.fed3c036.mp3",
+  "ms": 631
+ },
+ "bǐng": {
+  "pinyin": "bǐng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bing3.92015bce.mp3",
+  "ms": 661
+ },
+ "bǒ": {
+  "pinyin": "bǒ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bo3.a5a1da28.mp3",
+  "ms": 654
+ },
+ "bǔ": {
+  "pinyin": "bǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "bu3.d53f5cbb.mp3",
+  "ms": 674
+ },
+ "chuà": {
+  "pinyin": "chuà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chua4.ec37fb3c.mp3",
+  "ms": 900
+ },
+ "chuài": {
+  "pinyin": "chuài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chuai4.59d0ae59.mp3",
+  "ms": 765
+ },
+ "chuàn": {
+  "pinyin": "chuàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chuan4.868bc2a1.mp3",
+  "ms": 789
+ },
+ "chuàng": {
+  "pinyin": "chuàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chuang4.bf4f9b1f.mp3",
+  "ms": 726
+ },
+ "chuá": {
+  "pinyin": "chuá",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chua2.3e97ef5f.mp3",
+  "ms": 900
+ },
+ "chuái": {
+  "pinyin": "chuái",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chuai2.91dca41d.mp3",
+  "ms": 736
+ },
+ "chuán": {
+  "pinyin": "chuán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chuan2.8538c974.mp3",
+  "ms": 742
+ },
+ "chuáng": {
+  "pinyin": "chuáng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chuang2.2d59c7fe.mp3",
+  "ms": 752
+ },
+ "chuì": {
+  "pinyin": "chuì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chui4.c7adcf19.mp3",
+  "ms": 779
+ },
+ "chuí": {
+  "pinyin": "chuí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chui2.ff965b88.mp3",
+  "ms": 770
+ },
+ "chuò": {
+  "pinyin": "chuò",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chuo4.5ae564a6.mp3",
+  "ms": 764
+ },
+ "chuā": {
+  "pinyin": "chuā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chua1.efaadb8f.mp3",
+  "ms": 737
+ },
+ "chuāi": {
+  "pinyin": "chuāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chuai1.ee342f8e.mp3",
+  "ms": 775
+ },
+ "chuān": {
+  "pinyin": "chuān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chuan1.4538c03e.mp3",
+  "ms": 702
+ },
+ "chuāng": {
+  "pinyin": "chuāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chuang1.28fc7c8e.mp3",
+  "ms": 707
+ },
+ "chuī": {
+  "pinyin": "chuī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chui1.3ff70ff7.mp3",
+  "ms": 741
+ },
+ "chuō": {
+  "pinyin": "chuō",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chuo1.532418fb.mp3",
+  "ms": 741
+ },
+ "chuǎi": {
+  "pinyin": "chuǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chuai3.4d90d11f.mp3",
+  "ms": 727
+ },
+ "chuǎn": {
+  "pinyin": "chuǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chuan3.bcd2304c.mp3",
+  "ms": 776
+ },
+ "chuǎng": {
+  "pinyin": "chuǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chuang3.8534c197.mp3",
+  "ms": 732
+ },
+ "chuǐ": {
+  "pinyin": "chuǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chui3.83ddba32.mp3",
+  "ms": 780
+ },
+ "chuǒ": {
+  "pinyin": "chuǒ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chuo3.caac3488.mp3",
+  "ms": 775
+ },
+ "chà": {
+  "pinyin": "chà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cha4.f17362ed.mp3",
+  "ms": 751
+ },
+ "chài": {
+  "pinyin": "chài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chai4.76f6c851.mp3",
+  "ms": 736
+ },
+ "chàn": {
+  "pinyin": "chàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chan4.159a5502.mp3",
+  "ms": 746
+ },
+ "chàng": {
+  "pinyin": "chàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chang4.2c97f93f.mp3",
+  "ms": 688
+ },
+ "chào": {
+  "pinyin": "chào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chao4.6ca539ab.mp3",
+  "ms": 716
+ },
+ "chá": {
+  "pinyin": "chá",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cha2.455942b4.mp3",
+  "ms": 718
+ },
+ "chái": {
+  "pinyin": "chái",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chai2.7a9ddd99.mp3",
+  "ms": 746
+ },
+ "chán": {
+  "pinyin": "chán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chan2.2a0e446c.mp3",
+  "ms": 694
+ },
+ "cháng": {
+  "pinyin": "cháng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chang2.e938e760.mp3",
+  "ms": 699
+ },
+ "cháo": {
+  "pinyin": "cháo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chao2.397bf5d3.mp3",
+  "ms": 727
+ },
+ "chè": {
+  "pinyin": "chè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "che4.22718710.mp3",
+  "ms": 736
+ },
+ "chèn": {
+  "pinyin": "chèn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chen4.14e668e1.mp3",
+  "ms": 761
+ },
+ "chèng": {
+  "pinyin": "chèng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cheng4.ff5667d0.mp3",
+  "ms": 727
+ },
+ "ché": {
+  "pinyin": "ché",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "che2.430298c5.mp3",
+  "ms": 766
+ },
+ "chén": {
+  "pinyin": "chén",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chen2.c1bb4d39.mp3",
+  "ms": 757
+ },
+ "chéng": {
+  "pinyin": "chéng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cheng2.4c8b51be.mp3",
+  "ms": 708
+ },
+ "chì": {
+  "pinyin": "chì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chi4.7b9c9438.mp3",
+  "ms": 784
+ },
  "chí": {
-  "char": "茌",
+  "pinyin": "chí",
   "voice": "zh-CN-XiaoxiaoNeural",
   "rate": "-50%",
   "file": "chi2.d1974d3d.mp3",
   "ms": 742
  },
+ "chòng": {
+  "pinyin": "chòng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chong4.df6b40dc.mp3",
+  "ms": 707
+ },
+ "chòu": {
+  "pinyin": "chòu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chou4.16ffc57c.mp3",
+  "ms": 730
+ },
+ "chó": {
+  "pinyin": "chó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cho2.e7a50997.mp3",
+  "ms": 726
+ },
+ "chóng": {
+  "pinyin": "chóng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chong2.4c833608.mp3",
+  "ms": 756
+ },
+ "chóu": {
+  "pinyin": "chóu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chou2.301ab867.mp3",
+  "ms": 717
+ },
+ "chù": {
+  "pinyin": "chù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chu4.545acdd2.mp3",
+  "ms": 731
+ },
+ "chú": {
+  "pinyin": "chú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chu2.31cad52f.mp3",
+  "ms": 780
+ },
+ "chún": {
+  "pinyin": "chún",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chun2.b9e04f0c.mp3",
+  "ms": 810
+ },
+ "chā": {
+  "pinyin": "chā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cha1.f008dc54.mp3",
+  "ms": 713
+ },
+ "chāi": {
+  "pinyin": "chāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chai1.d24af695.mp3",
+  "ms": 746
+ },
+ "chān": {
+  "pinyin": "chān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chan1.0e153e1f.mp3",
+  "ms": 693
+ },
+ "chāng": {
+  "pinyin": "chāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chang1.0436a6bd.mp3",
+  "ms": 688
+ },
+ "chāo": {
+  "pinyin": "chāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chao1.bd3d4900.mp3",
+  "ms": 736
+ },
+ "chē": {
+  "pinyin": "chē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "che1.320d81a4.mp3",
+  "ms": 737
+ },
+ "chēn": {
+  "pinyin": "chēn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chen1.5e0cedde.mp3",
+  "ms": 708
+ },
+ "chēng": {
+  "pinyin": "chēng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cheng1.ec82bcf8.mp3",
+  "ms": 703
+ },
+ "chě": {
+  "pinyin": "chě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "che3.9faba964.mp3",
+  "ms": 761
+ },
+ "chěn": {
+  "pinyin": "chěn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chen3.b3095b03.mp3",
+  "ms": 786
+ },
+ "chěng": {
+  "pinyin": "chěng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cheng3.d1915690.mp3",
+  "ms": 723
+ },
+ "chī": {
+  "pinyin": "chī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chi1.d09c1a63.mp3",
+  "ms": 732
+ },
+ "chōng": {
+  "pinyin": "chōng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chong1.9f7ad9c3.mp3",
+  "ms": 688
+ },
+ "chōu": {
+  "pinyin": "chōu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chou1.3146e055.mp3",
+  "ms": 722
+ },
+ "chū": {
+  "pinyin": "chū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chu1.892f3168.mp3",
+  "ms": 703
+ },
+ "chūn": {
+  "pinyin": "chūn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chun1.625828e1.mp3",
+  "ms": 707
+ },
+ "chǎ": {
+  "pinyin": "chǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cha3.50dc969b.mp3",
+  "ms": 718
+ },
+ "chǎi": {
+  "pinyin": "chǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chai3.398517e3.mp3",
+  "ms": 742
+ },
  "chǎn": {
-  "char": "旵",
+  "pinyin": "chǎn",
   "voice": "zh-CN-XiaoxiaoNeural",
   "rate": "-50%",
   "file": "chan3.3f696184.mp3",
   "ms": 723
  },
+ "chǎng": {
+  "pinyin": "chǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chang3.7af23e9e.mp3",
+  "ms": 714
+ },
+ "chǎo": {
+  "pinyin": "chǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chao3.289dd586.mp3",
+  "ms": 698
+ },
+ "chǐ": {
+  "pinyin": "chǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chi3.6961d59e.mp3",
+  "ms": 785
+ },
+ "chǒng": {
+  "pinyin": "chǒng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chong3.d5440c6e.mp3",
+  "ms": 805
+ },
+ "chǒu": {
+  "pinyin": "chǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chou3.d023c2d1.mp3",
+  "ms": 712
+ },
+ "chǔ": {
+  "pinyin": "chǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chu3.9f83faf7.mp3",
+  "ms": 785
+ },
+ "chǔn": {
+  "pinyin": "chǔn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "chun3.284a0a95.mp3",
+  "ms": 834
+ },
+ "cuàn": {
+  "pinyin": "cuàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cuan4.78c0b6b3.mp3",
+  "ms": 732
+ },
+ "cuán": {
+  "pinyin": "cuán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cuan2.5ad3f710.mp3",
+  "ms": 747
+ },
+ "cuì": {
+  "pinyin": "cuì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cui4.cc7b66be.mp3",
+  "ms": 716
+ },
+ "cuò": {
+  "pinyin": "cuò",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cuo4.9660714c.mp3",
+  "ms": 765
+ },
+ "cuó": {
+  "pinyin": "cuó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cuo2.efe7df7b.mp3",
+  "ms": 791
+ },
+ "cuān": {
+  "pinyin": "cuān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cuan1.715dc940.mp3",
+  "ms": 717
+ },
+ "cuī": {
+  "pinyin": "cuī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cui1.8891aca7.mp3",
+  "ms": 726
+ },
+ "cuō": {
+  "pinyin": "cuō",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cuo1.e93f129a.mp3",
+  "ms": 736
+ },
+ "cuǎn": {
+  "pinyin": "cuǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cuan3.df67bd4d.mp3",
+  "ms": 777
+ },
+ "cuǐ": {
+  "pinyin": "cuǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cui3.4fdaf17b.mp3",
+  "ms": 810
+ },
+ "cuǒ": {
+  "pinyin": "cuǒ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cuo3.9b326890.mp3",
+  "ms": 772
+ },
+ "cà": {
+  "pinyin": "cà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ca4.03c80b71.mp3",
+  "ms": 722
+ },
+ "cài": {
+  "pinyin": "cài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cai4.b36cf92f.mp3",
+  "ms": 756
+ },
+ "càn": {
+  "pinyin": "càn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "can4.6cbae692.mp3",
+  "ms": 747
+ },
+ "càng": {
+  "pinyin": "càng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cang4.0dd2ac68.mp3",
+  "ms": 708
+ },
+ "cào": {
+  "pinyin": "cào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cao4.ef034131.mp3",
+  "ms": 702
+ },
+ "cái": {
+  "pinyin": "cái",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cai2.2abb0dcc.mp3",
+  "ms": 718
+ },
+ "cán": {
+  "pinyin": "cán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "can2.815ad0a5.mp3",
+  "ms": 704
+ },
+ "cáng": {
+  "pinyin": "cáng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cang2.173d43ef.mp3",
+  "ms": 675
+ },
+ "cáo": {
+  "pinyin": "cáo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cao2.950969a7.mp3",
+  "ms": 718
+ },
+ "cè": {
+  "pinyin": "cè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ce4.2823516a.mp3",
+  "ms": 741
+ },
+ "cèng": {
+  "pinyin": "cèng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ceng4.3ae416a9.mp3",
+  "ms": 771
+ },
+ "cén": {
+  "pinyin": "cén",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cen2.ea8d5364.mp3",
+  "ms": 719
+ },
+ "céng": {
+  "pinyin": "céng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ceng2.61e0b37a.mp3",
+  "ms": 753
+ },
+ "cì": {
+  "pinyin": "cì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ci4.10f9073e.mp3",
+  "ms": 727
+ },
+ "cí": {
+  "pinyin": "cí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ci2.67f108ed.mp3",
+  "ms": 825
+ },
+ "còng": {
+  "pinyin": "còng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cong4.030e7a3d.mp3",
+  "ms": 683
+ },
+ "còu": {
+  "pinyin": "còu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cou4.ca2d6e41.mp3",
+  "ms": 726
+ },
+ "cóng": {
+  "pinyin": "cóng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cong2.8a3a9fbb.mp3",
+  "ms": 738
+ },
+ "cóu": {
+  "pinyin": "cóu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cou2.2f8274f2.mp3",
+  "ms": 718
+ },
+ "cù": {
+  "pinyin": "cù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cu4.e76a5254.mp3",
+  "ms": 736
+ },
+ "cùn": {
+  "pinyin": "cùn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cun4.570f8179.mp3",
+  "ms": 761
+ },
+ "cú": {
+  "pinyin": "cú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cu2.f2238f92.mp3",
+  "ms": 805
+ },
+ "cún": {
+  "pinyin": "cún",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cun2.4b12c822.mp3",
+  "ms": 796
+ },
+ "cā": {
+  "pinyin": "cā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ca1.1cbfab24.mp3",
+  "ms": 699
+ },
+ "cāi": {
+  "pinyin": "cāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cai1.2b671881.mp3",
+  "ms": 727
+ },
+ "cān": {
+  "pinyin": "cān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "can1.12982e35.mp3",
+  "ms": 684
+ },
+ "cāng": {
+  "pinyin": "cāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cang1.d7678d68.mp3",
+  "ms": 679
+ },
+ "cāo": {
+  "pinyin": "cāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cao1.7b4a3504.mp3",
+  "ms": 703
+ },
+ "cēn": {
+  "pinyin": "cēn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cen1.f496a57b.mp3",
+  "ms": 694
+ },
+ "cēng": {
+  "pinyin": "cēng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ceng1.f094b242.mp3",
+  "ms": 699
+ },
+ "cī": {
+  "pinyin": "cī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ci1.172d36ea.mp3",
+  "ms": 742
+ },
+ "cōng": {
+  "pinyin": "cōng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cong1.1e75dd5b.mp3",
+  "ms": 694
+ },
+ "cōu": {
+  "pinyin": "cōu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cou1.bc343fbd.mp3",
+  "ms": 727
+ },
+ "cū": {
+  "pinyin": "cū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cu1.d97215eb.mp3",
+  "ms": 747
+ },
+ "cūn": {
+  "pinyin": "cūn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cun1.73da33ef.mp3",
+  "ms": 741
+ },
+ "cǎ": {
+  "pinyin": "cǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ca3.45c678e7.mp3",
+  "ms": 724
+ },
+ "cǎi": {
+  "pinyin": "cǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cai3.e1fc560f.mp3",
+  "ms": 733
+ },
+ "cǎn": {
+  "pinyin": "cǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "can3.65c19012.mp3",
+  "ms": 772
+ },
+ "cǎng": {
+  "pinyin": "cǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cang3.b396798f.mp3",
+  "ms": 724
+ },
+ "cǎo": {
+  "pinyin": "cǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cao3.0ad5df88.mp3",
+  "ms": 694
+ },
+ "cǐ": {
+  "pinyin": "cǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ci3.13009b58.mp3",
+  "ms": 782
+ },
+ "cǒng": {
+  "pinyin": "cǒng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cong3.966c4348.mp3",
+  "ms": 758
+ },
+ "cǒu": {
+  "pinyin": "cǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cou3.c002ffd0.mp3",
+  "ms": 718
+ },
+ "cǔ": {
+  "pinyin": "cǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cu3.e803b8e6.mp3",
+  "ms": 743
+ },
+ "cǔn": {
+  "pinyin": "cǔn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "cun3.cb0d444b.mp3",
+  "ms": 830
+ },
+ "de": {
+  "pinyin": "de",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "de5.941f48dc.mp3",
+  "ms": 587
+ },
+ "diàn": {
+  "pinyin": "diàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dian4.08a0f073.mp3",
+  "ms": 655
+ },
+ "diào": {
+  "pinyin": "diào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "diao4.39877937.mp3",
+  "ms": 634
+ },
+ "diáo": {
+  "pinyin": "diáo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "diao2.15f3af56.mp3",
+  "ms": 655
+ },
+ "diè": {
+  "pinyin": "diè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "die4.87657d7e.mp3",
+  "ms": 659
+ },
+ "dié": {
+  "pinyin": "dié",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "die2.9c1f9dcd.mp3",
+  "ms": 645
+ },
+ "diān": {
+  "pinyin": "diān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dian1.6edb2623.mp3",
+  "ms": 640
+ },
+ "diāo": {
+  "pinyin": "diāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "diao1.cef3d325.mp3",
+  "ms": 630
+ },
+ "diē": {
+  "pinyin": "diē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "die1.11c5c58b.mp3",
+  "ms": 635
+ },
+ "diū": {
+  "pinyin": "diū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "diu1.c1fce37b.mp3",
+  "ms": 630
+ },
+ "diǎ": {
+  "pinyin": "diǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dia3.b9be1463.mp3",
+  "ms": 640
+ },
+ "diǎn": {
+  "pinyin": "diǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dian3.48101186.mp3",
+  "ms": 684
+ },
+ "diǎo": {
+  "pinyin": "diǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "diao3.131381ee.mp3",
+  "ms": 611
+ },
+ "duàn": {
+  "pinyin": "duàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "duan4.4679fcd2.mp3",
+  "ms": 645
+ },
+ "duán": {
+  "pinyin": "duán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "duan2.fbed4415.mp3",
+  "ms": 664
+ },
+ "duì": {
+  "pinyin": "duì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dui4.64e6c49b.mp3",
+  "ms": 615
+ },
+ "duò": {
+  "pinyin": "duò",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "duo4.e846233c.mp3",
+  "ms": 644
+ },
+ "duó": {
+  "pinyin": "duó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "duo2.77445bed.mp3",
+  "ms": 669
+ },
+ "duān": {
+  "pinyin": "duān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "duan1.c6158ef8.mp3",
+  "ms": 625
+ },
+ "duī": {
+  "pinyin": "duī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dui1.6ee18724.mp3",
+  "ms": 620
+ },
+ "duō": {
+  "pinyin": "duō",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "duo1.79a6f6de.mp3",
+  "ms": 577
+ },
+ "duǎn": {
+  "pinyin": "duǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "duan3.80c5e949.mp3",
+  "ms": 689
+ },
+ "duǐ": {
+  "pinyin": "duǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dui3.421a1833.mp3",
+  "ms": 702
+ },
+ "duǒ": {
+  "pinyin": "duǒ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "duo3.7d16d903.mp3",
+  "ms": 640
+ },
+ "dà": {
+  "pinyin": "dà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "da4.5a4d80b7.mp3",
+  "ms": 644
+ },
+ "dài": {
+  "pinyin": "dài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dai4.b28d629a.mp3",
+  "ms": 673
+ },
+ "dàn": {
+  "pinyin": "dàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dan4.a5576fe4.mp3",
+  "ms": 669
+ },
+ "dàng": {
+  "pinyin": "dàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dang4.e1d126d6.mp3",
+  "ms": 601
+ },
+ "dào": {
+  "pinyin": "dào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dao4.6fd89a04.mp3",
+  "ms": 605
+ },
+ "dá": {
+  "pinyin": "dá",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "da2.9906904c.mp3",
+  "ms": 650
+ },
+ "dán": {
+  "pinyin": "dán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dan2.60573b10.mp3",
+  "ms": 635
+ },
+ "dáng": {
+  "pinyin": "dáng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dang2.09044eb9.mp3",
+  "ms": 592
+ },
+ "dáo": {
+  "pinyin": "dáo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dao2.041144b7.mp3",
+  "ms": 645
+ },
+ "dèn": {
+  "pinyin": "dèn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "den4.e435e9ee.mp3",
+  "ms": 650
+ },
+ "dèng": {
+  "pinyin": "dèng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "deng4.033939b2.mp3",
+  "ms": 626
+ },
+ "dé": {
+  "pinyin": "dé",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "de2.b7a8a589.mp3",
+  "ms": 664
+ },
+ "dì": {
+  "pinyin": "dì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "di4.e35acbde.mp3",
+  "ms": 644
+ },
+ "dìng": {
+  "pinyin": "dìng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ding4.af1602c8.mp3",
+  "ms": 641
+ },
+ "dí": {
+  "pinyin": "dí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "di2.f665f9dc.mp3",
+  "ms": 578
+ },
+ "dòng": {
+  "pinyin": "dòng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dong4.878dbf5b.mp3",
+  "ms": 635
+ },
+ "dòu": {
+  "pinyin": "dòu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dou4.ffe8c242.mp3",
+  "ms": 609
+ },
+ "dóu": {
+  "pinyin": "dóu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dou2.225e6eb0.mp3",
+  "ms": 578
+ },
+ "dù": {
+  "pinyin": "dù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "du4.dd503e82.mp3",
+  "ms": 596
+ },
+ "dùn": {
+  "pinyin": "dùn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dun4.cbb2e18c.mp3",
+  "ms": 655
+ },
+ "dú": {
+  "pinyin": "dú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "du2.ecaac312.mp3",
+  "ms": 659
+ },
+ "dā": {
+  "pinyin": "dā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "da1.3cbbd1bf.mp3",
+  "ms": 635
+ },
+ "dāi": {
+  "pinyin": "dāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dai1.056a8fbe.mp3",
+  "ms": 658
+ },
+ "dān": {
+  "pinyin": "dān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dan1.0e2abe17.mp3",
+  "ms": 615
+ },
+ "dāng": {
+  "pinyin": "dāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dang1.68f47788.mp3",
+  "ms": 592
+ },
+ "dāo": {
+  "pinyin": "dāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dao1.7779fa62.mp3",
+  "ms": 615
+ },
+ "dē": {
+  "pinyin": "dē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "de1.38f33ed1.mp3",
+  "ms": 635
+ },
+ "dēi": {
+  "pinyin": "dēi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dei1.ea84d2b6.mp3",
+  "ms": 620
+ },
+ "dēng": {
+  "pinyin": "dēng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "deng1.f60044d9.mp3",
+  "ms": 602
+ },
+ "děng": {
+  "pinyin": "děng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "deng3.71f1a195.mp3",
+  "ms": 627
+ },
+ "dī": {
+  "pinyin": "dī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "di1.b9c70f39.mp3",
+  "ms": 620
+ },
+ "dīng": {
+  "pinyin": "dīng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ding1.ad58f111.mp3",
+  "ms": 603
+ },
+ "dōng": {
+  "pinyin": "dōng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dong1.25df705b.mp3",
+  "ms": 607
+ },
+ "dōu": {
+  "pinyin": "dōu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dou1.a0ef5379.mp3",
+  "ms": 606
+ },
+ "dū": {
+  "pinyin": "dū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "du1.4bc37f42.mp3",
+  "ms": 563
+ },
+ "dūn": {
+  "pinyin": "dūn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dun1.d0df0e8c.mp3",
+  "ms": 588
+ },
+ "dǎ": {
+  "pinyin": "dǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "da3.a783cd1e.mp3",
+  "ms": 645
+ },
+ "dǎi": {
+  "pinyin": "dǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dai3.7172f093.mp3",
+  "ms": 683
+ },
+ "dǎn": {
+  "pinyin": "dǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dan3.179bb6c3.mp3",
+  "ms": 665
+ },
+ "dǎng": {
+  "pinyin": "dǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dang3.9d2e0859.mp3",
+  "ms": 617
+ },
+ "dǎo": {
+  "pinyin": "dǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dao3.d0aeb721.mp3",
+  "ms": 577
+ },
+ "dǐ": {
+  "pinyin": "dǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "di3.a2aa8c20.mp3",
+  "ms": 636
+ },
+ "dǐng": {
+  "pinyin": "dǐng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ding3.4c9e76e3.mp3",
+  "ms": 661
+ },
+ "dǒng": {
+  "pinyin": "dǒng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dong3.9b29df62.mp3",
+  "ms": 646
+ },
+ "dǒu": {
+  "pinyin": "dǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dou3.98550f8d.mp3",
+  "ms": 597
+ },
+ "dǔ": {
+  "pinyin": "dǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "du3.aa63d597.mp3",
+  "ms": 674
+ },
+ "dǔn": {
+  "pinyin": "dǔn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "dun3.dbf1030c.mp3",
+  "ms": 699
+ },
+ "fà": {
+  "pinyin": "fà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fa4.272fd91e.mp3",
+  "ms": 597
+ },
+ "fàn": {
+  "pinyin": "fàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fan4.88bdaae6.mp3",
+  "ms": 586
+ },
+ "fàng": {
+  "pinyin": "fàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fang4.e09db615.mp3",
+  "ms": 568
+ },
+ "fá": {
+  "pinyin": "fá",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fa2.d9e523ff.mp3",
+  "ms": 569
+ },
+ "fán": {
+  "pinyin": "fán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fan2.6603331e.mp3",
+  "ms": 574
+ },
+ "fáng": {
+  "pinyin": "fáng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fang2.6137c127.mp3",
+  "ms": 544
+ },
+ "fèi": {
+  "pinyin": "fèi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fei4.41d1b982.mp3",
+  "ms": 635
+ },
+ "fèn": {
+  "pinyin": "fèn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fen4.ca27cb38.mp3",
+  "ms": 601
+ },
+ "fèng": {
+  "pinyin": "fèng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "feng4.27856805.mp3",
+  "ms": 625
+ },
+ "féi": {
+  "pinyin": "féi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fei2.95e9d4d9.mp3",
+  "ms": 558
+ },
+ "fén": {
+  "pinyin": "fén",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fen2.7c176b62.mp3",
+  "ms": 643
+ },
+ "féng": {
+  "pinyin": "féng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "feng2.736a9312.mp3",
+  "ms": 692
+ },
+ "fó": {
+  "pinyin": "fó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fo2.752f367a.mp3",
+  "ms": 735
+ },
+ "fóu": {
+  "pinyin": "fóu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fou2.2103b771.mp3",
+  "ms": 588
+ },
+ "fù": {
+  "pinyin": "fù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fu4.301039b3.mp3",
+  "ms": 738
+ },
+ "fú": {
+  "pinyin": "fú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fu2.bd5b8bb5.mp3",
+  "ms": 788
+ },
+ "fā": {
+  "pinyin": "fā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fa1.68129183.mp3",
+  "ms": 582
+ },
+ "fān": {
+  "pinyin": "fān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fan1.00f49f57.mp3",
+  "ms": 568
+ },
+ "fāng": {
+  "pinyin": "fāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fang1.c528150f.mp3",
+  "ms": 583
+ },
+ "fēi": {
+  "pinyin": "fēi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fei1.a6c9afc8.mp3",
+  "ms": 581
+ },
+ "fēn": {
+  "pinyin": "fēn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fen1.ffc5809b.mp3",
+  "ms": 603
+ },
+ "fēng": {
+  "pinyin": "fēng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "feng1.34bc9cfd.mp3",
+  "ms": 596
+ },
+ "fěi": {
+  "pinyin": "fěi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fei3.8c854aab.mp3",
+  "ms": 607
+ },
+ "fěn": {
+  "pinyin": "fěn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fen3.758fd5ed.mp3",
+  "ms": 658
+ },
+ "fěng": {
+  "pinyin": "fěng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "feng3.9d7ef935.mp3",
+  "ms": 712
+ },
+ "fōu": {
+  "pinyin": "fōu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fou1.81c86e1e.mp3",
+  "ms": 652
+ },
+ "fū": {
+  "pinyin": "fū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fu1.08af34c2.mp3",
+  "ms": 754
+ },
+ "fǎ": {
+  "pinyin": "fǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fa3.bdcf96f5.mp3",
+  "ms": 588
+ },
+ "fǎn": {
+  "pinyin": "fǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fan3.d9639b5d.mp3",
+  "ms": 569
+ },
+ "fǎng": {
+  "pinyin": "fǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fang3.0f9bd391.mp3",
+  "ms": 565
+ },
+ "fǒu": {
+  "pinyin": "fǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fou3.3f422ab9.mp3",
+  "ms": 628
+ },
+ "fǔ": {
+  "pinyin": "fǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "fu3.2b401aaa.mp3",
+  "ms": 794
+ },
+ "guà": {
+  "pinyin": "guà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gua4.1179d6de.mp3",
+  "ms": 673
+ },
+ "guài": {
+  "pinyin": "guài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "guai4.cb958095.mp3",
+  "ms": 678
+ },
+ "guàn": {
+  "pinyin": "guàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "guan4.02391740.mp3",
+  "ms": 683
+ },
+ "guàng": {
+  "pinyin": "guàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "guang4.bab20fc8.mp3",
+  "ms": 654
+ },
+ "guì": {
+  "pinyin": "guì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gui4.3e7fc002.mp3",
+  "ms": 673
+ },
+ "guò": {
+  "pinyin": "guò",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "guo4.38dabf6b.mp3",
+  "ms": 668
+ },
+ "guó": {
+  "pinyin": "guó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "guo2.ad0a0b52.mp3",
+  "ms": 684
+ },
+ "guā": {
+  "pinyin": "guā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gua1.02a8025a.mp3",
+  "ms": 659
+ },
+ "guāi": {
+  "pinyin": "guāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "guai1.35aeadcf.mp3",
+  "ms": 697
+ },
+ "guān": {
+  "pinyin": "guān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "guan1.c2d385c1.mp3",
+  "ms": 644
+ },
+ "guāng": {
+  "pinyin": "guāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "guang1.6062b973.mp3",
+  "ms": 645
+ },
+ "guī": {
+  "pinyin": "guī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gui1.34a43d3d.mp3",
+  "ms": 634
+ },
+ "guō": {
+  "pinyin": "guō",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "guo1.648b19b7.mp3",
+  "ms": 678
+ },
+ "guǎ": {
+  "pinyin": "guǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gua3.06f6ae9b.mp3",
+  "ms": 636
+ },
+ "guǎi": {
+  "pinyin": "guǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "guai3.38b15bab.mp3",
+  "ms": 674
+ },
+ "guǎn": {
+  "pinyin": "guǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "guan3.9aa7f8b5.mp3",
+  "ms": 660
+ },
+ "guǎng": {
+  "pinyin": "guǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "guang3.d254d55b.mp3",
+  "ms": 655
+ },
+ "guǐ": {
+  "pinyin": "guǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gui3.1a45c9bc.mp3",
+  "ms": 645
+ },
+ "guǒ": {
+  "pinyin": "guǒ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "guo3.5d95587a.mp3",
+  "ms": 679
+ },
+ "gà": {
+  "pinyin": "gà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ga4.68216481.mp3",
+  "ms": 697
+ },
+ "gài": {
+  "pinyin": "gài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gai4.b7ec70e3.mp3",
+  "ms": 673
+ },
+ "gàn": {
+  "pinyin": "gàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gan4.055a5be6.mp3",
+  "ms": 688
+ },
+ "gàng": {
+  "pinyin": "gàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gang4.6c17a691.mp3",
+  "ms": 625
+ },
+ "gào": {
+  "pinyin": "gào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gao4.bb2ba544.mp3",
+  "ms": 610
+ },
+ "gá": {
+  "pinyin": "gá",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ga2.3c1e1b5a.mp3",
+  "ms": 616
+ },
+ "gáng": {
+  "pinyin": "gáng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gang2.db2d9e76.mp3",
+  "ms": 583
+ },
+ "gè": {
+  "pinyin": "gè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ge4.ac7e874f.mp3",
+  "ms": 678
+ },
+ "gèn": {
+  "pinyin": "gèn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gen4.ce3d84ef.mp3",
+  "ms": 679
+ },
+ "gèng": {
+  "pinyin": "gèng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "geng4.f42fcdd5.mp3",
+  "ms": 650
+ },
+ "gé": {
+  "pinyin": "gé",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ge2.a5848e87.mp3",
+  "ms": 635
+ },
+ "géng": {
+  "pinyin": "géng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "geng2.61a5154e.mp3",
+  "ms": 641
+ },
+ "gòng": {
+  "pinyin": "gòng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gong4.e281bf73.mp3",
+  "ms": 621
+ },
+ "gòu": {
+  "pinyin": "gòu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gou4.9a077598.mp3",
+  "ms": 658
+ },
+ "góu": {
+  "pinyin": "góu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gou2.66d8124d.mp3",
+  "ms": 592
+ },
+ "gù": {
+  "pinyin": "gù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gu4.53bf6afa.mp3",
+  "ms": 582
+ },
+ "gùn": {
+  "pinyin": "gùn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gun4.07eebd0e.mp3",
+  "ms": 698
+ },
+ "gú": {
+  "pinyin": "gú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gu2.c3518610.mp3",
+  "ms": 636
+ },
+ "gā": {
+  "pinyin": "gā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ga1.a9a78fba.mp3",
+  "ms": 679
+ },
+ "gāi": {
+  "pinyin": "gāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gai1.1d9762c4.mp3",
+  "ms": 697
+ },
+ "gān": {
+  "pinyin": "gān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gan1.86e93fc3.mp3",
+  "ms": 649
+ },
+ "gāng": {
+  "pinyin": "gāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gang1.e018d744.mp3",
+  "ms": 601
+ },
+ "gāo": {
+  "pinyin": "gāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gao1.a5711e9a.mp3",
+  "ms": 625
+ },
+ "gē": {
+  "pinyin": "gē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ge1.23d95350.mp3",
+  "ms": 625
+ },
+ "gēn": {
+  "pinyin": "gēn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gen1.6a6f74cd.mp3",
+  "ms": 616
+ },
+ "gēng": {
+  "pinyin": "gēng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "geng1.c8bffa0a.mp3",
+  "ms": 636
+ },
+ "gě": {
+  "pinyin": "gě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ge3.606830c1.mp3",
+  "ms": 626
+ },
+ "gěn": {
+  "pinyin": "gěn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gen3.0b424307.mp3",
+  "ms": 699
+ },
+ "gěng": {
+  "pinyin": "gěng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "geng3.f90ade46.mp3",
+  "ms": 651
+ },
+ "gōng": {
+  "pinyin": "gōng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gong1.4f437484.mp3",
+  "ms": 626
+ },
+ "gōu": {
+  "pinyin": "gōu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gou1.eeb18cdf.mp3",
+  "ms": 601
+ },
+ "gū": {
+  "pinyin": "gū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gu1.b4ed13e2.mp3",
+  "ms": 626
+ },
+ "gǎ": {
+  "pinyin": "gǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ga3.d4ea2973.mp3",
+  "ms": 616
+ },
+ "gǎi": {
+  "pinyin": "gǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gai3.23bda6d6.mp3",
+  "ms": 659
+ },
+ "gǎn": {
+  "pinyin": "gǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gan3.248d5477.mp3",
+  "ms": 641
+ },
+ "gǎng": {
+  "pinyin": "gǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gang3.c8f427f1.mp3",
+  "ms": 593
+ },
+ "gǎo": {
+  "pinyin": "gǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gao3.b470f62d.mp3",
+  "ms": 568
+ },
+ "gǒng": {
+  "pinyin": "gǒng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gong3.f0403bad.mp3",
+  "ms": 651
+ },
+ "gǒu": {
+  "pinyin": "gǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gou3.3079dbe0.mp3",
+  "ms": 577
+ },
+ "gǔ": {
+  "pinyin": "gǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gu3.89d07ec1.mp3",
+  "ms": 660
+ },
+ "gǔn": {
+  "pinyin": "gǔn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "gun3.312dda25.mp3",
+  "ms": 675
+ },
+ "huo": {
+  "pinyin": "huo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "huo5.7b06413c.mp3",
+  "ms": 897
+ },
+ "huà": {
+  "pinyin": "huà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hua4.82384770.mp3",
+  "ms": 632
+ },
+ "huài": {
+  "pinyin": "huài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "huai4.b1e1068b.mp3",
+  "ms": 631
+ },
+ "huàn": {
+  "pinyin": "huàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "huan4.bb924053.mp3",
+  "ms": 622
+ },
+ "huàng": {
+  "pinyin": "huàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "huang4.8b05b323.mp3",
+  "ms": 626
+ },
+ "huá": {
+  "pinyin": "huá",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hua2.08761efd.mp3",
+  "ms": 603
+ },
+ "huái": {
+  "pinyin": "huái",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "huai2.76739504.mp3",
+  "ms": 641
+ },
+ "huán": {
+  "pinyin": "huán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "huan2.9e722e13.mp3",
+  "ms": 643
+ },
+ "huáng": {
+  "pinyin": "huáng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "huang2.1c2ea43f.mp3",
+  "ms": 623
+ },
+ "huì": {
+  "pinyin": "huì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hui4.56616a50.mp3",
+  "ms": 640
+ },
+ "huí": {
+  "pinyin": "huí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hui2.473ec815.mp3",
+  "ms": 598
+ },
+ "huò": {
+  "pinyin": "huò",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "huo4.3828a58f.mp3",
+  "ms": 670
+ },
+ "huó": {
+  "pinyin": "huó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "huo2.bae8e2f2.mp3",
+  "ms": 676
+ },
+ "huā": {
+  "pinyin": "huā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hua1.3dbb87ba.mp3",
+  "ms": 613
+ },
+ "huān": {
+  "pinyin": "huān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "huan1.f150a795.mp3",
+  "ms": 593
+ },
+ "huāng": {
+  "pinyin": "huāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "huang1.0b5f996f.mp3",
+  "ms": 618
+ },
+ "huī": {
+  "pinyin": "huī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hui1.21f7a2ad.mp3",
+  "ms": 607
+ },
+ "huō": {
+  "pinyin": "huō",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "huo1.3fc2c692.mp3",
+  "ms": 710
+ },
+ "huǎ": {
+  "pinyin": "huǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hua3.f1c50856.mp3",
+  "ms": 628
+ },
+ "huǎn": {
+  "pinyin": "huǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "huan3.3e4fd206.mp3",
+  "ms": 652
+ },
+ "huǎng": {
+  "pinyin": "huǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "huang3.1ad647bc.mp3",
+  "ms": 657
+ },
+ "huǐ": {
+  "pinyin": "huǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hui3.45a9e502.mp3",
+  "ms": 667
+ },
+ "huǒ": {
+  "pinyin": "huǒ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "huo3.63133a93.mp3",
+  "ms": 711
+ },
+ "hà": {
+  "pinyin": "hà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ha4.6abfee43.mp3",
+  "ms": 610
+ },
+ "hài": {
+  "pinyin": "hài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hai4.8224a46e.mp3",
+  "ms": 672
+ },
+ "hàn": {
+  "pinyin": "hàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "han4.daef2026.mp3",
+  "ms": 692
+ },
+ "hàng": {
+  "pinyin": "hàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hang4.d1248b6d.mp3",
+  "ms": 629
+ },
+ "hào": {
+  "pinyin": "hào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hao4.cef986c9.mp3",
+  "ms": 590
+ },
+ "há": {
+  "pinyin": "há",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ha2.48a10651.mp3",
+  "ms": 567
+ },
+ "hái": {
+  "pinyin": "hái",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hai2.2b9d6aa3.mp3",
+  "ms": 606
+ },
+ "hán": {
+  "pinyin": "hán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "han2.9af7c809.mp3",
+  "ms": 654
+ },
+ "háng": {
+  "pinyin": "háng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hang2.084fac18.mp3",
+  "ms": 611
+ },
+ "háo": {
+  "pinyin": "háo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hao2.d431d676.mp3",
+  "ms": 625
+ },
+ "hè": {
+  "pinyin": "hè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "he4.6aeb4e68.mp3",
+  "ms": 682
+ },
+ "hèn": {
+  "pinyin": "hèn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hen4.78ee64e9.mp3",
+  "ms": 702
+ },
+ "hèng": {
+  "pinyin": "hèng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "heng4.03a2aef5.mp3",
+  "ms": 668
+ },
+ "hé": {
+  "pinyin": "hé",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "he2.1064ab93.mp3",
+  "ms": 706
+ },
+ "hén": {
+  "pinyin": "hén",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hen2.015389e6.mp3",
+  "ms": 621
+ },
+ "héng": {
+  "pinyin": "héng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "heng2.c3b3d452.mp3",
+  "ms": 630
+ },
+ "hòng": {
+  "pinyin": "hòng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hong4.53d67df8.mp3",
+  "ms": 652
+ },
+ "hòu": {
+  "pinyin": "hòu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hou4.649bd018.mp3",
+  "ms": 647
+ },
+ "hóng": {
+  "pinyin": "hóng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hong2.614ba895.mp3",
+  "ms": 678
+ },
+ "hóu": {
+  "pinyin": "hóu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hou2.64b64e3b.mp3",
+  "ms": 605
+ },
+ "hù": {
+  "pinyin": "hù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hu4.6ae2881e.mp3",
+  "ms": 685
+ },
+ "hùn": {
+  "pinyin": "hùn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hun4.b661c1fc.mp3",
+  "ms": 667
+ },
+ "hú": {
+  "pinyin": "hú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hu2.63c22ba2.mp3",
+  "ms": 769
+ },
+ "hún": {
+  "pinyin": "hún",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hun2.3143e417.mp3",
+  "ms": 643
+ },
+ "hā": {
+  "pinyin": "hā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ha1.198f8a30.mp3",
+  "ms": 562
+ },
+ "hāi": {
+  "pinyin": "hāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hai1.86586642.mp3",
+  "ms": 629
+ },
+ "hān": {
+  "pinyin": "hān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "han1.9a8f0a11.mp3",
+  "ms": 615
+ },
+ "hāng": {
+  "pinyin": "hāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hang1.c24b11d7.mp3",
+  "ms": 600
+ },
+ "hāo": {
+  "pinyin": "hāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hao1.977061ea.mp3",
+  "ms": 624
+ },
+ "hē": {
+  "pinyin": "hē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "he1.436526a8.mp3",
+  "ms": 634
+ },
+ "hēi": {
+  "pinyin": "hēi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hei1.b51b8186.mp3",
+  "ms": 663
+ },
+ "hēng": {
+  "pinyin": "hēng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "heng1.d02f0f18.mp3",
+  "ms": 616
+ },
+ "hě": {
+  "pinyin": "hě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "he3.5c06233b.mp3",
+  "ms": 673
+ },
+ "hěn": {
+  "pinyin": "hěn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hen3.d7734fe1.mp3",
+  "ms": 669
+ },
+ "hōng": {
+  "pinyin": "hōng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hong1.a94a7de4.mp3",
+  "ms": 663
+ },
+ "hōu": {
+  "pinyin": "hōu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hou1.67c2250a.mp3",
+  "ms": 638
+ },
+ "hū": {
+  "pinyin": "hū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hu1.e0f327f0.mp3",
+  "ms": 745
+ },
+ "hūn": {
+  "pinyin": "hūn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hun1.2002998e.mp3",
+  "ms": 637
+ },
+ "hǎi": {
+  "pinyin": "hǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hai3.9397e874.mp3",
+  "ms": 669
+ },
+ "hǎn": {
+  "pinyin": "hǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "han3.7d167643.mp3",
+  "ms": 684
+ },
+ "hǎo": {
+  "pinyin": "hǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hao3.a5d39dd6.mp3",
+  "ms": 596
+ },
+ "hǒng": {
+  "pinyin": "hǒng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hong3.37d5440e.mp3",
+  "ms": 717
+ },
+ "hǒu": {
+  "pinyin": "hǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hou3.a0c0638a.mp3",
+  "ms": 591
+ },
+ "hǔ": {
+  "pinyin": "hǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hu3.f1ccb291.mp3",
+  "ms": 794
+ },
+ "hǔn": {
+  "pinyin": "hǔn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "hun3.d4cb083b.mp3",
+  "ms": 658
+ },
+ "jià": {
+  "pinyin": "jià",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jia4.a4e9f5b7.mp3",
+  "ms": 664
+ },
+ "jiàn": {
+  "pinyin": "jiàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jian4.6cf1f69d.mp3",
+  "ms": 718
+ },
+ "jiàng": {
+  "pinyin": "jiàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jiang4.04b2108b.mp3",
+  "ms": 650
+ },
+ "jiào": {
+  "pinyin": "jiào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jiao4.2732ca9c.mp3",
+  "ms": 653
+ },
+ "jiá": {
+  "pinyin": "jiá",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jia2.b6253b83.mp3",
+  "ms": 669
+ },
+ "jián": {
+  "pinyin": "jián",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jian2.b3a5cd46.mp3",
+  "ms": 718
+ },
+ "jiáo": {
+  "pinyin": "jiáo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jiao2.8a8ade27.mp3",
+  "ms": 684
+ },
+ "jiè": {
+  "pinyin": "jiè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jie4.a0bf613e.mp3",
+  "ms": 669
+ },
+ "jié": {
+  "pinyin": "jié",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jie2.1a5a9a1c.mp3",
+  "ms": 689
+ },
+ "jiòng": {
+  "pinyin": "jiòng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jiong4.3f14f3f9.mp3",
+  "ms": 655
+ },
+ "jiù": {
+  "pinyin": "jiù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jiu4.dfb10b59.mp3",
+  "ms": 672
+ },
+ "jiú": {
+  "pinyin": "jiú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jiu2.59e46c54.mp3",
+  "ms": 679
+ },
+ "jiā": {
+  "pinyin": "jiā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jia1.668f631b.mp3",
+  "ms": 674
+ },
+ "jiān": {
+  "pinyin": "jiān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jian1.bc2927e8.mp3",
+  "ms": 664
+ },
+ "jiāng": {
+  "pinyin": "jiāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jiang1.6a168ca7.mp3",
+  "ms": 645
+ },
+ "jiāo": {
+  "pinyin": "jiāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jiao1.faada4ce.mp3",
+  "ms": 654
+ },
+ "jiē": {
+  "pinyin": "jiē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jie1.c36a6920.mp3",
+  "ms": 679
+ },
+ "jiě": {
+  "pinyin": "jiě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jie3.7247ddfd.mp3",
+  "ms": 709
+ },
+ "jiōng": {
+  "pinyin": "jiōng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jiong1.81c4c208.mp3",
+  "ms": 680
+ },
+ "jiū": {
+  "pinyin": "jiū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jiu1.2e690a46.mp3",
+  "ms": 688
+ },
+ "jiǎ": {
+  "pinyin": "jiǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jia3.234f7c19.mp3",
+  "ms": 693
+ },
+ "jiǎn": {
+  "pinyin": "jiǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jian3.9cdf74d1.mp3",
+  "ms": 743
+ },
+ "jiǎng": {
+  "pinyin": "jiǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jiang3.62043004.mp3",
+  "ms": 680
+ },
+ "jiǎo": {
+  "pinyin": "jiǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jiao3.d2dc3f23.mp3",
+  "ms": 679
+ },
+ "jiǒng": {
+  "pinyin": "jiǒng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jiong3.e98df45a.mp3",
+  "ms": 695
+ },
+ "jiǔ": {
+  "pinyin": "jiǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jiu3.6034de6a.mp3",
+  "ms": 655
+ },
+ "ju": {
+  "pinyin": "ju",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ju5.a5df589c.mp3",
+  "ms": 669
+ },
+ "juàn": {
+  "pinyin": "juàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "juan4.b6506e38.mp3",
+  "ms": 717
+ },
+ "juè": {
+  "pinyin": "juè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jue4.e1d3cf38.mp3",
+  "ms": 683
+ },
+ "jué": {
+  "pinyin": "jué",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jue2.ed593d7d.mp3",
+  "ms": 665
+ },
+ "juān": {
+  "pinyin": "juān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "juan1.b41534cb.mp3",
+  "ms": 683
+ },
+ "juē": {
+  "pinyin": "juē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jue1.438ba720.mp3",
+  "ms": 640
+ },
+ "juě": {
+  "pinyin": "juě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jue3.f05bae9f.mp3",
+  "ms": 699
+ },
+ "juǎn": {
+  "pinyin": "juǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "juan3.cfddd6c2.mp3",
+  "ms": 733
+ },
+ "jì": {
+  "pinyin": "jì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ji4.9168ac9d.mp3",
+  "ms": 717
+ },
+ "jìn": {
+  "pinyin": "jìn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jin4.c5d4c8a9.mp3",
+  "ms": 709
+ },
+ "jìng": {
+  "pinyin": "jìng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jing4.393049e6.mp3",
+  "ms": 671
+ },
+ "jìu": {
+  "pinyin": "jìu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jiu4.dfb10b59.mp3",
+  "ms": 672
+ },
+ "jí": {
+  "pinyin": "jí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ji2.76136f24.mp3",
+  "ms": 704
+ },
+ "jín": {
+  "pinyin": "jín",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jin2.6ffd70bf.mp3",
+  "ms": 724
+ },
+ "jù": {
+  "pinyin": "jù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ju4.4b22f353.mp3",
+  "ms": 669
+ },
+ "jùn": {
+  "pinyin": "jùn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jun4.84fa2f55.mp3",
+  "ms": 704
+ },
+ "jú": {
+  "pinyin": "jú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ju2.f24d83d8.mp3",
+  "ms": 689
+ },
+ "jī": {
+  "pinyin": "jī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ji1.c29c94c5.mp3",
+  "ms": 665
+ },
+ "jīn": {
+  "pinyin": "jīn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jin1.dc795ab0.mp3",
+  "ms": 646
+ },
+ "jīng": {
+  "pinyin": "jīng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jing1.b36ce29c.mp3",
+  "ms": 647
+ },
+ "jīu": {
+  "pinyin": "jīu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jiu1.2e690a46.mp3",
+  "ms": 688
+ },
+ "jū": {
+  "pinyin": "jū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ju1.d81bb81c.mp3",
+  "ms": 660
+ },
+ "jūn": {
+  "pinyin": "jūn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "jun1.efd6ed31.mp3",
+  "ms": 685
+ },
+ "jǐ": {
+  "pinyin": "jǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ji3.8d551fd9.mp3",
+  "ms": 714
+ },
  "jǐn": {
-  "char": "𣁙",
+  "pinyin": "jǐn",
   "voice": "zh-CN-XiaoxiaoNeural",
   "rate": "-50%",
   "file": "jin3.1ab5f339.mp3",
   "ms": 734
  },
- "mǔ": {
-  "char": "牡",
+ "jǐng": {
+  "pinyin": "jǐng",
   "voice": "zh-CN-XiaoxiaoNeural",
   "rate": "-50%",
-  "file": "mu3.a1529092.mp3",
+  "file": "jing3.e4e30201.mp3",
+  "ms": 749
+ },
+ "jǔ": {
+  "pinyin": "jǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ju3.f5eeea01.mp3",
+  "ms": 695
+ },
+ "kuà": {
+  "pinyin": "kuà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kua4.973b5470.mp3",
+  "ms": 708
+ },
+ "kuài": {
+  "pinyin": "kuài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kuai4.3023edac.mp3",
+  "ms": 683
+ },
+ "kuàng": {
+  "pinyin": "kuàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kuang4.8c4c80a2.mp3",
+  "ms": 712
+ },
+ "kuáng": {
+  "pinyin": "kuáng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kuang2.1cb3193d.mp3",
+  "ms": 665
+ },
+ "kuì": {
+  "pinyin": "kuì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kui4.07452e06.mp3",
+  "ms": 759
+ },
+ "kuí": {
+  "pinyin": "kuí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kui2.20837537.mp3",
+  "ms": 669
+ },
+ "kuò": {
+  "pinyin": "kuò",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kuo4.b9fdf152.mp3",
+  "ms": 711
+ },
+ "kuó": {
+  "pinyin": "kuó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kuo2.3717ea2b.mp3",
+  "ms": 703
+ },
+ "kuā": {
+  "pinyin": "kuā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kua1.74a123d7.mp3",
+  "ms": 679
+ },
+ "kuāi": {
+  "pinyin": "kuāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kuai1.67ae5dd7.mp3",
+  "ms": 727
+ },
+ "kuān": {
+  "pinyin": "kuān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kuan1.4908b39d.mp3",
+  "ms": 674
+ },
+ "kuāng": {
+  "pinyin": "kuāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kuang1.016f24b0.mp3",
+  "ms": 659
+ },
+ "kuī": {
+  "pinyin": "kuī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kui1.8e761d05.mp3",
+  "ms": 697
+ },
+ "kuǎ": {
+  "pinyin": "kuǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kua3.05143acb.mp3",
+  "ms": 694
+ },
+ "kuǎi": {
+  "pinyin": "kuǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kuai3.0e710519.mp3",
+  "ms": 703
+ },
+ "kuǎn": {
+  "pinyin": "kuǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kuan3.1209efcf.mp3",
+  "ms": 704
+ },
+ "kuǎng": {
+  "pinyin": "kuǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kuang3.19f819b5.mp3",
+  "ms": 699
+ },
+ "kuǐ": {
+  "pinyin": "kuǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kui3.e73d137b.mp3",
+  "ms": 718
+ },
+ "kài": {
+  "pinyin": "kài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kai4.62392b82.mp3",
+  "ms": 697
+ },
+ "kàn": {
+  "pinyin": "kàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kan4.e1b7b269.mp3",
+  "ms": 698
+ },
+ "kàng": {
+  "pinyin": "kàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kang4.b48c904e.mp3",
+  "ms": 688
+ },
+ "kào": {
+  "pinyin": "kào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kao4.a724c12b.mp3",
+  "ms": 701
+ },
+ "káng": {
+  "pinyin": "káng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kang2.acae2382.mp3",
+  "ms": 646
+ },
+ "kè": {
+  "pinyin": "kè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ke4.fa559657.mp3",
+  "ms": 692
+ },
+ "kèn": {
+  "pinyin": "kèn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ken4.8156f7d8.mp3",
+  "ms": 722
+ },
+ "ké": {
+  "pinyin": "ké",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ke2.498a6953.mp3",
+  "ms": 689
+ },
+ "kòng": {
+  "pinyin": "kòng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kong4.6f72025e.mp3",
+  "ms": 674
+ },
+ "kòu": {
+  "pinyin": "kòu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kou4.b072b6fd.mp3",
+  "ms": 725
+ },
+ "kù": {
+  "pinyin": "kù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ku4.04f4cbda.mp3",
+  "ms": 668
+ },
+ "kùn": {
+  "pinyin": "kùn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kun4.5f895ef7.mp3",
+  "ms": 737
+ },
+ "kā": {
+  "pinyin": "kā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ka1.732f22ab.mp3",
+  "ms": 645
+ },
+ "kāi": {
+  "pinyin": "kāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kai1.b450445a.mp3",
+  "ms": 712
+ },
+ "kān": {
+  "pinyin": "kān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kan1.b608b0d4.mp3",
+  "ms": 664
+ },
+ "kāng": {
+  "pinyin": "kāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kang1.54c24530.mp3",
+  "ms": 640
+ },
+ "kāo": {
+  "pinyin": "kāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kao1.09ed53fd.mp3",
+  "ms": 707
+ },
+ "kē": {
+  "pinyin": "kē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ke1.39802369.mp3",
+  "ms": 688
+ },
+ "kēng": {
+  "pinyin": "kēng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "keng1.a041b653.mp3",
+  "ms": 679
+ },
+ "kě": {
+  "pinyin": "kě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ke3.97c86b28.mp3",
+  "ms": 708
+ },
+ "kěn": {
+  "pinyin": "kěn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ken3.7622d94a.mp3",
+  "ms": 704
+ },
+ "kěng": {
+  "pinyin": "kěng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "keng3.3d426ed5.mp3",
+  "ms": 714
+ },
+ "kōng": {
+  "pinyin": "kōng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kong1.00b80c87.mp3",
+  "ms": 684
+ },
+ "kōu": {
+  "pinyin": "kōu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kou1.6f44f4ec.mp3",
+  "ms": 697
+ },
+ "kū": {
+  "pinyin": "kū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ku1.ce4128a2.mp3",
+  "ms": 698
+ },
+ "kūn": {
+  "pinyin": "kūn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kun1.219d980d.mp3",
+  "ms": 674
+ },
+ "kǎ": {
+  "pinyin": "kǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ka3.366104d6.mp3",
+  "ms": 670
+ },
+ "kǎi": {
+  "pinyin": "kǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kai3.2753b3e9.mp3",
+  "ms": 708
+ },
+ "kǎn": {
+  "pinyin": "kǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kan3.9b14300c.mp3",
+  "ms": 685
+ },
+ "kǎng": {
+  "pinyin": "kǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kang3.e2b0df7c.mp3",
+  "ms": 704
+ },
+ "kǎo": {
+  "pinyin": "kǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kao3.1e0d5678.mp3",
+  "ms": 660
+ },
+ "kǒng": {
+  "pinyin": "kǒng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kong3.010e1217.mp3",
+  "ms": 714
+ },
+ "kǒu": {
+  "pinyin": "kǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kou3.4cea2d34.mp3",
+  "ms": 679
+ },
+ "kǔ": {
+  "pinyin": "kǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ku3.8f67abc2.mp3",
+  "ms": 747
+ },
+ "kǔn": {
+  "pinyin": "kǔn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "kun3.9dc5fe67.mp3",
+  "ms": 762
+ },
+ "la": {
+  "pinyin": "la",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "la5.00b6ca3c.mp3",
+  "ms": 703
+ },
+ "lei": {
+  "pinyin": "lei",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lei5.82215b87.mp3",
+  "ms": 660
+ },
+ "li": {
+  "pinyin": "li",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "li5.6c8b8ed1.mp3",
+  "ms": 704
+ },
+ "liàn": {
+  "pinyin": "liàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lian4.8ec547d5.mp3",
+  "ms": 699
+ },
+ "liàng": {
+  "pinyin": "liàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "liang4.63c2684b.mp3",
+  "ms": 659
+ },
+ "liào": {
+  "pinyin": "liào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "liao4.76229fa3.mp3",
+  "ms": 640
+ },
+ "lián": {
+  "pinyin": "lián",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lian2.98325e9c.mp3",
+  "ms": 684
+ },
+ "liáng": {
+  "pinyin": "liáng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "liang2.98d446e9.mp3",
+  "ms": 646
+ },
+ "liáo": {
+  "pinyin": "liáo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "liao2.469fa323.mp3",
+  "ms": 631
+ },
+ "liè": {
+  "pinyin": "liè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lie4.57659026.mp3",
+  "ms": 698
+ },
+ "liù": {
+  "pinyin": "liù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "liu4.b23ca2c1.mp3",
+  "ms": 668
+ },
+ "liú": {
+  "pinyin": "liú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "liu2.0dd1f5bf.mp3",
+  "ms": 646
+ },
+ "liāo": {
+  "pinyin": "liāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "liao1.cb9cf314.mp3",
+  "ms": 655
+ },
+ "liě": {
+  "pinyin": "liě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lie3.b5062df0.mp3",
+  "ms": 670
+ },
+ "liū": {
+  "pinyin": "liū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "liu1.05bb461e.mp3",
+  "ms": 679
+ },
+ "liǎn": {
+  "pinyin": "liǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lian3.eb49ed3f.mp3",
+  "ms": 709
+ },
+ "liǎng": {
+  "pinyin": "liǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "liang3.4f685da4.mp3",
+  "ms": 646
+ },
+ "liǎo": {
+  "pinyin": "liǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "liao3.17f8e1f7.mp3",
+  "ms": 626
+ },
+ "liǔ": {
+  "pinyin": "liǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "liu3.16a00a9c.mp3",
+  "ms": 631
+ },
+ "luàn": {
+  "pinyin": "luàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "luan4.73bbbfa2.mp3",
+  "ms": 669
+ },
+ "luán": {
+  "pinyin": "luán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "luan2.f64706fd.mp3",
+  "ms": 699
+ },
+ "luò": {
+  "pinyin": "luò",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "luo4.364974f9.mp3",
+  "ms": 635
+ },
+ "luó": {
+  "pinyin": "luó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "luo2.068ffe2c.mp3",
+  "ms": 641
+ },
+ "luō": {
+  "pinyin": "luō",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "luo1.360b5ed0.mp3",
+  "ms": 640
+ },
+ "luǎn": {
+  "pinyin": "luǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "luan3.b332f83c.mp3",
+  "ms": 680
+ },
+ "luǒ": {
+  "pinyin": "luǒ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "luo3.44f1b63c.mp3",
+  "ms": 636
+ },
+ "là": {
+  "pinyin": "là",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "la4.6f475938.mp3",
+  "ms": 693
+ },
+ "lài": {
+  "pinyin": "lài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lai4.43e1fa5a.mp3",
+  "ms": 659
+ },
+ "làn": {
+  "pinyin": "làn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lan4.5989e426.mp3",
+  "ms": 674
+ },
+ "làng": {
+  "pinyin": "làng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lang4.3461f35d.mp3",
+  "ms": 650
+ },
+ "lào": {
+  "pinyin": "lào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lao4.a833ccbf.mp3",
+  "ms": 659
+ },
+ "lá": {
+  "pinyin": "lá",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "la2.fcb8b461.mp3",
+  "ms": 626
+ },
+ "lái": {
+  "pinyin": "lái",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lai2.6a2a2ade.mp3",
+  "ms": 635
+ },
+ "lán": {
+  "pinyin": "lán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lan2.9039fe8d.mp3",
+  "ms": 646
+ },
+ "láng": {
+  "pinyin": "láng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lang2.e04a7627.mp3",
+  "ms": 622
+ },
+ "láo": {
+  "pinyin": "láo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lao2.4c76fb10.mp3",
+  "ms": 607
+ },
+ "lè": {
+  "pinyin": "lè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "le4.4e9ef6dd.mp3",
+  "ms": 698
+ },
+ "lèi": {
+  "pinyin": "lèi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lei4.d547d153.mp3",
+  "ms": 693
+ },
+ "lèng": {
+  "pinyin": "lèng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "leng4.4d49c1ad.mp3",
+  "ms": 670
+ },
+ "lé": {
+  "pinyin": "lé",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "le2.c1ed6d39.mp3",
+  "ms": 661
+ },
+ "léi": {
+  "pinyin": "léi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lei2.9fc08af2.mp3",
+  "ms": 631
+ },
+ "léng": {
+  "pinyin": "léng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "leng2.df0f68bd.mp3",
   "ms": 628
  },
- "shàn": {
-  "char": "訕",
+ "lì": {
+  "pinyin": "lì",
   "voice": "zh-CN-XiaoxiaoNeural",
   "rate": "-50%",
-  "file": "shan4.d6894e97.mp3",
+  "file": "li4.d3daeaea.mp3",
+  "ms": 698
+ },
+ "lìn": {
+  "pinyin": "lìn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lin4.7f0bc385.mp3",
+  "ms": 699
+ },
+ "lìng": {
+  "pinyin": "lìng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ling4.557a922d.mp3",
+  "ms": 666
+ },
+ "lí": {
+  "pinyin": "lí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "li2.4600cb14.mp3",
+  "ms": 588
+ },
+ "lín": {
+  "pinyin": "lín",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lin2.20cd6188.mp3",
+  "ms": 670
+ },
+ "líng": {
+  "pinyin": "líng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ling2.9966f545.mp3",
+  "ms": 681
+ },
+ "lòng": {
+  "pinyin": "lòng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "long4.06233b9b.mp3",
+  "ms": 636
+ },
+ "lòu": {
+  "pinyin": "lòu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lou4.292f4f96.mp3",
+  "ms": 673
+ },
+ "lóng": {
+  "pinyin": "lóng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "long2.e6307192.mp3",
+  "ms": 632
+ },
+ "lóu": {
+  "pinyin": "lóu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lou2.421c9f1e.mp3",
+  "ms": 641
+ },
+ "lù": {
+  "pinyin": "lù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lu4.46befe1a.mp3",
+  "ms": 602
+ },
+ "lùn": {
+  "pinyin": "lùn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lun4.04ace193.mp3",
+  "ms": 694
+ },
+ "lú": {
+  "pinyin": "lú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lu2.61787032.mp3",
+  "ms": 641
+ },
+ "lún": {
+  "pinyin": "lún",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lun2.fb0b5c31.mp3",
+  "ms": 695
+ },
+ "lüè": {
+  "pinyin": "lüè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lve4.917a05a3.mp3",
+  "ms": 669
+ },
+ "lā": {
+  "pinyin": "lā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "la1.722bd211.mp3",
+  "ms": 674
+ },
+ "lāng": {
+  "pinyin": "lāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lang1.789417ab.mp3",
+  "ms": 607
+ },
+ "lāo": {
+  "pinyin": "lāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lao1.c3ad06af.mp3",
+  "ms": 669
+ },
+ "lěi": {
+  "pinyin": "lěi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lei3.f66f89dd.mp3",
+  "ms": 651
+ },
+ "lěng": {
+  "pinyin": "lěng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "leng3.3383f43b.mp3",
+  "ms": 681
+ },
+ "līng": {
+  "pinyin": "līng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ling1.936d28a7.mp3",
+  "ms": 666
+ },
+ "lōng": {
+  "pinyin": "lōng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "long1.9b6c161f.mp3",
+  "ms": 651
+ },
+ "lōu": {
+  "pinyin": "lōu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lou1.97bb9294.mp3",
+  "ms": 645
+ },
+ "lū": {
+  "pinyin": "lū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lu1.4aee8bec.mp3",
+  "ms": 607
+ },
+ "lūn": {
+  "pinyin": "lūn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lun1.df409b06.mp3",
+  "ms": 602
+ },
+ "lǎ": {
+  "pinyin": "lǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "la3.801c357e.mp3",
+  "ms": 593
+ },
+ "lǎi": {
+  "pinyin": "lǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lai3.c638f9ec.mp3",
+  "ms": 665
+ },
+ "lǎn": {
+  "pinyin": "lǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lan3.b9bec729.mp3",
+  "ms": 680
+ },
+ "lǎng": {
+  "pinyin": "lǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lang3.591df741.mp3",
+  "ms": 598
+ },
+ "lǎo": {
+  "pinyin": "lǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lao3.10414cc2.mp3",
+  "ms": 617
+ },
+ "lǐ": {
+  "pinyin": "lǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "li3.82008a1b.mp3",
+  "ms": 651
+ },
+ "lǐn": {
+  "pinyin": "lǐn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lin3.fdd7dd4b.mp3",
+  "ms": 724
+ },
+ "lǐng": {
+  "pinyin": "lǐng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ling3.d8400edd.mp3",
+  "ms": 691
+ },
+ "lǒng": {
+  "pinyin": "lǒng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "long3.7e2a8a56.mp3",
+  "ms": 676
+ },
+ "lǒu": {
+  "pinyin": "lǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lou3.4e027c59.mp3",
+  "ms": 646
+ },
+ "lǔ": {
+  "pinyin": "lǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lu3.60d3dfcd.mp3",
+  "ms": 656
+ },
+ "lǔn": {
+  "pinyin": "lǔn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lun3.52b7c311.mp3",
+  "ms": 695
+ },
+ "lǖ": {
+  "pinyin": "lǖ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lv1.2100178e.mp3",
+  "ms": 602
+ },
+ "lǘ": {
+  "pinyin": "lǘ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lv2.f85a09c4.mp3",
+  "ms": 603
+ },
+ "lǚ": {
+  "pinyin": "lǚ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lv3.c8a72891.mp3",
+  "ms": 661
+ },
+ "lǜ": {
+  "pinyin": "lǜ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "lv4.a5467c90.mp3",
+  "ms": 636
+ },
+ "me": {
+  "pinyin": "me",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "me5.c3190425.mp3",
+  "ms": 660
+ },
+ "mi": {
+  "pinyin": "mi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mi5.32bac47b.mp3",
+  "ms": 660
+ },
+ "miàn": {
+  "pinyin": "miàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mian4.3216a843.mp3",
+  "ms": 680
+ },
+ "miào": {
+  "pinyin": "miào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "miao4.f3c0806e.mp3",
+  "ms": 655
+ },
+ "mián": {
+  "pinyin": "mián",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mian2.d65bf85c.mp3",
+  "ms": 647
+ },
+ "miáo": {
+  "pinyin": "miáo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "miao2.a5758f28.mp3",
+  "ms": 681
+ },
+ "miè": {
+  "pinyin": "miè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mie4.952e8540.mp3",
+  "ms": 651
+ },
+ "miù": {
+  "pinyin": "miù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "miu4.94172188.mp3",
+  "ms": 708
+ },
+ "miāo": {
+  "pinyin": "miāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "miao1.7e22f12e.mp3",
+  "ms": 661
+ },
+ "miē": {
+  "pinyin": "miē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mie1.10c76b0b.mp3",
+  "ms": 642
+ },
+ "miǎn": {
+  "pinyin": "miǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mian3.b762fe2d.mp3",
+  "ms": 715
+ },
+ "miǎo": {
+  "pinyin": "miǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "miao3.feffe9c9.mp3",
+  "ms": 661
+ },
+ "mà": {
+  "pinyin": "mà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ma4.6f9e5c7d.mp3",
+  "ms": 665
+ },
+ "mài": {
+  "pinyin": "mài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mai4.7a29b7ec.mp3",
+  "ms": 646
+ },
+ "màn": {
+  "pinyin": "màn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "man4.b2c4a6eb.mp3",
+  "ms": 675
+ },
+ "màng": {
+  "pinyin": "màng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mang4.84431b6a.mp3",
+  "ms": 607
+ },
+ "mào": {
+  "pinyin": "mào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mao4.a89cc374.mp3",
+  "ms": 597
+ },
+ "má": {
+  "pinyin": "má",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ma2.2fe0f2e4.mp3",
+  "ms": 612
+ },
+ "mái": {
+  "pinyin": "mái",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mai2.de148dd4.mp3",
+  "ms": 607
+ },
+ "mán": {
+  "pinyin": "mán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "man2.d6a3ad89.mp3",
+  "ms": 608
+ },
+ "máng": {
+  "pinyin": "máng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mang2.a7f45401.mp3",
+  "ms": 565
+ },
+ "máo": {
+  "pinyin": "máo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mao2.925c9c6b.mp3",
+  "ms": 550
+ },
+ "mèi": {
+  "pinyin": "mèi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mei4.c1efd93b.mp3",
+  "ms": 660
+ },
+ "mèn": {
+  "pinyin": "mèn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "men4.1b7267bd.mp3",
+  "ms": 680
+ },
+ "mèng": {
+  "pinyin": "mèng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "meng4.52e57cd4.mp3",
+  "ms": 670
+ },
+ "méi": {
+  "pinyin": "méi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mei2.76dedd65.mp3",
+  "ms": 598
+ },
+ "mén": {
+  "pinyin": "mén",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "men2.24304eae.mp3",
+  "ms": 613
+ },
+ "méng": {
+  "pinyin": "méng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "meng2.367882af.mp3",
+  "ms": 618
+ },
+ "mì": {
+  "pinyin": "mì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mi4.c62cccb7.mp3",
+  "ms": 661
+ },
+ "mìng": {
+  "pinyin": "mìng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ming4.48c0dbc1.mp3",
+  "ms": 672
+ },
+ "mí": {
+  "pinyin": "mí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mi2.fa648bf0.mp3",
+  "ms": 604
+ },
+ "mín": {
+  "pinyin": "mín",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "min2.48e4dee4.mp3",
+  "ms": 638
+ },
+ "míng": {
+  "pinyin": "míng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ming2.85791f4b.mp3",
+  "ms": 643
+ },
+ "mò": {
+  "pinyin": "mò",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mo4.cebc2957.mp3",
+  "ms": 645
+ },
+ "mòu": {
+  "pinyin": "mòu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mou4.c7c8b540.mp3",
+  "ms": 635
+ },
+ "mó": {
+  "pinyin": "mó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mo2.45a2b71b.mp3",
+  "ms": 627
+ },
+ "móu": {
+  "pinyin": "móu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mou2.f2fd81f3.mp3",
+  "ms": 603
+ },
+ "mù": {
+  "pinyin": "mù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mu4.d930c516.mp3",
+  "ms": 641
+ },
+ "mú": {
+  "pinyin": "mú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mu2.048558c0.mp3",
+  "ms": 622
+ },
+ "mā": {
+  "pinyin": "mā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ma1.6ecfc77d.mp3",
+  "ms": 593
+ },
+ "mān": {
+  "pinyin": "mān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "man1.d4f9e9d8.mp3",
+  "ms": 636
+ },
+ "māng": {
+  "pinyin": "māng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mang1.8e9329d7.mp3",
+  "ms": 569
+ },
+ "māo": {
+  "pinyin": "māo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mao1.31860749.mp3",
+  "ms": 622
+ },
+ "mēn": {
+  "pinyin": "mēn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "men1.c03059b2.mp3",
+  "ms": 627
+ },
+ "mēng": {
+  "pinyin": "mēng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "meng1.b6bddd1f.mp3",
+  "ms": 632
+ },
+ "měi": {
+  "pinyin": "měi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mei3.d347c580.mp3",
+  "ms": 647
+ },
+ "měng": {
+  "pinyin": "měng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "meng3.32d6ec12.mp3",
+  "ms": 609
+ },
+ "mī": {
+  "pinyin": "mī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mi1.0cd4dc38.mp3",
+  "ms": 652
+ },
+ "mīn": {
+  "pinyin": "mīn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "min1.f88ce74c.mp3",
+  "ms": 623
+ },
+ "mōu": {
+  "pinyin": "mōu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mou1.70ed4eed.mp3",
+  "ms": 636
+ },
+ "mǎ": {
+  "pinyin": "mǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ma3.1b308019.mp3",
+  "ms": 608
+ },
+ "mǎi": {
+  "pinyin": "mǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mai3.80cf068c.mp3",
+  "ms": 637
+ },
+ "mǎn": {
+  "pinyin": "mǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "man3.4d57d648.mp3",
+  "ms": 628
+ },
+ "mǎng": {
+  "pinyin": "mǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mang3.441c098a.mp3",
+  "ms": 599
+ },
+ "mǎo": {
+  "pinyin": "mǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mao3.b0bf8e74.mp3",
+  "ms": 569
+ },
+ "mǐ": {
+  "pinyin": "mǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mi3.046903fa.mp3",
+  "ms": 629
+ },
+ "mǐn": {
+  "pinyin": "mǐn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "min3.9249ec3c.mp3",
+  "ms": 663
+ },
+ "mǐng": {
+  "pinyin": "mǐng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ming3.2159295f.mp3",
+  "ms": 663
+ },
+ "mǒ": {
+  "pinyin": "mǒ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mo3.0770c598.mp3",
+  "ms": 631
+ },
+ "mǒu": {
+  "pinyin": "mǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mou3.3a917282.mp3",
+  "ms": 613
+ },
+ "mǔ": {
+  "pinyin": "mǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "mu3.9363e1b8.mp3",
+  "ms": 628
+ },
+ "nang": {
+  "pinyin": "nang",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nang5.c1a15a9b.mp3",
+  "ms": 743
+ },
+ "ng": {
+  "pinyin": "ng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ng5.0088312f.mp3",
+  "ms": 1048
+ },
+ "niàn": {
+  "pinyin": "niàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nian4.41659834.mp3",
+  "ms": 704
+ },
+ "niàng": {
+  "pinyin": "niàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "niang4.e426150d.mp3",
+  "ms": 694
+ },
+ "niào": {
+  "pinyin": "niào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "niao4.23a7264b.mp3",
+  "ms": 693
+ },
+ "nián": {
+  "pinyin": "nián",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nian2.f36571f2.mp3",
+  "ms": 666
+ },
+ "niáng": {
+  "pinyin": "niáng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "niang2.57522238.mp3",
+  "ms": 623
+ },
+ "niáo": {
+  "pinyin": "niáo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "niao2.a27039c3.mp3",
+  "ms": 647
+ },
+ "niè": {
+  "pinyin": "niè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nie4.53aa1e56.mp3",
+  "ms": 680
+ },
+ "nié": {
+  "pinyin": "nié",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nie2.aaae6b3a.mp3",
+  "ms": 647
+ },
+ "niù": {
+  "pinyin": "niù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "niu4.811d3440.mp3",
+  "ms": 703
+ },
+ "niú": {
+  "pinyin": "niú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "niu2.22b4bf4b.mp3",
+  "ms": 676
+ },
+ "niān": {
+  "pinyin": "niān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nian1.c850e7a1.mp3",
+  "ms": 651
+ },
+ "niē": {
+  "pinyin": "niē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nie1.76068061.mp3",
+  "ms": 642
+ },
+ "niě": {
+  "pinyin": "niě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nie3.d9dbe1fb.mp3",
+  "ms": 652
+ },
+ "niǎn": {
+  "pinyin": "niǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nian3.5f83ca60.mp3",
+  "ms": 705
+ },
+ "niǎo": {
+  "pinyin": "niǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "niao3.6238207f.mp3",
+  "ms": 651
+ },
+ "niǔ": {
+  "pinyin": "niǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "niu3.8184f956.mp3",
+  "ms": 656
+ },
+ "nuàn": {
+  "pinyin": "nuàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nuan4.a805cdb6.mp3",
+  "ms": 694
+ },
+ "nuán": {
+  "pinyin": "nuán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nuan2.ef8d8eb5.mp3",
+  "ms": 661
+ },
+ "nuò": {
+  "pinyin": "nuò",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nuo4.c8cbba31.mp3",
+  "ms": 717
+ },
+ "nuó": {
+  "pinyin": "nuó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nuo2.3a966187.mp3",
+  "ms": 714
+ },
+ "nuǎn": {
+  "pinyin": "nuǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nuan3.ba1b7083.mp3",
+  "ms": 681
+ },
+ "nuǒ": {
+  "pinyin": "nuǒ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nuo3.fa2d44b3.mp3",
+  "ms": 656
+ },
+ "nà": {
+  "pinyin": "nà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "na4.5b62de36.mp3",
+  "ms": 689
+ },
+ "nài": {
+  "pinyin": "nài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nai4.24239ba1.mp3",
+  "ms": 689
+ },
+ "nàn": {
+  "pinyin": "nàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nan4.0f84e173.mp3",
+  "ms": 689
+ },
+ "nàng": {
+  "pinyin": "nàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nang4.ad7de4ce.mp3",
+  "ms": 660
+ },
+ "nào": {
+  "pinyin": "nào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nao4.9584be19.mp3",
+  "ms": 616
+ },
+ "ná": {
+  "pinyin": "ná",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "na2.a1abd9ce.mp3",
+  "ms": 655
+ },
+ "nái": {
+  "pinyin": "nái",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nai2.518e9c5d.mp3",
+  "ms": 660
+ },
+ "nán": {
+  "pinyin": "nán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nan2.7290c25f.mp3",
+  "ms": 637
+ },
+ "náng": {
+  "pinyin": "náng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nang2.91cbaa12.mp3",
+  "ms": 598
+ },
+ "náo": {
+  "pinyin": "náo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nao2.bd50dc9c.mp3",
+  "ms": 598
+ },
+ "nè": {
+  "pinyin": "nè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ne4.a6bd5415.mp3",
+  "ms": 688
+ },
+ "nèi": {
+  "pinyin": "nèi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nei4.5bebedcf.mp3",
+  "ms": 694
+ },
+ "nèn": {
+  "pinyin": "nèn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nen4.4e91f94e.mp3",
+  "ms": 699
+ },
+ "nèng": {
+  "pinyin": "nèng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "neng4.53cc0d57.mp3",
+  "ms": 699
+ },
+ "néi": {
+  "pinyin": "néi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nei2.1877e914.mp3",
+  "ms": 641
+ },
+ "néng": {
+  "pinyin": "néng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "neng2.620a116d.mp3",
+  "ms": 618
+ },
+ "nì": {
+  "pinyin": "nì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ni4.2a93a09e.mp3",
+  "ms": 690
+ },
+ "nìng": {
+  "pinyin": "nìng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ning4.c2175db8.mp3",
+  "ms": 672
+ },
+ "ní": {
+  "pinyin": "ní",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ni2.fbaa9c2c.mp3",
+  "ms": 575
+ },
+ "níng": {
+  "pinyin": "níng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ning2.7639b149.mp3",
+  "ms": 653
+ },
+ "nòng": {
+  "pinyin": "nòng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nong4.f1adb616.mp3",
+  "ms": 684
+ },
+ "nòu": {
+  "pinyin": "nòu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nou4.f50ae6fd.mp3",
+  "ms": 688
+ },
+ "nóng": {
+  "pinyin": "nóng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nong2.0dde8239.mp3",
+  "ms": 652
+ },
+ "nóu": {
+  "pinyin": "nóu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nou2.b1461c85.mp3",
+  "ms": 627
+ },
+ "nù": {
+  "pinyin": "nù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nu4.52a78059.mp3",
+  "ms": 684
+ },
+ "nú": {
+  "pinyin": "nú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nu2.cf448f8f.mp3",
+  "ms": 666
+ },
+ "nún": {
+  "pinyin": "nún",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nun2.96e476f3.mp3",
+  "ms": 681
+ },
+ "nüè": {
+  "pinyin": "nüè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nve4.9db2ddbb.mp3",
+  "ms": 709
+ },
+ "nān": {
+  "pinyin": "nān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nan1.8deebfca.mp3",
+  "ms": 607
+ },
+ "nāng": {
+  "pinyin": "nāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nang1.cc08f1fc.mp3",
+  "ms": 631
+ },
+ "nāo": {
+  "pinyin": "nāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nao1.127f79d7.mp3",
+  "ms": 670
+ },
+ "něi": {
+  "pinyin": "něi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nei3.b18c2c1b.mp3",
+  "ms": 661
+ },
+ "něng": {
+  "pinyin": "něng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "neng3.1727fbd7.mp3",
+  "ms": 638
+ },
+ "nī": {
+  "pinyin": "nī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ni1.efc173ef.mp3",
+  "ms": 676
+ },
+ "nǎ": {
+  "pinyin": "nǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "na3.96947cb1.mp3",
+  "ms": 680
+ },
+ "nǎi": {
+  "pinyin": "nǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nai3.916c5d82.mp3",
+  "ms": 685
+ },
+ "nǎn": {
+  "pinyin": "nǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nan3.f9d18fe0.mp3",
+  "ms": 652
+ },
+ "nǎng": {
+  "pinyin": "nǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nang3.af13d1b6.mp3",
+  "ms": 608
+ },
+ "nǎo": {
+  "pinyin": "nǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nao3.ff819994.mp3",
+  "ms": 603
+ },
+ "nǐ": {
+  "pinyin": "nǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ni3.9d7914a4.mp3",
+  "ms": 614
+ },
+ "nǐn": {
+  "pinyin": "nǐn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nin3.9278ace3.mp3",
+  "ms": 701
+ },
+ "nǐng": {
+  "pinyin": "nǐng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ning3.c8f45284.mp3",
+  "ms": 697
+ },
+ "nǒu": {
+  "pinyin": "nǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nou3.30ebafa0.mp3",
+  "ms": 656
+ },
+ "nǔ": {
+  "pinyin": "nǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nu3.27a8c4d4.mp3",
+  "ms": 690
+ },
+ "nǚ": {
+  "pinyin": "nǚ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nv3.ba1cee42.mp3",
+  "ms": 667
+ },
+ "nǜ": {
+  "pinyin": "nǜ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "nv4.8b3f1079.mp3",
+  "ms": 695
+ },
+ "piàn": {
+  "pinyin": "piàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pian4.1586caa0.mp3",
+  "ms": 756
+ },
+ "piào": {
+  "pinyin": "piào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "piao4.6e57178e.mp3",
+  "ms": 711
+ },
+ "pián": {
+  "pinyin": "pián",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pian2.2ed62e7a.mp3",
+  "ms": 765
+ },
+ "piáo": {
+  "pinyin": "piáo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "piao2.631ac194.mp3",
+  "ms": 766
+ },
+ "piè": {
+  "pinyin": "piè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pie4.380f5ee7.mp3",
+  "ms": 765
+ },
+ "piān": {
+  "pinyin": "piān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pian1.0e8e26af.mp3",
+  "ms": 736
+ },
+ "piāo": {
+  "pinyin": "piāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "piao1.fffa8daf.mp3",
+  "ms": 712
+ },
+ "piē": {
+  "pinyin": "piē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pie1.d72e2483.mp3",
+  "ms": 746
+ },
+ "piě": {
+  "pinyin": "piě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pie3.c7f6541c.mp3",
+  "ms": 756
+ },
+ "piǎo": {
+  "pinyin": "piǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "piao3.c45b1bf7.mp3",
+  "ms": 731
+ },
+ "pà": {
+  "pinyin": "pà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pa4.f5f9e9d8.mp3",
+  "ms": 679
+ },
+ "pài": {
+  "pinyin": "pài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pai4.cf8db155.mp3",
+  "ms": 693
+ },
+ "pàn": {
+  "pinyin": "pàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pan4.1000d462.mp3",
+  "ms": 693
+ },
+ "pàng": {
+  "pinyin": "pàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pang4.5b101d51.mp3",
+  "ms": 683
+ },
+ "pào": {
+  "pinyin": "pào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pao4.fb6ee1a3.mp3",
+  "ms": 658
+ },
+ "pá": {
+  "pinyin": "pá",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pa2.e900b9e8.mp3",
+  "ms": 636
+ },
+ "pái": {
+  "pinyin": "pái",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pai2.16db35ec.mp3",
+  "ms": 645
+ },
+ "pán": {
+  "pinyin": "pán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pan2.ad6d1192.mp3",
+  "ms": 656
+ },
+ "páng": {
+  "pinyin": "páng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pang2.8d09c823.mp3",
+  "ms": 627
+ },
+ "páo": {
+  "pinyin": "páo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pao2.36a4614c.mp3",
+  "ms": 670
+ },
+ "pèi": {
+  "pinyin": "pèi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pei4.3918fd11.mp3",
+  "ms": 706
+ },
+ "pèn": {
+  "pinyin": "pèn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pen4.3efadd90.mp3",
+  "ms": 713
+ },
+ "pèng": {
+  "pinyin": "pèng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "peng4.a9fbfa4d.mp3",
+  "ms": 693
+ },
+ "péi": {
+  "pinyin": "péi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pei2.fa1d7765.mp3",
+  "ms": 640
+ },
+ "pén": {
+  "pinyin": "pén",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pen2.d48603b5.mp3",
+  "ms": 685
+ },
+ "péng": {
+  "pinyin": "péng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "peng2.c3c08555.mp3",
+  "ms": 666
+ },
+ "pì": {
+  "pinyin": "pì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pi4.beeb7820.mp3",
+  "ms": 779
+ },
+ "pìn": {
+  "pinyin": "pìn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pin4.ec929508.mp3",
+  "ms": 771
+ },
+ "pìng": {
+  "pinyin": "pìng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ping4.ba6f881b.mp3",
+  "ms": 737
+ },
+ "pí": {
+  "pinyin": "pí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pi2.5e5c27cb.mp3",
+  "ms": 742
+ },
+ "pín": {
+  "pinyin": "pín",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pin2.93c06c43.mp3",
+  "ms": 800
+ },
+ "píng": {
+  "pinyin": "píng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ping2.ceb0c253.mp3",
+  "ms": 776
+ },
+ "pò": {
+  "pinyin": "pò",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "po4.3bedbf19.mp3",
+  "ms": 706
+ },
+ "pó": {
+  "pinyin": "pó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "po2.6bb3eb6b.mp3",
+  "ms": 683
+ },
+ "póu": {
+  "pinyin": "póu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pou2.fb668f3b.mp3",
+  "ms": 684
+ },
+ "pù": {
+  "pinyin": "pù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pu4.735c9dd0.mp3",
+  "ms": 673
+ },
+ "pú": {
+  "pinyin": "pú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pu2.50a81997.mp3",
+  "ms": 732
+ },
+ "pā": {
+  "pinyin": "pā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pa1.9bfef649.mp3",
+  "ms": 626
+ },
+ "pāi": {
+  "pinyin": "pāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pai1.152ec312.mp3",
+  "ms": 688
+ },
+ "pān": {
+  "pinyin": "pān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pan1.f1b1ff49.mp3",
+  "ms": 655
+ },
+ "pāng": {
+  "pinyin": "pāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pang1.003b986f.mp3",
+  "ms": 626
+ },
+ "pāo": {
+  "pinyin": "pāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pao1.f62321b1.mp3",
+  "ms": 640
+ },
+ "pēi": {
+  "pinyin": "pēi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pei1.abfd2f59.mp3",
+  "ms": 712
+ },
+ "pēn": {
+  "pinyin": "pēn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pen1.0e1a5a0c.mp3",
+  "ms": 670
+ },
+ "pēng": {
+  "pinyin": "pēng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "peng1.5c547b68.mp3",
+  "ms": 636
+ },
+ "pěi": {
+  "pinyin": "pěi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pei3.40d4e4e1.mp3",
+  "ms": 718
+ },
+ "pěn": {
+  "pinyin": "pěn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pen3.9aff2f0f.mp3",
+  "ms": 719
+ },
+ "pěng": {
+  "pinyin": "pěng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "peng3.b52a645b.mp3",
+  "ms": 704
+ },
+ "pī": {
+  "pinyin": "pī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pi1.4dc6f062.mp3",
+  "ms": 751
+ },
+ "pīn": {
+  "pinyin": "pīn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pin1.ef8a87d0.mp3",
+  "ms": 708
+ },
+ "pīng": {
+  "pinyin": "pīng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ping1.c362b2b6.mp3",
+  "ms": 699
+ },
+ "pō": {
+  "pinyin": "pō",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "po1.53f047a4.mp3",
+  "ms": 678
+ },
+ "pōu": {
+  "pinyin": "pōu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pou1.34f6eda7.mp3",
+  "ms": 673
+ },
+ "pū": {
+  "pinyin": "pū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pu1.cb821209.mp3",
+  "ms": 693
+ },
+ "pǎn": {
+  "pinyin": "pǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pan3.1387b2a9.mp3",
+  "ms": 685
+ },
+ "pǎng": {
+  "pinyin": "pǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pang3.be5f7554.mp3",
+  "ms": 680
+ },
+ "pǎo": {
+  "pinyin": "pǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pao3.9aa171f9.mp3",
+  "ms": 607
+ },
+ "pǐ": {
+  "pinyin": "pǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pi3.1ee93bd6.mp3",
+  "ms": 780
+ },
+ "pǐn": {
+  "pinyin": "pǐn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pin3.bb5197fa.mp3",
+  "ms": 805
+ },
+ "pǒ": {
+  "pinyin": "pǒ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "po3.d1a91a97.mp3",
+  "ms": 703
+ },
+ "pǒu": {
+  "pinyin": "pǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pou3.44e95e3f.mp3",
+  "ms": 655
+ },
+ "pǔ": {
+  "pinyin": "pǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "pu3.755160e9.mp3",
+  "ms": 699
+ },
+ "qi": {
+  "pinyin": "qi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qi5.cb1d3498.mp3",
+  "ms": 775
+ },
+ "qià": {
+  "pinyin": "qià",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qia4.68c3a305.mp3",
+  "ms": 727
+ },
+ "qiàn": {
+  "pinyin": "qiàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qian4.4d68c7db.mp3",
+  "ms": 771
+ },
+ "qiàng": {
+  "pinyin": "qiàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qiang4.893adc72.mp3",
+  "ms": 736
+ },
+ "qiào": {
+  "pinyin": "qiào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qiao4.c6a1325d.mp3",
+  "ms": 716
+ },
+ "qián": {
+  "pinyin": "qián",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qian2.c2f5dac1.mp3",
+  "ms": 747
+ },
+ "qiáng": {
+  "pinyin": "qiáng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qiang2.f1122cab.mp3",
+  "ms": 728
+ },
+ "qiáo": {
+  "pinyin": "qiáo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qiao2.ec15178c.mp3",
+  "ms": 795
+ },
+ "qiè": {
+  "pinyin": "qiè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qie4.b895271a.mp3",
+  "ms": 770
+ },
+ "qié": {
+  "pinyin": "qié",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qie2.639b36ed.mp3",
+  "ms": 776
+ },
+ "qiòng": {
+  "pinyin": "qiòng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qiong4.f9f4db2c.mp3",
+  "ms": 722
+ },
+ "qióng": {
+  "pinyin": "qióng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qiong2.66ee6da9.mp3",
+  "ms": 767
+ },
+ "qiù": {
+  "pinyin": "qiù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qiu4.bd958c8e.mp3",
+  "ms": 749
+ },
+ "qiú": {
+  "pinyin": "qiú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qiu2.9fea1ded.mp3",
+  "ms": 747
+ },
+ "qiā": {
+  "pinyin": "qiā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qia1.92517a98.mp3",
+  "ms": 723
+ },
+ "qiān": {
+  "pinyin": "qiān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qian1.ac6bfe99.mp3",
+  "ms": 727
+ },
+ "qiāng": {
+  "pinyin": "qiāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qiang1.ef1509f4.mp3",
+  "ms": 713
+ },
+ "qiāo": {
+  "pinyin": "qiāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qiao1.69eb6f48.mp3",
+  "ms": 737
+ },
+ "qiē": {
+  "pinyin": "qiē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qie1.e6a03c2e.mp3",
+  "ms": 746
+ },
+ "qiě": {
+  "pinyin": "qiě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qie3.a05b4d79.mp3",
+  "ms": 752
+ },
+ "qiōng": {
+  "pinyin": "qiōng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qiong1.9c21e12b.mp3",
+  "ms": 723
+ },
+ "qiū": {
+  "pinyin": "qiū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qiu1.a102a27e.mp3",
+  "ms": 736
+ },
+ "qiǎ": {
+  "pinyin": "qiǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qia3.b7a0e8b9.mp3",
+  "ms": 752
+ },
+ "qiǎn": {
+  "pinyin": "qiǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qian3.7b3450f6.mp3",
+  "ms": 777
+ },
+ "qiǎng": {
+  "pinyin": "qiǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qiang3.e590f73f.mp3",
+  "ms": 786
+ },
+ "qiǎo": {
+  "pinyin": "qiǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qiao3.31ebe94b.mp3",
+  "ms": 756
+ },
+ "qiǔ": {
+  "pinyin": "qiǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qiu3.da4dc79d.mp3",
+  "ms": 732
+ },
+ "quàn": {
+  "pinyin": "quàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "quan4.b4c36853.mp3",
+  "ms": 756
+ },
+ "quán": {
+  "pinyin": "quán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "quan2.9dc26586.mp3",
+  "ms": 771
+ },
+ "què": {
+  "pinyin": "què",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "que4.a676dd85.mp3",
+  "ms": 760
+ },
+ "quān": {
+  "pinyin": "quān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "quan1.5c48e69d.mp3",
+  "ms": 736
+ },
+ "quē": {
+  "pinyin": "quē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "que1.763d7e24.mp3",
+  "ms": 746
+ },
+ "quǎn": {
+  "pinyin": "quǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "quan3.bc54dd88.mp3",
+  "ms": 772
+ },
+ "qì": {
+  "pinyin": "qì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qi4.8569ff07.mp3",
+  "ms": 780
+ },
+ "qìn": {
+  "pinyin": "qìn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qin4.d2e80cd0.mp3",
+  "ms": 738
+ },
+ "qìng": {
+  "pinyin": "qìng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qing4.80e7799f.mp3",
+  "ms": 748
+ },
+ "qí": {
+  "pinyin": "qí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qi2.315af1e0.mp3",
+  "ms": 767
+ },
+ "qín": {
+  "pinyin": "qín",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qin2.64d23455.mp3",
+  "ms": 777
+ },
+ "qíng": {
+  "pinyin": "qíng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qing2.b349d2fd.mp3",
+  "ms": 777
+ },
+ "qíu": {
+  "pinyin": "qíu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qiu2.9fea1ded.mp3",
+  "ms": 747
+ },
+ "qù": {
+  "pinyin": "qù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qu4.9f6822f6.mp3",
+  "ms": 761
+ },
+ "qú": {
+  "pinyin": "qú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qu2.cd2903a5.mp3",
+  "ms": 805
+ },
+ "qún": {
+  "pinyin": "qún",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qun2.63cc6f1f.mp3",
+  "ms": 757
+ },
+ "qī": {
+  "pinyin": "qī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qi1.0f0e80b6.mp3",
+  "ms": 771
+ },
+ "qīn": {
+  "pinyin": "qīn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qin1.b42a82f4.mp3",
+  "ms": 709
+ },
+ "qīng": {
+  "pinyin": "qīng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qing1.f14d8d30.mp3",
+  "ms": 729
+ },
+ "qū": {
+  "pinyin": "qū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qu1.514c09aa.mp3",
+  "ms": 718
+ },
+ "qūn": {
+  "pinyin": "qūn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qun1.fe4a166e.mp3",
+  "ms": 733
+ },
+ "qǐ": {
+  "pinyin": "qǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qi3.dbc0c9fe.mp3",
+  "ms": 796
+ },
+ "qǐn": {
+  "pinyin": "qǐn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qin3.3c052cfd.mp3",
+  "ms": 816
+ },
+ "qǐng": {
+  "pinyin": "qǐng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qing3.db6f2db6.mp3",
+  "ms": 759
+ },
+ "qǔ": {
+  "pinyin": "qǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qu3.11e32bd2.mp3",
+  "ms": 777
+ },
+ "qǔn": {
+  "pinyin": "qǔn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "qun3.5edee14d.mp3",
+  "ms": 782
+ },
+ "ruán": {
+  "pinyin": "ruán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ruan2.f699f205.mp3",
+  "ms": 669
+ },
+ "ruì": {
+  "pinyin": "ruì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "rui4.024bbfcf.mp3",
+  "ms": 673
+ },
+ "ruí": {
+  "pinyin": "ruí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "rui2.f3b66d10.mp3",
+  "ms": 650
+ },
+ "ruò": {
+  "pinyin": "ruò",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ruo4.ad84b2b3.mp3",
+  "ms": 702
+ },
+ "ruó": {
+  "pinyin": "ruó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ruo2.1503accb.mp3",
+  "ms": 708
+ },
+ "ruǎn": {
+  "pinyin": "ruǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ruan3.8daa25d2.mp3",
+  "ms": 684
+ },
+ "ruǐ": {
+  "pinyin": "ruǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "rui3.2c7efe28.mp3",
+  "ms": 679
+ },
+ "ràng": {
+  "pinyin": "ràng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "rang4.14e1781b.mp3",
+  "ms": 644
+ },
+ "rào": {
+  "pinyin": "rào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "rao4.3494319d.mp3",
+  "ms": 644
+ },
+ "rán": {
+  "pinyin": "rán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ran2.efe87ff6.mp3",
+  "ms": 645
+ },
+ "ráng": {
+  "pinyin": "ráng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "rang2.66fd91d7.mp3",
+  "ms": 626
+ },
+ "ráo": {
+  "pinyin": "ráo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "rao2.40b77d19.mp3",
+  "ms": 625
+ },
+ "rè": {
+  "pinyin": "rè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "re4.b06a96cd.mp3",
+  "ms": 697
+ },
+ "rèn": {
+  "pinyin": "rèn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ren4.34540753.mp3",
+  "ms": 693
+ },
+ "rén": {
+  "pinyin": "rén",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ren2.ae4b8488.mp3",
+  "ms": 651
+ },
+ "réng": {
+  "pinyin": "réng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "reng2.9fed04b7.mp3",
+  "ms": 670
+ },
+ "rì": {
+  "pinyin": "rì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ri4.6b75a50b.mp3",
+  "ms": 674
+ },
+ "ròng": {
+  "pinyin": "ròng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "rong4.bb2eec7b.mp3",
+  "ms": 654
+ },
+ "ròu": {
+  "pinyin": "ròu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "rou4.679919a6.mp3",
+  "ms": 643
+ },
+ "róng": {
+  "pinyin": "róng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "rong2.2e02dc86.mp3",
+  "ms": 647
+ },
+ "róu": {
+  "pinyin": "róu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "rou2.a6f11787.mp3",
+  "ms": 645
+ },
+ "rù": {
+  "pinyin": "rù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ru4.40d68f1f.mp3",
+  "ms": 645
+ },
+ "rùn": {
+  "pinyin": "rùn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "run4.62f8372f.mp3",
+  "ms": 708
+ },
+ "rú": {
+  "pinyin": "rú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ru2.89ddda67.mp3",
+  "ms": 665
+ },
+ "rún": {
+  "pinyin": "rún",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "run2.99f7057d.mp3",
+  "ms": 661
+ },
+ "rēng": {
+  "pinyin": "rēng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "reng1.a920da1c.mp3",
+  "ms": 649
+ },
+ "rě": {
+  "pinyin": "rě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "re3.fe719d87.mp3",
+  "ms": 670
+ },
+ "rěn": {
+  "pinyin": "rěn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ren3.a9c0e077.mp3",
+  "ms": 704
+ },
+ "rū": {
+  "pinyin": "rū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ru1.bf2959f5.mp3",
+  "ms": 665
+ },
+ "rǎn": {
+  "pinyin": "rǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ran3.277ec988.mp3",
+  "ms": 675
+ },
+ "rǎng": {
+  "pinyin": "rǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "rang3.d2dd3c7d.mp3",
+  "ms": 626
+ },
+ "rǎo": {
+  "pinyin": "rǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "rao3.5908c18a.mp3",
+  "ms": 606
+ },
+ "rǒng": {
+  "pinyin": "rǒng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "rong3.48d92471.mp3",
+  "ms": 709
+ },
+ "rǒu": {
+  "pinyin": "rǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "rou3.09193590.mp3",
+  "ms": 630
+ },
+ "rǔ": {
+  "pinyin": "rǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ru3.73584610.mp3",
+  "ms": 714
+ },
+ "shi": {
+  "pinyin": "shi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shi5.cab6e8e1.mp3",
+  "ms": 832
+ },
+ "shuài": {
+  "pinyin": "shuài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shuai4.249ac824.mp3",
+  "ms": 816
+ },
+ "shuàn": {
+  "pinyin": "shuàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shuan4.e8d14ebe.mp3",
   "ms": 812
  },
- "shè": {
-  "char": "社",
+ "shuàng": {
+  "pinyin": "shuàng",
   "voice": "zh-CN-XiaoxiaoNeural",
   "rate": "-50%",
-  "file": "she4.134413ec.mp3",
+  "file": "shuang4.aaa7a21a.mp3",
+  "ms": 787
+ },
+ "shuá": {
+  "pinyin": "shuá",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shua2.eb32327e.mp3",
+  "ms": 817
+ },
+ "shuì": {
+  "pinyin": "shuì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shui4.5cd7dd7c.mp3",
+  "ms": 773
+ },
+ "shuí": {
+  "pinyin": "shuí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shui2.02da22fd.mp3",
+  "ms": 750
+ },
+ "shuò": {
+  "pinyin": "shuò",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shuo4.d6096bb3.mp3",
+  "ms": 806
+ },
+ "shuó": {
+  "pinyin": "shuó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shuo2.83283846.mp3",
+  "ms": 832
+ },
+ "shuā": {
+  "pinyin": "shuā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shua1.ee529d03.mp3",
+  "ms": 798
+ },
+ "shuāi": {
+  "pinyin": "shuāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shuai1.cde66ce5.mp3",
+  "ms": 826
+ },
+ "shuān": {
+  "pinyin": "shuān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shuan1.a70b91e2.mp3",
+  "ms": 797
+ },
+ "shuāng": {
+  "pinyin": "shuāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shuang1.8dc8be86.mp3",
+  "ms": 773
+ },
+ "shuō": {
+  "pinyin": "shuō",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shuo1.118225b1.mp3",
+  "ms": 779
+ },
+ "shuǎ": {
+  "pinyin": "shuǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shua3.6a27b28b.mp3",
+  "ms": 798
+ },
+ "shuǎng": {
+  "pinyin": "shuǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shuang3.7f62c23c.mp3",
+  "ms": 794
+ },
+ "shuǐ": {
+  "pinyin": "shuǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shui3.7f9c5ce3.mp3",
+  "ms": 808
+ },
+ "shà": {
+  "pinyin": "shà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sha4.5a52b3cb.mp3",
   "ms": 802
  },
+ "shài": {
+  "pinyin": "shài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shai4.02232a9c.mp3",
+  "ms": 812
+ },
+ "shàn": {
+  "pinyin": "shàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shan4.33d7d7c3.mp3",
+  "ms": 812
+ },
+ "shàng": {
+  "pinyin": "shàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shang4.a3167147.mp3",
+  "ms": 778
+ },
+ "shào": {
+  "pinyin": "shào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shao4.2c06614e.mp3",
+  "ms": 762
+ },
+ "shán": {
+  "pinyin": "shán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shan2.e001ceea.mp3",
+  "ms": 784
+ },
+ "sháo": {
+  "pinyin": "sháo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shao2.8b715ba2.mp3",
+  "ms": 779
+ },
+ "shè": {
+  "pinyin": "shè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "she4.54e8bad6.mp3",
+  "ms": 802
+ },
+ "shèn": {
+  "pinyin": "shèn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shen4.8911eba0.mp3",
+  "ms": 827
+ },
+ "shèng": {
+  "pinyin": "shèng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sheng4.3fc85eec.mp3",
+  "ms": 778
+ },
+ "shé": {
+  "pinyin": "shé",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "she2.f97ddbb4.mp3",
+  "ms": 852
+ },
+ "shén": {
+  "pinyin": "shén",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shen2.a075a27c.mp3",
+  "ms": 775
+ },
+ "shéng": {
+  "pinyin": "shéng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sheng2.cea7093d.mp3",
+  "ms": 780
+ },
  "shì": {
-  "char": "士",
+  "pinyin": "shì",
   "voice": "zh-CN-XiaoxiaoNeural",
   "rate": "-50%",
   "file": "shi4.2c9e95d7.mp3",
   "ms": 744
  },
+ "shí": {
+  "pinyin": "shí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shi2.ea1aa227.mp3",
+  "ms": 837
+ },
+ "shòu": {
+  "pinyin": "shòu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shou4.65d4b2e8.mp3",
+  "ms": 757
+ },
+ "shù": {
+  "pinyin": "shù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shu4.1a1d33a6.mp3",
+  "ms": 778
+ },
+ "shùn": {
+  "pinyin": "shùn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shun4.f723cb46.mp3",
+  "ms": 817
+ },
+ "shùo": {
+  "pinyin": "shùo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shuo4.d6096bb3.mp3",
+  "ms": 806
+ },
+ "shú": {
+  "pinyin": "shú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shu2.809e68be.mp3",
+  "ms": 856
+ },
+ "shā": {
+  "pinyin": "shā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sha1.9a782912.mp3",
+  "ms": 798
+ },
+ "shāi": {
+  "pinyin": "shāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shai1.b9355045.mp3",
+  "ms": 812
+ },
  "shān": {
-  "char": "山",
+  "pinyin": "shān",
   "voice": "zh-CN-XiaoxiaoNeural",
   "rate": "-50%",
   "file": "shan1.313c069e.mp3",
   "ms": 797
  },
- "shēn": {
-  "char": "屾",
+ "shāng": {
+  "pinyin": "shāng",
   "voice": "zh-CN-XiaoxiaoNeural",
   "rate": "-50%",
-  "file": "shen1.cc3f8bf8.mp3",
+  "file": "shang1.82a054ab.mp3",
+  "ms": 759
+ },
+ "shāo": {
+  "pinyin": "shāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shao1.5d623e8b.mp3",
+  "ms": 773
+ },
+ "shē": {
+  "pinyin": "shē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "she1.04a7e24e.mp3",
+  "ms": 822
+ },
+ "shēn": {
+  "pinyin": "shēn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shen1.0d37e328.mp3",
   "ms": 750
  },
- "xiān": {
-  "char": "屳",
+ "shēng": {
+  "pinyin": "shēng",
   "voice": "zh-CN-XiaoxiaoNeural",
   "rate": "-50%",
-  "file": "xian1.48ef2947.mp3",
+  "file": "sheng1.e79e21d9.mp3",
+  "ms": 755
+ },
+ "shě": {
+  "pinyin": "shě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "she3.921789d0.mp3",
+  "ms": 842
+ },
+ "shěn": {
+  "pinyin": "shěn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shen3.077987c0.mp3",
+  "ms": 838
+ },
+ "shěng": {
+  "pinyin": "shěng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sheng3.886f503c.mp3",
+  "ms": 814
+ },
+ "shī": {
+  "pinyin": "shī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shi1.dba61cb4.mp3",
+  "ms": 783
+ },
+ "shōng": {
+  "pinyin": "shōng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shong1.6e18d792.mp3",
+  "ms": 875
+ },
+ "shōu": {
+  "pinyin": "shōu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shou1.2c2c71b8.mp3",
+  "ms": 826
+ },
+ "shū": {
+  "pinyin": "shū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shu1.44006243.mp3",
+  "ms": 837
+ },
+ "shǎ": {
+  "pinyin": "shǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sha3.a28413eb.mp3",
+  "ms": 818
+ },
+ "shǎi": {
+  "pinyin": "shǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shai3.bb127c5c.mp3",
+  "ms": 813
+ },
+ "shǎn": {
+  "pinyin": "shǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shan3.83d83e6e.mp3",
+  "ms": 785
+ },
+ "shǎng": {
+  "pinyin": "shǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shang3.a31189ad.mp3",
+  "ms": 789
+ },
+ "shǎo": {
+  "pinyin": "shǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shao3.ce47fef5.mp3",
+  "ms": 783
+ },
+ "shǐ": {
+  "pinyin": "shǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shi3.9f465ae3.mp3",
+  "ms": 832
+ },
+ "shǒu": {
+  "pinyin": "shǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shou3.5901d135.mp3",
   "ms": 798
  },
- "zǐ": {
-  "char": "𦚙",
+ "shǔ": {
+  "pinyin": "shǔ",
   "voice": "zh-CN-XiaoxiaoNeural",
   "rate": "-50%",
-  "file": "zi3.0337a3d6.mp3",
+  "file": "shu3.cf15c3b9.mp3",
+  "ms": 866
+ },
+ "shǔn": {
+  "pinyin": "shǔn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "shun3.8004c6c1.mp3",
+  "ms": 891
+ },
+ "suàn": {
+  "pinyin": "suàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "suan4.0a898468.mp3",
+  "ms": 799
+ },
+ "suì": {
+  "pinyin": "suì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sui4.d70ed01b.mp3",
+  "ms": 812
+ },
+ "suí": {
+  "pinyin": "suí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sui2.92547ef3.mp3",
+  "ms": 789
+ },
+ "suò": {
+  "pinyin": "suò",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "suo4.cc28439f.mp3",
+  "ms": 798
+ },
+ "suó": {
+  "pinyin": "suó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "suo2.ad4e0d86.mp3",
+  "ms": 809
+ },
+ "suān": {
+  "pinyin": "suān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "suan1.201e6c66.mp3",
+  "ms": 779
+ },
+ "suī": {
+  "pinyin": "suī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sui1.338c1687.mp3",
+  "ms": 783
+ },
+ "suō": {
+  "pinyin": "suō",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "suo1.93abca22.mp3",
+  "ms": 764
+ },
+ "suǎn": {
+  "pinyin": "suǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "suan3.26c67306.mp3",
+  "ms": 833
+ },
+ "suǐ": {
+  "pinyin": "suǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sui3.ceef5264.mp3",
+  "ms": 809
+ },
+ "suǒ": {
+  "pinyin": "suǒ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "suo3.30961323.mp3",
+  "ms": 814
+ },
+ "sà": {
+  "pinyin": "sà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sa4.86949f91.mp3",
+  "ms": 764
+ },
+ "sài": {
+  "pinyin": "sài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sai4.603d0219.mp3",
+  "ms": 812
+ },
+ "sàn": {
+  "pinyin": "sàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "san4.98b13f28.mp3",
+  "ms": 789
+ },
+ "sàng": {
+  "pinyin": "sàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sang4.b44eaaad.mp3",
+  "ms": 783
+ },
+ "sào": {
+  "pinyin": "sào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sao4.1544e0ad.mp3",
+  "ms": 763
+ },
+ "sáo": {
+  "pinyin": "sáo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sao2.8d7663ed.mp3",
+  "ms": 760
+ },
+ "sè": {
+  "pinyin": "sè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "se4.cb759415.mp3",
+  "ms": 793
+ },
+ "sèng": {
+  "pinyin": "sèng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "seng4.3331fdff.mp3",
+  "ms": 784
+ },
+ "sé": {
+  "pinyin": "sé",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "se2.ee183441.mp3",
+  "ms": 780
+ },
+ "sì": {
+  "pinyin": "sì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "si4.c90b4cb2.mp3",
+  "ms": 803
+ },
+ "sòng": {
+  "pinyin": "sòng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "song4.559521dc.mp3",
+  "ms": 745
+ },
+ "sòu": {
+  "pinyin": "sòu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sou4.6835780a.mp3",
+  "ms": 753
+ },
+ "sóng": {
+  "pinyin": "sóng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "song2.43c0ea12.mp3",
+  "ms": 829
+ },
+ "sù": {
+  "pinyin": "sù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "su4.ec862cfa.mp3",
+  "ms": 764
+ },
+ "sú": {
+  "pinyin": "sú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "su2.54ad32b7.mp3",
+  "ms": 857
+ },
+ "sā": {
+  "pinyin": "sā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sa1.d33945ea.mp3",
+  "ms": 726
+ },
+ "sāi": {
+  "pinyin": "sāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sai1.98cec871.mp3",
+  "ms": 769
+ },
+ "sān": {
+  "pinyin": "sān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "san1.59ed3416.mp3",
+  "ms": 769
+ },
+ "sāng": {
+  "pinyin": "sāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sang1.676cc722.mp3",
+  "ms": 726
+ },
+ "sāo": {
+  "pinyin": "sāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sao1.722c7b46.mp3",
+  "ms": 759
+ },
+ "sēn": {
+  "pinyin": "sēn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sen1.4e783b1c.mp3",
+  "ms": 765
+ },
+ "sēng": {
+  "pinyin": "sēng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "seng1.5c7b2af0.mp3",
+  "ms": 741
+ },
+ "sěn": {
+  "pinyin": "sěn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sen3.1b7694cf.mp3",
+  "ms": 853
+ },
+ "sī": {
+  "pinyin": "sī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "si1.6726709a.mp3",
+  "ms": 799
+ },
+ "sōng": {
+  "pinyin": "sōng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "song1.1afe6efe.mp3",
+  "ms": 760
+ },
+ "sōu": {
+  "pinyin": "sōu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sou1.bffe8fae.mp3",
+  "ms": 764
+ },
+ "sū": {
+  "pinyin": "sū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "su1.6021b6db.mp3",
+  "ms": 818
+ },
+ "sūn": {
+  "pinyin": "sūn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sun1.941d1bcb.mp3",
+  "ms": 799
+ },
+ "sǎ": {
+  "pinyin": "sǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sa3.99fde042.mp3",
+  "ms": 789
+ },
+ "sǎi": {
+  "pinyin": "sǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sai3.c81ee00f.mp3",
+  "ms": 770
+ },
+ "sǎn": {
+  "pinyin": "sǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "san3.dfc940aa.mp3",
+  "ms": 814
+ },
+ "sǎng": {
+  "pinyin": "sǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sang3.1e37f6e1.mp3",
+  "ms": 756
+ },
+ "sǎo": {
+  "pinyin": "sǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sao3.1ae52cda.mp3",
+  "ms": 722
+ },
+ "sǐ": {
+  "pinyin": "sǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "si3.a54602a0.mp3",
+  "ms": 877
+ },
+ "sǒng": {
+  "pinyin": "sǒng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "song3.8a80357f.mp3",
+  "ms": 805
+ },
+ "sǒu": {
+  "pinyin": "sǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sou3.fa6eb957.mp3",
+  "ms": 784
+ },
+ "sǔn": {
+  "pinyin": "sǔn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "sun3.f2934c87.mp3",
+  "ms": 839
+ },
+ "tiàn": {
+  "pinyin": "tiàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tian4.ff891457.mp3",
+  "ms": 756
+ },
+ "tiào": {
+  "pinyin": "tiào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tiao4.aab05ea4.mp3",
+  "ms": 682
+ },
+ "tián": {
+  "pinyin": "tián",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tian2.f3a34382.mp3",
+  "ms": 746
+ },
+ "tiáo": {
+  "pinyin": "tiáo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tiao2.35499d7d.mp3",
+  "ms": 713
+ },
+ "tiè": {
+  "pinyin": "tiè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tie4.b6c8db58.mp3",
+  "ms": 736
+ },
+ "tié": {
+  "pinyin": "tié",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tie2.7117926c.mp3",
+  "ms": 698
+ },
+ "tiān": {
+  "pinyin": "tiān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tian1.44ad1d8f.mp3",
+  "ms": 741
+ },
+ "tiāo": {
+  "pinyin": "tiāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tiao1.30335461.mp3",
+  "ms": 678
+ },
+ "tiē": {
+  "pinyin": "tiē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tie1.28e7db3f.mp3",
+  "ms": 736
+ },
+ "tiě": {
+  "pinyin": "tiě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tie3.b62d79f6.mp3",
+  "ms": 761
+ },
+ "tiǎn": {
+  "pinyin": "tiǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tian3.4569b528.mp3",
+  "ms": 771
+ },
+ "tiǎo": {
+  "pinyin": "tiǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tiao3.8ceb797a.mp3",
+  "ms": 688
+ },
+ "tuàn": {
+  "pinyin": "tuàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tuan4.307e2a09.mp3",
+  "ms": 731
+ },
+ "tuán": {
+  "pinyin": "tuán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tuan2.72b59e32.mp3",
+  "ms": 679
+ },
+ "tuì": {
+  "pinyin": "tuì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tui4.6375ecba.mp3",
+  "ms": 730
+ },
+ "tuí": {
+  "pinyin": "tuí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tui2.7be18879.mp3",
+  "ms": 678
+ },
+ "tuò": {
+  "pinyin": "tuò",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tuo4.04228635.mp3",
+  "ms": 711
+ },
+ "tuó": {
+  "pinyin": "tuó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tuo2.bd1c14bb.mp3",
+  "ms": 722
+ },
+ "tuān": {
+  "pinyin": "tuān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tuan1.73dd4272.mp3",
+  "ms": 688
+ },
+ "tuī": {
+  "pinyin": "tuī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tui1.da0e1cac.mp3",
+  "ms": 707
+ },
+ "tuō": {
+  "pinyin": "tuō",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tuo1.167b3522.mp3",
+  "ms": 702
+ },
+ "tuǎn": {
+  "pinyin": "tuǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tuan3.c06f13e6.mp3",
+  "ms": 737
+ },
+ "tuǐ": {
+  "pinyin": "tuǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tui3.a97d36c4.mp3",
+  "ms": 751
+ },
+ "tuǒ": {
+  "pinyin": "tuǒ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tuo3.f605f849.mp3",
+  "ms": 746
+ },
+ "tà": {
+  "pinyin": "tà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ta4.c0ca4c11.mp3",
+  "ms": 693
+ },
+ "tài": {
+  "pinyin": "tài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tai4.146bcfa6.mp3",
+  "ms": 717
+ },
+ "tàn": {
+  "pinyin": "tàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tan4.d46b61f4.mp3",
+  "ms": 703
+ },
+ "tàng": {
+  "pinyin": "tàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tang4.5e71d634.mp3",
+  "ms": 688
+ },
+ "tào": {
+  "pinyin": "tào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tao4.59152c8d.mp3",
+  "ms": 692
+ },
+ "tá": {
+  "pinyin": "tá",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ta2.d5de8ccc.mp3",
+  "ms": 612
+ },
+ "tái": {
+  "pinyin": "tái",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tai2.03650db8.mp3",
+  "ms": 674
+ },
+ "tán": {
+  "pinyin": "tán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tan2.ceb21a75.mp3",
+  "ms": 636
+ },
+ "táng": {
+  "pinyin": "táng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tang2.828d4222.mp3",
+  "ms": 656
+ },
+ "táo": {
+  "pinyin": "táo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tao2.c73b1bf8.mp3",
+  "ms": 621
+ },
+ "tè": {
+  "pinyin": "tè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "te4.6cb46616.mp3",
+  "ms": 702
+ },
+ "téng": {
+  "pinyin": "téng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "teng2.237ba500.mp3",
+  "ms": 680
+ },
+ "tì": {
+  "pinyin": "tì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ti4.6d183fd8.mp3",
+  "ms": 755
+ },
+ "tìng": {
+  "pinyin": "tìng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ting4.e5442d61.mp3",
+  "ms": 756
+ },
+ "tí": {
+  "pinyin": "tí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ti2.12a28d40.mp3",
+  "ms": 713
+ },
+ "tíng": {
+  "pinyin": "tíng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ting2.fa0c1dd8.mp3",
+  "ms": 728
+ },
+ "tòng": {
+  "pinyin": "tòng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tong4.9fa683ab.mp3",
+  "ms": 712
+ },
+ "tòu": {
+  "pinyin": "tòu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tou4.2f07b893.mp3",
+  "ms": 720
+ },
+ "tóng": {
+  "pinyin": "tóng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tong2.107bdb82.mp3",
+  "ms": 699
+ },
+ "tóu": {
+  "pinyin": "tóu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tou2.4ad26d62.mp3",
+  "ms": 650
+ },
+ "tù": {
+  "pinyin": "tù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tu4.48a1ccd2.mp3",
+  "ms": 692
+ },
+ "tùn": {
+  "pinyin": "tùn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tun4.dc1334e2.mp3",
+  "ms": 722
+ },
+ "tú": {
+  "pinyin": "tú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tu2.f9426341.mp3",
+  "ms": 756
+ },
+ "tún": {
+  "pinyin": "tún",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tun2.306eb5d7.mp3",
+  "ms": 703
+ },
+ "tā": {
+  "pinyin": "tā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ta1.8a8156e7.mp3",
+  "ms": 612
+ },
+ "tāi": {
+  "pinyin": "tāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tai1.72f0385b.mp3",
+  "ms": 673
+ },
+ "tān": {
+  "pinyin": "tān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tan1.5b238731.mp3",
+  "ms": 635
+ },
+ "tāng": {
+  "pinyin": "tāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tang1.ad71b263.mp3",
+  "ms": 621
+ },
+ "tāo": {
+  "pinyin": "tāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tao1.3e7f9e29.mp3",
+  "ms": 688
+ },
+ "tēng": {
+  "pinyin": "tēng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "teng1.5de45d13.mp3",
+  "ms": 670
+ },
+ "tī": {
+  "pinyin": "tī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ti1.3af9257c.mp3",
+  "ms": 707
+ },
+ "tīng": {
+  "pinyin": "tīng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ting1.c2971f5a.mp3",
+  "ms": 699
+ },
+ "tōng": {
+  "pinyin": "tōng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tong1.e63a1fda.mp3",
+  "ms": 674
+ },
+ "tōu": {
+  "pinyin": "tōu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tou1.340588a3.mp3",
+  "ms": 697
+ },
+ "tū": {
+  "pinyin": "tū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tu1.44ecb1b1.mp3",
+  "ms": 717
+ },
+ "tūn": {
+  "pinyin": "tūn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tun1.96983532.mp3",
+  "ms": 644
+ },
+ "tǎ": {
+  "pinyin": "tǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ta3.99ea43e5.mp3",
+  "ms": 651
+ },
+ "tǎn": {
+  "pinyin": "tǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tan3.cb59b8c0.mp3",
+  "ms": 680
+ },
+ "tǎng": {
+  "pinyin": "tǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tang3.3c035217.mp3",
+  "ms": 680
+ },
+ "tǎo": {
+  "pinyin": "tǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tao3.6081c8fd.mp3",
+  "ms": 650
+ },
+ "tǐ": {
+  "pinyin": "tǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ti3.220439bb.mp3",
+  "ms": 742
+ },
+ "tǐng": {
+  "pinyin": "tǐng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ting3.de3d348e.mp3",
   "ms": 743
+ },
+ "tǒng": {
+  "pinyin": "tǒng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tong3.52822b6a.mp3",
+  "ms": 704
+ },
+ "tǒu": {
+  "pinyin": "tǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tou3.d5bb3476.mp3",
+  "ms": 674
+ },
+ "tǔ": {
+  "pinyin": "tǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tu3.37a0b8c7.mp3",
+  "ms": 708
+ },
+ "tǔn": {
+  "pinyin": "tǔn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "tun3.d3c5c725.mp3",
+  "ms": 728
+ },
+ "uǎn": {
+  "pinyin": "uǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "uan3.bc675305.mp3",
+  "ms": 800
+ },
+ "wei": {
+  "pinyin": "wei",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wei5.7300d484.mp3",
+  "ms": 645
+ },
+ "wà": {
+  "pinyin": "wà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wa4.ebc70719.mp3",
+  "ms": 692
+ },
+ "wài": {
+  "pinyin": "wài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wai4.13f292c0.mp3",
+  "ms": 668
+ },
+ "wàn": {
+  "pinyin": "wàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wan4.370315f8.mp3",
+  "ms": 683
+ },
+ "wàng": {
+  "pinyin": "wàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wang4.32f4004f.mp3",
+  "ms": 630
+ },
+ "wá": {
+  "pinyin": "wá",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wa2.e29b49c5.mp3",
+  "ms": 659
+ },
+ "wán": {
+  "pinyin": "wán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wan2.202bfad5.mp3",
+  "ms": 626
+ },
+ "wáng": {
+  "pinyin": "wáng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wang2.9ce53ec4.mp3",
+  "ms": 578
+ },
+ "wèi": {
+  "pinyin": "wèi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wei4.24eebc58.mp3",
+  "ms": 668
+ },
+ "wèn": {
+  "pinyin": "wèn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wen4.c741e1b9.mp3",
+  "ms": 626
+ },
+ "wèng": {
+  "pinyin": "wèng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "weng4.d2783fd3.mp3",
+  "ms": 670
+ },
+ "wéi": {
+  "pinyin": "wéi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wei2.2187a45a.mp3",
+  "ms": 616
+ },
+ "wén": {
+  "pinyin": "wén",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wen2.b4c2646d.mp3",
+  "ms": 637
+ },
+ "wò": {
+  "pinyin": "wò",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wo4.7bb0b240.mp3",
+  "ms": 645
+ },
+ "wòng": {
+  "pinyin": "wòng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wong4.3b6ed38c.mp3",
+  "ms": 728
+ },
+ "wù": {
+  "pinyin": "wù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wu4.c748fa81.mp3",
+  "ms": 670
+ },
+ "wú": {
+  "pinyin": "wú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wu2.b87bcf45.mp3",
+  "ms": 603
+ },
+ "wā": {
+  "pinyin": "wā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wa1.68e4bd2e.mp3",
+  "ms": 736
+ },
+ "wāi": {
+  "pinyin": "wāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wai1.1f68d8e5.mp3",
+  "ms": 726
+ },
+ "wān": {
+  "pinyin": "wān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wan1.d26a0069.mp3",
+  "ms": 664
+ },
+ "wāng": {
+  "pinyin": "wāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wang1.9265ae4e.mp3",
+  "ms": 611
+ },
+ "wēi": {
+  "pinyin": "wēi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wei1.9b520689.mp3",
+  "ms": 620
+ },
+ "wēn": {
+  "pinyin": "wēn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wen1.12034e08.mp3",
+  "ms": 593
+ },
+ "wēng": {
+  "pinyin": "wēng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "weng1.bda3b013.mp3",
+  "ms": 627
+ },
+ "wěi": {
+  "pinyin": "wěi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wei3.37b36a5a.mp3",
+  "ms": 650
+ },
+ "wěn": {
+  "pinyin": "wěn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wen3.ae7e1d79.mp3",
+  "ms": 647
+ },
+ "wěng": {
+  "pinyin": "wěng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "weng3.a2944528.mp3",
+  "ms": 642
+ },
+ "wō": {
+  "pinyin": "wō",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wo1.2cb0306c.mp3",
+  "ms": 616
+ },
+ "wū": {
+  "pinyin": "wū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wu1.f186e9ec.mp3",
+  "ms": 636
+ },
+ "wǎ": {
+  "pinyin": "wǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wa3.556fc69f.mp3",
+  "ms": 655
+ },
+ "wǎn": {
+  "pinyin": "wǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wan3.b3ebeedb.mp3",
+  "ms": 651
+ },
+ "wǎng": {
+  "pinyin": "wǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wang3.76643753.mp3",
+  "ms": 617
+ },
+ "wǒ": {
+  "pinyin": "wǒ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wo3.32ab07c9.mp3",
+  "ms": 597
+ },
+ "wǔ": {
+  "pinyin": "wǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "wu3.539706a9.mp3",
+  "ms": 671
+ },
+ "xiao": {
+  "pinyin": "xiao",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xiao5.31e20b38.mp3",
+  "ms": 971
+ },
+ "xing": {
+  "pinyin": "xing",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xing5.33b6ccb5.mp3",
+  "ms": 919
+ },
+ "xià": {
+  "pinyin": "xià",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xia4.70893940.mp3",
+  "ms": 769
+ },
+ "xiàn": {
+  "pinyin": "xiàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xian4.7124c892.mp3",
+  "ms": 808
+ },
+ "xiàng": {
+  "pinyin": "xiàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xiang4.471aabae.mp3",
+  "ms": 788
+ },
+ "xiào": {
+  "pinyin": "xiào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xiao4.acd0f239.mp3",
+  "ms": 772
+ },
+ "xiá": {
+  "pinyin": "xiá",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xia2.3ec50893.mp3",
+  "ms": 760
+ },
+ "xián": {
+  "pinyin": "xián",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xian2.f19c2c82.mp3",
+  "ms": 803
+ },
+ "xiáng": {
+  "pinyin": "xiáng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xiang2.85a271d9.mp3",
+  "ms": 736
+ },
+ "xiáo": {
+  "pinyin": "xiáo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xiao2.169e73c0.mp3",
+  "ms": 784
+ },
+ "xiè": {
+  "pinyin": "xiè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xie4.31b4276a.mp3",
+  "ms": 789
+ },
+ "xié": {
+  "pinyin": "xié",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xie2.5d386ce5.mp3",
+  "ms": 746
+ },
+ "xiòng": {
+  "pinyin": "xiòng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xiong4.fcb6554d.mp3",
+  "ms": 793
+ },
+ "xióng": {
+  "pinyin": "xióng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xiong2.4535f5d4.mp3",
+  "ms": 843
+ },
+ "xiù": {
+  "pinyin": "xiù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xiu4.48d16f7d.mp3",
+  "ms": 796
+ },
+ "xiú": {
+  "pinyin": "xiú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xiu2.91de5b96.mp3",
+  "ms": 842
+ },
+ "xiā": {
+  "pinyin": "xiā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xia1.cdd98a2a.mp3",
+  "ms": 755
+ },
+ "xiān": {
+  "pinyin": "xiān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xian1.4f516b52.mp3",
+  "ms": 798
+ },
+ "xiāng": {
+  "pinyin": "xiāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xiang1.323524f0.mp3",
+  "ms": 760
+ },
+ "xiāo": {
+  "pinyin": "xiāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xiao1.7d762725.mp3",
+  "ms": 803
+ },
+ "xiē": {
+  "pinyin": "xiē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xie1.a0c266d7.mp3",
+  "ms": 774
+ },
+ "xiě": {
+  "pinyin": "xiě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xie3.f531dfc1.mp3",
+  "ms": 804
+ },
+ "xiōng": {
+  "pinyin": "xiōng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xiong1.05367a4e.mp3",
+  "ms": 818
+ },
+ "xiū": {
+  "pinyin": "xiū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xiu1.3c79a556.mp3",
+  "ms": 808
+ },
+ "xiǎ": {
+  "pinyin": "xiǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xia3.236d7fdf.mp3",
+  "ms": 765
+ },
+ "xiǎn": {
+  "pinyin": "xiǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xian3.be699b91.mp3",
+  "ms": 833
+ },
+ "xiǎng": {
+  "pinyin": "xiǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xiang3.8967e431.mp3",
+  "ms": 799
+ },
+ "xiǎo": {
+  "pinyin": "xiǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xiao3.97f42877.mp3",
+  "ms": 721
+ },
+ "xiǒng": {
+  "pinyin": "xiǒng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xiong3.777dba3d.mp3",
+  "ms": 843
+ },
+ "xiǔ": {
+  "pinyin": "xiǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xiu3.4ee6f026.mp3",
+  "ms": 818
+ },
+ "xuàn": {
+  "pinyin": "xuàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xuan4.902d18fc.mp3",
+  "ms": 856
+ },
+ "xuán": {
+  "pinyin": "xuán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xuan2.d13799a2.mp3",
+  "ms": 842
+ },
+ "xuè": {
+  "pinyin": "xuè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xue4.44ae1b3d.mp3",
+  "ms": 822
+ },
+ "xué": {
+  "pinyin": "xué",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xue2.6292fc96.mp3",
+  "ms": 785
+ },
+ "xuān": {
+  "pinyin": "xuān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xuan1.add85afe.mp3",
+  "ms": 822
+ },
+ "xuē": {
+  "pinyin": "xuē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xue1.1824a765.mp3",
+  "ms": 774
+ },
+ "xuě": {
+  "pinyin": "xuě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xue3.88f77b80.mp3",
+  "ms": 867
+ },
+ "xuǎn": {
+  "pinyin": "xuǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xuan3.d2902348.mp3",
+  "ms": 882
+ },
+ "xì": {
+  "pinyin": "xì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xi4.912caea8.mp3",
+  "ms": 827
+ },
+ "xìn": {
+  "pinyin": "xìn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xin4.b7f5da6e.mp3",
+  "ms": 819
+ },
+ "xìng": {
+  "pinyin": "xìng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xing4.603538dd.mp3",
+  "ms": 838
+ },
+ "xí": {
+  "pinyin": "xí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xi2.fb32aec2.mp3",
+  "ms": 804
+ },
+ "xín": {
+  "pinyin": "xín",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xin2.dfe0e850.mp3",
+  "ms": 819
+ },
+ "xíng": {
+  "pinyin": "xíng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xing2.aa6cb484.mp3",
+  "ms": 819
+ },
+ "xù": {
+  "pinyin": "xù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xu4.09f68331.mp3",
+  "ms": 827
+ },
+ "xùn": {
+  "pinyin": "xùn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xun4.0363b34d.mp3",
+  "ms": 838
+ },
+ "xú": {
+  "pinyin": "xú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xu2.50248104.mp3",
+  "ms": 838
+ },
+ "xún": {
+  "pinyin": "xún",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xun2.57d62929.mp3",
+  "ms": 858
+ },
+ "xī": {
+  "pinyin": "xī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xi1.010c5dda.mp3",
+  "ms": 784
+ },
+ "xīn": {
+  "pinyin": "xīn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xin1.073ad753.mp3",
+  "ms": 790
+ },
+ "xīng": {
+  "pinyin": "xīng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xing1.438f8308.mp3",
+  "ms": 838
+ },
+ "xū": {
+  "pinyin": "xū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xu1.fab7ba28.mp3",
+  "ms": 828
+ },
+ "xūn": {
+  "pinyin": "xūn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xun1.ebf9216d.mp3",
+  "ms": 794
+ },
+ "xǐ": {
+  "pinyin": "xǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xi3.78717aed.mp3",
+  "ms": 848
+ },
+ "xǐn": {
+  "pinyin": "xǐn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xin3.80e7c715.mp3",
+  "ms": 839
+ },
+ "xǐng": {
+  "pinyin": "xǐng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xing3.da4663ed.mp3",
+  "ms": 849
+ },
+ "xǔ": {
+  "pinyin": "xǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "xu3.20585608.mp3",
+  "ms": 833
+ },
+ "yuàn": {
+  "pinyin": "yuàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yuan4.9e842c09.mp3",
+  "ms": 688
+ },
+ "yuán": {
+  "pinyin": "yuán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yuan2.ae9e8909.mp3",
+  "ms": 641
+ },
+ "yuè": {
+  "pinyin": "yuè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yue4.e632dfbf.mp3",
+  "ms": 678
+ },
+ "yué": {
+  "pinyin": "yué",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yue2.21667823.mp3",
+  "ms": 626
+ },
+ "yuān": {
+  "pinyin": "yuān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yuan1.623717cd.mp3",
+  "ms": 654
+ },
+ "yuē": {
+  "pinyin": "yuē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yue1.2874c289.mp3",
+  "ms": 673
+ },
+ "yuǎn": {
+  "pinyin": "yuǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yuan3.bad6822f.mp3",
+  "ms": 728
+ },
+ "yà": {
+  "pinyin": "yà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ya4.d9402442.mp3",
+  "ms": 687
+ },
+ "yàn": {
+  "pinyin": "yàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yan4.ac67cf36.mp3",
+  "ms": 698
+ },
+ "yàng": {
+  "pinyin": "yàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yang4.5ea63559.mp3",
+  "ms": 654
+ },
+ "yào": {
+  "pinyin": "yào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yao4.de951b8f.mp3",
+  "ms": 633
+ },
+ "yá": {
+  "pinyin": "yá",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ya2.78cbba56.mp3",
+  "ms": 654
+ },
+ "yán": {
+  "pinyin": "yán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yan2.455a0429.mp3",
+  "ms": 708
+ },
+ "yáng": {
+  "pinyin": "yáng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yang2.d7c8b7dd.mp3",
+  "ms": 660
+ },
+ "yáo": {
+  "pinyin": "yáo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yao2.aa5f21ca.mp3",
+  "ms": 664
+ },
+ "yè": {
+  "pinyin": "yè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ye4.dc9eb59c.mp3",
+  "ms": 659
+ },
+ "yé": {
+  "pinyin": "yé",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ye2.b2dcabfa.mp3",
+  "ms": 587
+ },
+ "yì": {
+  "pinyin": "yì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yi4.5e170566.mp3",
+  "ms": 650
+ },
+ "yìn": {
+  "pinyin": "yìn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yin4.ad90bfec.mp3",
+  "ms": 665
+ },
+ "yìng": {
+  "pinyin": "yìng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ying4.0fca91bf.mp3",
+  "ms": 656
+ },
+ "yí": {
+  "pinyin": "yí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yi2.0ddcc14e.mp3",
+  "ms": 593
+ },
+ "yín": {
+  "pinyin": "yín",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yin2.47f7a222.mp3",
+  "ms": 699
+ },
+ "yíng": {
+  "pinyin": "yíng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ying2.f7b82ad6.mp3",
+  "ms": 690
+ },
+ "yòng": {
+  "pinyin": "yòng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yong4.73dae2f8.mp3",
+  "ms": 678
+ },
+ "yòu": {
+  "pinyin": "yòu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "you4.5ba42db5.mp3",
+  "ms": 666
+ },
+ "yóng": {
+  "pinyin": "yóng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yong2.aa318086.mp3",
+  "ms": 641
+ },
+ "yóu": {
+  "pinyin": "yóu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "you2.58a1e7a5.mp3",
+  "ms": 646
+ },
+ "yù": {
+  "pinyin": "yù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yu4.a6cac85e.mp3",
+  "ms": 631
+ },
+ "yùn": {
+  "pinyin": "yùn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yun4.dabffa00.mp3",
+  "ms": 670
+ },
+ "yú": {
+  "pinyin": "yú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yu2.9f2fa21c.mp3",
+  "ms": 569
+ },
+ "yún": {
+  "pinyin": "yún",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yun2.5e28057d.mp3",
+  "ms": 632
+ },
+ "yā": {
+  "pinyin": "yā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ya1.f4b6a435.mp3",
+  "ms": 692
+ },
+ "yān": {
+  "pinyin": "yān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yan1.bcbb1e4d.mp3",
+  "ms": 678
+ },
+ "yāng": {
+  "pinyin": "yāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yang1.1dfe525a.mp3",
+  "ms": 620
+ },
+ "yāo": {
+  "pinyin": "yāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yao1.3dbd5b9c.mp3",
+  "ms": 663
+ },
+ "yē": {
+  "pinyin": "yē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ye1.d268cc7e.mp3",
+  "ms": 654
+ },
+ "yě": {
+  "pinyin": "yě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ye3.4c074508.mp3",
+  "ms": 607
+ },
+ "yī": {
+  "pinyin": "yī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yi1.f5e5d96e.mp3",
+  "ms": 626
+ },
+ "yīn": {
+  "pinyin": "yīn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yin1.d812974d.mp3",
+  "ms": 641
+ },
+ "yīng": {
+  "pinyin": "yīng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ying1.79cfb4f7.mp3",
+  "ms": 637
+ },
+ "yōng": {
+  "pinyin": "yōng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yong1.d30cc031.mp3",
+  "ms": 645
+ },
+ "yōu": {
+  "pinyin": "yōu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "you1.f669e5fa.mp3",
+  "ms": 677
+ },
+ "yū": {
+  "pinyin": "yū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yu1.14ae98bb.mp3",
+  "ms": 607
+ },
+ "yūn": {
+  "pinyin": "yūn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yun1.5e84aa5f.mp3",
+  "ms": 665
+ },
+ "yǎ": {
+  "pinyin": "yǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ya3.bcc0e637.mp3",
+  "ms": 645
+ },
+ "yǎn": {
+  "pinyin": "yǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yan3.c1387f9f.mp3",
+  "ms": 733
+ },
+ "yǎng": {
+  "pinyin": "yǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yang3.f214577c.mp3",
+  "ms": 670
+ },
+ "yǎo": {
+  "pinyin": "yǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yao3.6df6c8f1.mp3",
+  "ms": 645
+ },
+ "yǐ": {
+  "pinyin": "yǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yi3.05e0d47f.mp3",
+  "ms": 613
+ },
+ "yǐn": {
+  "pinyin": "yǐn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yin3.31df1a6e.mp3",
+  "ms": 748
+ },
+ "yǐng": {
+  "pinyin": "yǐng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ying3.badc93f6.mp3",
+  "ms": 705
+ },
+ "yǒng": {
+  "pinyin": "yǒng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yong3.6a097d04.mp3",
+  "ms": 661
+ },
+ "yǒu": {
+  "pinyin": "yǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "you3.63482fb6.mp3",
+  "ms": 630
+ },
+ "yǔ": {
+  "pinyin": "yǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yu3.07d7e881.mp3",
+  "ms": 613
+ },
+ "yǔn": {
+  "pinyin": "yǔn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "yun3.98ae23f5.mp3",
+  "ms": 724
+ },
+ "zhuài": {
+  "pinyin": "zhuài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhuai4.a3a8d3ad.mp3",
+  "ms": 697
+ },
+ "zhuàn": {
+  "pinyin": "zhuàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhuan4.eb1047a6.mp3",
+  "ms": 678
+ },
+ "zhuàng": {
+  "pinyin": "zhuàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhuang4.1c14e3b9.mp3",
+  "ms": 644
+ },
+ "zhuáng": {
+  "pinyin": "zhuáng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhuang2.0ca399e2.mp3",
+  "ms": 650
+ },
+ "zhuì": {
+  "pinyin": "zhuì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhui4.9fd8cc0f.mp3",
+  "ms": 634
+ },
+ "zhuó": {
+  "pinyin": "zhuó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhuo2.1a948bad.mp3",
+  "ms": 717
+ },
+ "zhuā": {
+  "pinyin": "zhuā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhua1.eba4a7a2.mp3",
+  "ms": 635
+ },
+ "zhuān": {
+  "pinyin": "zhuān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhuan1.27160524.mp3",
+  "ms": 673
+ },
+ "zhuāng": {
+  "pinyin": "zhuāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhuang1.538e8fbb.mp3",
+  "ms": 611
+ },
+ "zhuī": {
+  "pinyin": "zhuī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhui1.b6489a28.mp3",
+  "ms": 644
+ },
+ "zhuō": {
+  "pinyin": "zhuō",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhuo1.f3be1ae2.mp3",
+  "ms": 702
+ },
+ "zhuǎ": {
+  "pinyin": "zhuǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhua3.8557f249.mp3",
+  "ms": 693
+ },
+ "zhuǎn": {
+  "pinyin": "zhuǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhuan3.bb19701e.mp3",
+  "ms": 713
+ },
+ "zhuǎng": {
+  "pinyin": "zhuǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhuang3.74c1cd9f.mp3",
+  "ms": 631
+ },
+ "zhuǐ": {
+  "pinyin": "zhuǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhui3.35c431b3.mp3",
+  "ms": 659
+ },
+ "zhuǒ": {
+  "pinyin": "zhuǒ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhuo3.9175f6db.mp3",
+  "ms": 683
+ },
+ "zhà": {
+  "pinyin": "zhà",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zha4.16b18891.mp3",
+  "ms": 644
+ },
+ "zhài": {
+  "pinyin": "zhài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhai4.ca478728.mp3",
+  "ms": 673
+ },
+ "zhàn": {
+  "pinyin": "zhàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhan4.dca29ec1.mp3",
+  "ms": 688
+ },
+ "zhàng": {
+  "pinyin": "zhàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhang4.afabf675.mp3",
+  "ms": 630
+ },
+ "zhào": {
+  "pinyin": "zhào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhao4.8697cea1.mp3",
+  "ms": 605
+ },
+ "zhá": {
+  "pinyin": "zhá",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zha2.e6e11a04.mp3",
+  "ms": 659
+ },
+ "zhái": {
+  "pinyin": "zhái",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhai2.3a167706.mp3",
+  "ms": 697
+ },
+ "zhán": {
+  "pinyin": "zhán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhan2.17ffb3e0.mp3",
+  "ms": 693
+ },
+ "zháo": {
+  "pinyin": "zháo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhao2.df234544.mp3",
+  "ms": 640
+ },
+ "zhè": {
+  "pinyin": "zhè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhe4.d2978947.mp3",
+  "ms": 678
+ },
+ "zhèn": {
+  "pinyin": "zhèn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhen4.9ed3b521.mp3",
+  "ms": 698
+ },
+ "zhèng": {
+  "pinyin": "zhèng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zheng4.4967ee26.mp3",
+  "ms": 664
+ },
+ "zhé": {
+  "pinyin": "zhé",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhe2.e2c42ce5.mp3",
+  "ms": 698
+ },
+ "zhì": {
+  "pinyin": "zhì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhi4.995407c3.mp3",
+  "ms": 668
+ },
+ "zhí": {
+  "pinyin": "zhí",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhi2.37f339d6.mp3",
+  "ms": 660
+ },
+ "zhòng": {
+  "pinyin": "zhòng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhong4.95d7d779.mp3",
+  "ms": 635
+ },
+ "zhòu": {
+  "pinyin": "zhòu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhou4.f43780f0.mp3",
+  "ms": 638
+ },
+ "zhóu": {
+  "pinyin": "zhóu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhou2.71e9a575.mp3",
+  "ms": 679
+ },
+ "zhù": {
+  "pinyin": "zhù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhu4.42348a6b.mp3",
+  "ms": 654
+ },
+ "zhùn": {
+  "pinyin": "zhùn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhun4.437707e1.mp3",
+  "ms": 693
+ },
+ "zhú": {
+  "pinyin": "zhú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhu2.593e9a3f.mp3",
+  "ms": 669
+ },
+ "zhā": {
+  "pinyin": "zhā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zha1.bc5ccd54.mp3",
+  "ms": 640
+ },
+ "zhāi": {
+  "pinyin": "zhāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhai1.6b5abdb9.mp3",
+  "ms": 668
+ },
+ "zhān": {
+  "pinyin": "zhān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhan1.5a1f5565.mp3",
+  "ms": 596
+ },
+ "zhāng": {
+  "pinyin": "zhāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhang1.b78d5bdc.mp3",
+  "ms": 577
+ },
+ "zhāo": {
+  "pinyin": "zhāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhao1.1314367b.mp3",
+  "ms": 640
+ },
+ "zhē": {
+  "pinyin": "zhē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhe1.3bded604.mp3",
+  "ms": 698
+ },
+ "zhēn": {
+  "pinyin": "zhēn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhen1.1d4f5dd1.mp3",
+  "ms": 626
+ },
+ "zhēng": {
+  "pinyin": "zhēng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zheng1.8676fbed.mp3",
+  "ms": 602
+ },
+ "zhě": {
+  "pinyin": "zhě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhe3.e52460bd.mp3",
+  "ms": 659
+ },
+ "zhěn": {
+  "pinyin": "zhěn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhen3.93287807.mp3",
+  "ms": 704
+ },
+ "zhěng": {
+  "pinyin": "zhěng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zheng3.6f356532.mp3",
+  "ms": 670
+ },
+ "zhī": {
+  "pinyin": "zhī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhi1.4ca54c77.mp3",
+  "ms": 659
+ },
+ "zhōng": {
+  "pinyin": "zhōng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhong1.fea78ea5.mp3",
+  "ms": 645
+ },
+ "zhōu": {
+  "pinyin": "zhōu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhou1.177b97cf.mp3",
+  "ms": 649
+ },
+ "zhū": {
+  "pinyin": "zhū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhu1.2cda637e.mp3",
+  "ms": 669
+ },
+ "zhūn": {
+  "pinyin": "zhūn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhun1.1c2c44ac.mp3",
+  "ms": 640
+ },
+ "zhǎ": {
+  "pinyin": "zhǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zha3.fc70d429.mp3",
+  "ms": 626
+ },
+ "zhǎi": {
+  "pinyin": "zhǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhai3.e705e882.mp3",
+  "ms": 688
+ },
+ "zhǎn": {
+  "pinyin": "zhǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhan3.fcbb2eb4.mp3",
+  "ms": 670
+ },
+ "zhǎng": {
+  "pinyin": "zhǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhang3.64df3c2b.mp3",
+  "ms": 636
+ },
+ "zhǎo": {
+  "pinyin": "zhǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhao3.f0e19236.mp3",
+  "ms": 611
+ },
+ "zhǐ": {
+  "pinyin": "zhǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhi3.e8deab82.mp3",
+  "ms": 660
+ },
+ "zhǒng": {
+  "pinyin": "zhǒng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhong3.dcd3dd02.mp3",
+  "ms": 665
+ },
+ "zhǒu": {
+  "pinyin": "zhǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhou3.0805b8db.mp3",
+  "ms": 640
+ },
+ "zhǔ": {
+  "pinyin": "zhǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhu3.9ef53db9.mp3",
+  "ms": 688
+ },
+ "zhǔn": {
+  "pinyin": "zhǔn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zhun3.e6b598cf.mp3",
+  "ms": 728
+ },
+ "zuo": {
+  "pinyin": "zuo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zuo5.43d3704e.mp3",
+  "ms": 712
+ },
+ "zuàn": {
+  "pinyin": "zuàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zuan4.9a8d22a5.mp3",
+  "ms": 702
+ },
+ "zuì": {
+  "pinyin": "zuì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zui4.eae9a060.mp3",
+  "ms": 673
+ },
+ "zuò": {
+  "pinyin": "zuò",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zuo4.2711a20f.mp3",
+  "ms": 702
+ },
+ "zuó": {
+  "pinyin": "zuó",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zuo2.3e18d579.mp3",
+  "ms": 737
+ },
+ "zuān": {
+  "pinyin": "zuān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zuan1.a48644dc.mp3",
+  "ms": 673
+ },
+ "zuī": {
+  "pinyin": "zuī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zui1.20d9243e.mp3",
+  "ms": 673
+ },
+ "zuō": {
+  "pinyin": "zuō",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zuo1.c4c86f87.mp3",
+  "ms": 707
+ },
+ "zuǎn": {
+  "pinyin": "zuǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zuan3.a38b1855.mp3",
+  "ms": 709
+ },
+ "zuǐ": {
+  "pinyin": "zuǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zui3.70de080e.mp3",
+  "ms": 704
+ },
+ "zuǒ": {
+  "pinyin": "zuǒ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zuo3.67246be9.mp3",
+  "ms": 708
+ },
+ "zài": {
+  "pinyin": "zài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zai4.b949ef66.mp3",
+  "ms": 630
+ },
+ "zàn": {
+  "pinyin": "zàn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zan4.6dd5b3e5.mp3",
+  "ms": 650
+ },
+ "zàng": {
+  "pinyin": "zàng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zang4.31b70a08.mp3",
+  "ms": 616
+ },
+ "zào": {
+  "pinyin": "zào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zao4.50eb67dd.mp3",
+  "ms": 643
+ },
+ "zá": {
+  "pinyin": "zá",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "za2.77ea0f9c.mp3",
+  "ms": 670
+ },
+ "zán": {
+  "pinyin": "zán",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zan2.a6417a40.mp3",
+  "ms": 631
+ },
+ "záng": {
+  "pinyin": "záng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zang2.ae25e46c.mp3",
+  "ms": 626
+ },
+ "záo": {
+  "pinyin": "záo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zao2.1a4311a5.mp3",
+  "ms": 631
+ },
+ "zè": {
+  "pinyin": "zè",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ze4.2756bbe9.mp3",
+  "ms": 654
+ },
+ "zèn": {
+  "pinyin": "zèn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zen4.f48f2668.mp3",
+  "ms": 670
+ },
+ "zèng": {
+  "pinyin": "zèng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zeng4.2bbafeea.mp3",
+  "ms": 684
+ },
+ "zé": {
+  "pinyin": "zé",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ze2.b7790659.mp3",
+  "ms": 690
+ },
+ "zéi": {
+  "pinyin": "zéi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zei2.4d78c35c.mp3",
+  "ms": 650
+ },
+ "zì": {
+  "pinyin": "zì",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zi4.a2b43f6c.mp3",
+  "ms": 660
+ },
+ "zòng": {
+  "pinyin": "zòng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zong4.deff82c9.mp3",
+  "ms": 645
+ },
+ "zòu": {
+  "pinyin": "zòu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zou4.58d3c5fd.mp3",
+  "ms": 619
+ },
+ "zù": {
+  "pinyin": "zù",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zu4.1bb40a46.mp3",
+  "ms": 678
+ },
+ "zùn": {
+  "pinyin": "zùn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zun4.6db4e5ae.mp3",
+  "ms": 684
+ },
+ "zú": {
+  "pinyin": "zú",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zu2.a82dd8c8.mp3",
+  "ms": 747
+ },
+ "zā": {
+  "pinyin": "zā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "za1.311f006a.mp3",
+  "ms": 650
+ },
+ "zāi": {
+  "pinyin": "zāi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zai1.1014bc3d.mp3",
+  "ms": 678
+ },
+ "zān": {
+  "pinyin": "zān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zan1.c8fa5ad4.mp3",
+  "ms": 640
+ },
+ "zāng": {
+  "pinyin": "zāng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zang1.b7699262.mp3",
+  "ms": 621
+ },
+ "zāo": {
+  "pinyin": "zāo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zao1.050537c8.mp3",
+  "ms": 669
+ },
+ "zēn": {
+  "pinyin": "zēn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zen1.66a391a3.mp3",
+  "ms": 611
+ },
+ "zēng": {
+  "pinyin": "zēng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zeng1.104c89a1.mp3",
+  "ms": 636
+ },
+ "zěn": {
+  "pinyin": "zěn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zen3.a9694b86.mp3",
+  "ms": 700
+ },
+ "zī": {
+  "pinyin": "zī",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zi1.cf5d0a01.mp3",
+  "ms": 689
+ },
+ "zōng": {
+  "pinyin": "zōng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zong1.7e871dfa.mp3",
+  "ms": 611
+ },
+ "zōu": {
+  "pinyin": "zōu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zou1.f75d9dd6.mp3",
+  "ms": 645
+ },
+ "zū": {
+  "pinyin": "zū",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zu1.c7327316.mp3",
+  "ms": 708
+ },
+ "zūn": {
+  "pinyin": "zūn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zun1.5ea8d930.mp3",
+  "ms": 650
+ },
+ "zǎ": {
+  "pinyin": "zǎ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "za3.a9169e4f.mp3",
+  "ms": 646
+ },
+ "zǎi": {
+  "pinyin": "zǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zai3.3ea70886.mp3",
+  "ms": 655
+ },
+ "zǎn": {
+  "pinyin": "zǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zan3.77d95e4c.mp3",
+  "ms": 656
+ },
+ "zǎng": {
+  "pinyin": "zǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zang3.abe46cd4.mp3",
+  "ms": 646
+ },
+ "zǎo": {
+  "pinyin": "zǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zao3.1225f3ca.mp3",
+  "ms": 602
+ },
+ "zǐ": {
+  "pinyin": "zǐ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zi3.86275aa6.mp3",
+  "ms": 743
+ },
+ "zǒng": {
+  "pinyin": "zǒng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zong3.9fd89944.mp3",
+  "ms": 690
+ },
+ "zǒu": {
+  "pinyin": "zǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zou3.ee755d0e.mp3",
+  "ms": 622
+ },
+ "zǔ": {
+  "pinyin": "zǔ",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zu3.2a52b858.mp3",
+  "ms": 733
+ },
+ "zǔn": {
+  "pinyin": "zǔn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "zun3.6498f05d.mp3",
+  "ms": 748
+ },
+ "ài": {
+  "pinyin": "ài",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ai4.99f260bb.mp3",
+  "ms": 722
+ },
+ "àn": {
+  "pinyin": "àn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "an4.7bbbcc28.mp3",
+  "ms": 689
+ },
+ "àng": {
+  "pinyin": "àng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ang4.587555e9.mp3",
+  "ms": 679
+ },
+ "ào": {
+  "pinyin": "ào",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ao4.b2067574.mp3",
+  "ms": 659
+ },
+ "ái": {
+  "pinyin": "ái",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ai2.ee09e564.mp3",
+  "ms": 716
+ },
+ "án": {
+  "pinyin": "án",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "an2.e79a6e9b.mp3",
+  "ms": 669
+ },
+ "áng": {
+  "pinyin": "áng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ang2.b803a2f8.mp3",
+  "ms": 616
+ },
+ "áo": {
+  "pinyin": "áo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ao2.828613c5.mp3",
+  "ms": 631
+ },
+ "è": {
+  "pinyin": "è",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "e4.1453fe38.mp3",
+  "ms": 694
+ },
+ "èn": {
+  "pinyin": "èn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "en4.3fb3052c.mp3",
+  "ms": 613
+ },
+ "èr": {
+  "pinyin": "èr",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "er4.e8ec0321.mp3",
+  "ms": 677
+ },
+ "é": {
+  "pinyin": "é",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "e2.4098206d.mp3",
+  "ms": 637
+ },
+ "ér": {
+  "pinyin": "ér",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "er2.cb7ee794.mp3",
+  "ms": 601
+ },
+ "òu": {
+  "pinyin": "òu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ou4.8c7ed148.mp3",
+  "ms": 630
+ },
+ "óu": {
+  "pinyin": "óu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ou2.fabf58a1.mp3",
+  "ms": 564
+ },
+ "ā": {
+  "pinyin": "ā",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "a1.6fb367af.mp3",
+  "ms": 727
+ },
+ "āi": {
+  "pinyin": "āi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ai1.3d7692de.mp3",
+  "ms": 717
+ },
+ "ān": {
+  "pinyin": "ān",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "an1.c448d7e1.mp3",
+  "ms": 644
+ },
+ "āng": {
+  "pinyin": "āng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ang1.c87e3c18.mp3",
+  "ms": 674
+ },
+ "āo": {
+  "pinyin": "āo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ao1.e567539a.mp3",
+  "ms": 668
+ },
+ "ē": {
+  "pinyin": "ē",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "e1.93127625.mp3",
+  "ms": 632
+ },
+ "ēn": {
+  "pinyin": "ēn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "en1.acd0d9e9.mp3",
+  "ms": 570
+ },
+ "ēng": {
+  "pinyin": "ēng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "eng1.cc628ceb.mp3",
+  "ms": 599
+ },
+ "ě": {
+  "pinyin": "ě",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "e3.2a3723a8.mp3",
+  "ms": 665
+ },
+ "ěn": {
+  "pinyin": "ěn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "en3.938dca5b.mp3",
+  "ms": 623
+ },
+ "ěr": {
+  "pinyin": "ěr",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "er3.0ee4cf68.mp3",
+  "ms": 606
+ },
+ "ň": {
+  "pinyin": "ň",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "n3.acd0d9e9.mp3",
+  "ms": 570
+ },
+ "ňg": {
+  "pinyin": "ňg",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ng3.0088312f.mp3",
+  "ms": 1048
+ },
+ "ōu": {
+  "pinyin": "ōu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ou1.c8643313.mp3",
+  "ms": 582
+ },
+ "ǎi": {
+  "pinyin": "ǎi",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ai3.e4d505a6.mp3",
+  "ms": 717
+ },
+ "ǎn": {
+  "pinyin": "ǎn",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "an3.51a78710.mp3",
+  "ms": 689
+ },
+ "ǎng": {
+  "pinyin": "ǎng",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ang3.e61882aa.mp3",
+  "ms": 631
+ },
+ "ǎo": {
+  "pinyin": "ǎo",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ao3.29a60fa9.mp3",
+  "ms": 606
+ },
+ "ǒu": {
+  "pinyin": "ǒu",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ou3.f97eb58f.mp3",
+  "ms": 569
+ },
+ "ǹg": {
+  "pinyin": "ǹg",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-50%",
+  "file": "ng4.694c9c79.mp3",
+  "ms": 1048
  }
 }
