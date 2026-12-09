@@ -2,9 +2,12 @@
 # -*- coding: utf-8 -*-
 """make-pinyin-audio.py — 给字卡里的拼音生成读音音频（点击即听）。
 
-做法：取「拼音 + 代表字」→ Edge 神经语音合成 → 去首尾静音 → 峰值归一到 0.92
-→ 24kHz 单声道 mp3 → 写入 web/public/audio/<拼音代号>.mp3，并登记到 index.json（拼音 → 文件）。
-网页端只认 index.json，没有登记的拼音保持纯文本，不影响原有页面。
+做法：取「拼音 + 代表字」→ Edge 神经语音合成（默认放慢 -25%）→ 去首尾静音（留 45ms 尾音）
+→ 峰值归一到 0.92 → 24kHz 单声道 mp3 → 写入 web/public/audio/<拼音代号>.mp3，
+并登记到 index.json（拼音 → 文件）。网页端只认 index.json，没有登记的拼音保持纯文本。
+
+单字合成若按默认语速，一条只有 0.2–0.3 秒，听着短促；`--rate` 放慢到 -25%～-40%
+（单字约 0.5 秒）才像词典里的读音。
 
 注意：代表字取的是「卡头字 / 字族表该行首字」。单音字没问题；多音字（如 長、行）
 合成时会按引擎默认读音读，可能与卡上拼音不合——这类卡铺开前要人工听一遍，
@@ -16,10 +19,11 @@
 
 用法：
     .runtime\\python\\python.exe tools\\make-pinyin-audio.py --card 山
-    .runtime\\python\\python.exe tools\\make-pinyin-audio.py --card 山 --voice zh-CN-YunyangNeural
+    .runtime\\python\\python.exe tools\\make-pinyin-audio.py --card 山 --voice zh-CN-YunyangNeural --rate -40%
     .runtime\\python\\python.exe tools\\make-pinyin-audio.py --card 士 --force --peak 0
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -114,7 +118,7 @@ def collect_from_card(card_json):
     return out
 
 
-def decode_trim(path, threshold_ratio=0.05, pad_ms=25, target_peak=0.92):
+def decode_trim(path, threshold_ratio=0.03, pad_ms=45, target_peak=0.92):
     """解码成 24k 单声道，按能量裁掉首尾静音，返回 int16 列表。"""
     # 用字节解码：miniaudio 的 decode_file 走 C 的 ANSI fopen，本目录名是中文，
     # 传绝对路径会打不开；decode(bytes) 不受文件名编码影响。
@@ -155,19 +159,18 @@ def decode_trim(path, threshold_ratio=0.05, pad_ms=25, target_peak=0.92):
     return clip
 
 
-def encode_mp3(samples, out_path):
+def encode_mp3(samples):
     enc = lameenc.Encoder()
     enc.set_bit_rate(BITRATE)
     enc.set_in_sample_rate(SAMPLE_RATE)
     enc.set_channels(1)
     enc.set_quality(2)
     import array
-    data = enc.encode(array.array('h', samples).tobytes()) + enc.flush()
-    Path(out_path).write_bytes(data)
+    return enc.encode(array.array('h', samples).tobytes()) + enc.flush()
 
 
-async def synth(text, voice, out_path):
-    communicate = edge_tts.Communicate(text, voice)
+async def synth(text, voice, out_path, rate):
+    communicate = edge_tts.Communicate(text, voice, rate=rate)
     await communicate.save(str(out_path))
 
 
@@ -186,6 +189,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--card', required=True, help='字卡名（web/public/cards/<名>.json）')
     ap.add_argument('--voice', default=DEFAULT_VOICE, help='Edge 语音名，默认 ' + DEFAULT_VOICE)
+    ap.add_argument('--rate', default='-25%', help='语速（Edge 写法，如 -25%%、+0%%）；单字默认放慢，免得短促')
     ap.add_argument('--force', action='store_true', help='已存在的音频也重新生成')
     ap.add_argument('--peak', type=float, default=0.92, help='峰值归一目标（0–1），0 表示不归一')
     args = ap.parse_args()
@@ -208,21 +212,29 @@ def main():
     ok, skipped, failed = [], [], []
     for py, src in pairs:
         key = pinyin_key(py)
-        fname = key + '.mp3'
-        target = AUDIO_DIR / fname
-        if target.exists() and not args.force:
-            manifest.setdefault(py, fname)
-            skipped.append((py, src, fname))
+        # 文件名带内容短哈希：换发音人/换语速重生成时 URL 跟着变，
+        # 浏览器和 CDN 上缓存着的旧音频自然失效，不会「改了听不到」。
+        old = manifest.get(py)
+        if old and (AUDIO_DIR / old).exists() and not args.force:
+            skipped.append((py, src, old))
             continue
         raw = TMP_DIR / (key + '.raw.mp3')
         try:
-            asyncio.run(synth(src, args.voice, raw))
+            asyncio.run(synth(src, args.voice, raw, args.rate))
             clip = decode_trim(raw, target_peak=args.peak)
-            encode_mp3(clip, target)
+            data = encode_mp3(clip)
+            fname = '%s.%s.mp3' % (key, hashlib.sha1(data).hexdigest()[:8])
+            (AUDIO_DIR / fname).write_bytes(data)
             manifest[py] = fname
-            sources[py] = {'char': src, 'voice': args.voice, 'file': fname,
+            sources[py] = {'char': src, 'voice': args.voice, 'rate': args.rate, 'file': fname,
                            'ms': int(len(clip) * 1000 / SAMPLE_RATE)}
             ok.append((py, src, fname, len(clip) * 1000 // SAMPLE_RATE))
+            # 清掉这个音节以前生成的文件（固定名 key.mp3 或旧哈希名）
+            for stale in AUDIO_DIR.glob(key + '*.mp3'):
+                if stale.name == fname:
+                    continue
+                if re.fullmatch(re.escape(key) + r'(\.[0-9a-f]{8})?\.mp3', stale.name):
+                    stale.unlink()
         except Exception as e:  # 单条失败不影响整批
             failed.append((py, src, repr(e)))
         finally:
