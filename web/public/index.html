@@ -46,6 +46,10 @@ main{overflow:auto;padding:20px 26px}
 .chead{display:flex;align-items:flex-end;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
 .chead .ch{font-size:26px;line-height:1}.smalt{font-size:.55em;color:#7a6a55;letter-spacing:0;font-weight:400}
 .chead .py{color:var(--mut);font-size:15px;letter-spacing:.06em}
+.pya{color:inherit;text-decoration:none;border-bottom:1px dashed #c9b79a;cursor:pointer;white-space:nowrap}
+.pya:hover,.pya.playing{color:var(--acc);border-bottom-color:var(--acc)}
+.pya .spk{font-style:normal;font-size:.8em;margin-left:.12em;opacity:.45;font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif}
+.pya:hover .spk,.pya.playing .spk{opacity:.95}
 .chead .bu{margin-left:auto;color:var(--mut);font-size:13px}
 .sec{margin:14px 0 18px}
 .sec h3{margin:0 0 6px;font-size:15px;color:var(--acc);letter-spacing:.06em;font-weight:600}
@@ -117,6 +121,7 @@ main{overflow:auto;padding:20px 26px}
   .abouttip{display:none}
 }
 </style>
+<script src="/audio/player.js" defer></script>
 </head>
 <body>
 <script>
@@ -233,6 +238,11 @@ function paint(q, rows, total){
 }
 function PX(s){const A=(s&&s.paras)||[];if(!A.length)return '';return A.map(x=>'<p>'+esc(x)+'</p>').join('');}
 function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+// 拼音读音音频：audio/index.json 是唯一清单（拼音 → mp3），没登记的拼音保持纯文本
+let PYAUDIO=null,PYAUDIO_P=null;
+function loadPyAudio(){ if(!PYAUDIO_P){ PYAUDIO_P=fetch('audio/index.json?v='+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})); } return PYAUDIO_P; }
+function pyOne(py){ const s=String(py==null?'':py).trim(); if(!s||!PYAUDIO) return ''; const f=PYAUDIO[s]; if(!f) return ''; return '<a class="pya" href="/audio/'+encodeURIComponent(f)+'" data-py="'+esc(s)+'" title="点击听读音：'+esc(s)+'" aria-label="播放读音 '+esc(s)+'">'+esc(s)+'<i class="spk">🔊</i></a>'; }
+function pyH(py){ const s=String(py==null?'':py).trim(); if(!s) return ''; return s.split(/(\s*[\/、,，]\s*)/).map((p,i)=>i%2?esc(p):(pyOne(p)||esc(p))).join(''); }
 const gt=(t,dir)=>esc(t).replace(/\{\{([^}]+)\}\}/g,(m,f)=>`<img class="gin" src="glyphs/${dir}/${f}">`);
 function esc2(s){return esc(String(s==null?'':s)).replace(/[\u{20000}-\u{3FFFF}]/gu,c=>'@@IMG@@'+c.codePointAt(0).toString(16)+'@@').replace(/@@IMG@@([0-9a-f]+)@@/g,(m,h)=>'<img class="cch" data-t="&#x'+h+';" src="glyphs/chars/'+h+'.png" onerror="this.replaceWith(document.createTextNode(this.dataset.t))">');}
 function sm(s){return esc2(s).replace(/（[^）]{1,12}）/g,m=>'<span class="smalt">'+m+'</span>');}
@@ -262,6 +272,7 @@ const secRank=k=>{if(/^cankao/.test(k))k='cankao';const i=SEC_ORDER.indexOf(k);r
 async function cardBody(ch,d,opt){
   if(d&&d.sections)d.sections.forEach(s=>{if(s.paras&&s.paras.length&&!(s.groups&&s.groups.length))s.text=s.paras.join('\n');});
   const vhtml=await variantsFor(ch);
+  if(!PYAUDIO) PYAUDIO=await loadPyAudio();
   try{await GLYPH_P;}catch(e){}
   const gxc=c=>{const m=GLYPH[c]||{};const base=(m.files||[]).map(f=>{const s=String(f);return s.includes('/')?s:c+'/'+s;});const ex=(m.extra||[]).map(e=>{const pre=String(e.char)+'/';const fl=((e.files&&e.files.length)?e.files:((GLYPH[e.char]||{}).files||[])).map(f=>{const s=String(f);return s.startsWith(pre)?s:pre+s;});return {char:String(e.char),label:String(e.label||('字形（'+e.char+'）')),files:fl};}).filter(x=>x.files.length);return {base:base,ex:ex};};
   const g=gxc(ch);
@@ -278,6 +289,8 @@ const g0=g.base||[], gx=g.ex||[]; let gn=0;const gfig=f=>`<figure><img loading="
         else if(String(head[0])==='部目'){ const m=/^(.+?)部$/.exec(String(r[0]||'').trim()); if(m) cell=jl(m[1],cell); }
       } else if(j===1&&isJuan){
         cell=String(r[1]||'').split('、').map(seg=>{const s2=seg.trim();const m=/^(\d+)\.(.+?)部$/.exec(s2);if(!m)return esc2(seg);const t=buTarget(m[1],m[2]);return t?cgo(t,esc2(s2)):esc2(s2);}).join('、');
+      } else if(j===1&&String(head[1]||'').indexOf('读音')>=0){
+        const _pyh=pyH(r[1]); if(_pyh) cell=_pyh;
       }
       return '<td class="'+(j===0?'zc':'')+'">'+cell+'</td>';
     }).join('')+'</tr>').join('');
@@ -311,7 +324,7 @@ const ss=(d.level===0)?null:(d.sections||[]).find(s=>s.label==='所属卷'); con
 
   // 卷卡：卷头作「卷一　雞」，章链接改到正文后作「所属章」
   const _isJ=isJuanCard(ch); const _jp=String(d.cname||'').split(/\s+/).filter(Boolean); const _jhead=_isJ&&_jp.length>1?(esc(_jp[0])+'&nbsp;&nbsp;'+esc(_jp.slice(1).join(' '))):''; const _jzhang=_isJ&&d.chapterCard?('<div class="sec"><h3>所属章</h3><p class="lks"><a href="javascript:void(0)" onclick="goCard(\''+d.chapterCard+'\')">第'+esc(d.chapter||'')+'章&nbsp;&nbsp;'+esc(d.chapterName||'')+'</a></p></div>'):'';
-  return `${vhtml}<div class="card"><div class="chead"><div class="ch">${_jhead?_jhead:(d.chapterCard?('<a href="javascript:void(0)" class="chp" onclick="goCard(\''+d.chapterCard+'\')">第'+(d.chapter||'')+'章 '+esc(d.chapterName||'')+'</a>'):sm(d.head||d.cname||ch))}${(!_isJ&&d.bus&&d.bus[0]&&(d.bus[0].name||'').indexOf('卷')===0)?(' · '+sm(d.head||d.cname||ch)):''}${(d.simp&&!d.cname&&!(d.head||'').includes('（'))?`（${esc(d.simp)}）`:''}</div><div class="py">${esc(d.pinyin||'')}</div><div class="bu">${lvlTag}${d.chapterCard?'':('第'+String(b.num||'?')+'部 '+esc(b.name||''))}</div></div>${strip}${secs}${(opt&&opt.noPhoto)?'':photoBlock}${rootLink}${d.noRoot?'':parentBlock}${ss?'<div class="sec"><h3>所属卷</h3>'+(LKR(ss)||(ss.text?'<p>'+esc(ss.text)+'</p>':''))+'</div>':''}${_jzhang}</div>`;
+  return `${vhtml}<div class="card"><div class="chead"><div class="ch">${_jhead?_jhead:(d.chapterCard?('<a href="javascript:void(0)" class="chp" onclick="goCard(\''+d.chapterCard+'\')">第'+(d.chapter||'')+'章 '+esc(d.chapterName||'')+'</a>'):sm(d.head||d.cname||ch))}${(!_isJ&&d.bus&&d.bus[0]&&(d.bus[0].name||'').indexOf('卷')===0)?(' · '+sm(d.head||d.cname||ch)):''}${(d.simp&&!d.cname&&!(d.head||'').includes('（'))?`（${esc(d.simp)}）`:''}</div><div class="py">${pyH(d.pinyin)||esc(d.pinyin||'')}</div><div class="bu">${lvlTag}${d.chapterCard?'':('第'+String(b.num||'?')+'部 '+esc(b.name||''))}</div></div>${strip}${secs}${(opt&&opt.noPhoto)?'':photoBlock}${rootLink}${d.noRoot?'':parentBlock}${ss?'<div class="sec"><h3>所属卷</h3>'+(LKR(ss)||(ss.text?'<p>'+esc(ss.text)+'</p>':''))+'</div>':''}${_jzhang}</div>`;
 }
 async function open(ch){
   showList(false);

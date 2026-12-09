@@ -31,6 +31,45 @@ function ext(s){
   }
   return out;
 }
+
+// ---- 拼音读音音频（2026-12-09）----
+// web/public/audio/index.json 是唯一清单（拼音 → mp3 文件），没登记的拼音保持纯文本。
+// 音频由 tools/make-pinyin-audio.py 逐卡生成，站点只做静态分发。
+let PY_AUDIO = { at: 0, mtime: -1, map: {} };
+function pyAudioMap() {
+  if (Date.now() - PY_AUDIO.at < 10_000) return PY_AUDIO.map; // 逐行调用，10 秒内不重复 stat
+  const fp = join(WEB, 'public', 'audio', 'index.json');
+  try {
+    const st = statSync(fp);
+    if (st.mtimeMs !== PY_AUDIO.mtime) {
+      PY_AUDIO = { at: Date.now(), mtime: st.mtimeMs, map: JSON.parse(readFileSync(fp, 'utf8')) || {} };
+    } else {
+      PY_AUDIO.at = Date.now();
+    }
+  } catch {
+    PY_AUDIO = { at: Date.now(), mtime: -1, map: {} };
+  }
+  return PY_AUDIO.map;
+}
+// 单个拼音 → 可点的读音链接；清单里没有就返回 null
+function pyOne(py) {
+  const k = String(py == null ? '' : py).trim();
+  if (!k) return null;
+  const f = pyAudioMap()[k];
+  if (!f) return null;
+  const href = '/audio/' + encodeURIComponent(f);
+  return '<a class="pya" href="' + href + '" data-py="' + escH(k) + '" title="点击听读音：' + escH(k) + '" aria-label="播放读音 ' + escH(k) + '">' + escH(k) + '<i class="spk">🔊</i></a>';
+}
+// 多读拼音（「què/hù」「suǒ / shǔ」）按分隔符拆开，逐个查音频
+function pyHtml(py) {
+  const s = String(py == null ? '' : py).trim();
+  if (!s) return '';
+  return s.split(/(\s*[\/、,，]\s*)/).map((part, i) => {
+    if (i % 2) return escH(part);
+    const a = pyOne(part);
+    return a || escH(part);
+  }).join('');
+}
 // 章卡「音系表」的卷/部目跳转：部号 → 部头卡
 // （先取与部目同名的卡，其次该部唯一的一级字根，再退到括注里含该部名者）
 let buHeadCache = { at: 0, byNo: null };
@@ -157,6 +196,8 @@ function renderCard(ch, req){
   h+='<meta name="description" content="'+escH(_seo.desc)+'"><link rel="canonical" href="'+escH(_seo.canonical)+'">';
   h+='<meta property="og:type" content="article"><meta property="og:site_name" content="系统汉字"><meta property="og:title" content="'+escH(_seo.title)+'"><meta property="og:description" content="'+escH(_seo.desc)+'"><meta property="og:url" content="'+escH(_seo.canonical)+'">';
   h+='<script type="application/ld+json">'+_seo.jsonld+'</script>';
+  h+='<script src="/audio/player.js" defer></script>';
+  h+='<style>.pya{color:inherit;text-decoration:none;border-bottom:1px dashed #c9b79a;cursor:pointer;white-space:nowrap}.pya:hover,.pya.playing{color:#8c2f1e;border-bottom-color:#8c2f1e}.pya .spk{font-style:normal;font-size:.8em;margin-left:.12em;opacity:.45;font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif}.pya:hover .spk,.pya.playing .spk{opacity:.95}</style>';
   h+='<style>.bc{font-size:13px;color:#8a8a8a;margin:0 0 10px;line-height:1.9}.bc a{color:#8a5a2b;text-decoration:none;border-bottom:1px dashed #d8b48a}.bc a:hover{border-bottom-style:solid}</style>';
 
   h+='<style>.jl{color:inherit;text-decoration:none;border-bottom:1px dashed #c9b79a}.al{color:#8a5a2b;text-decoration:none;border-bottom:1px dashed #d8b48a}body{font:16px/1.85 "Microsoft YaHei",sans-serif;max-width:1000px;margin:22px auto;padding:0 18px;color:#222}h2{font-size:40px;margin:0 0 4px}h3{color:#a33;margin:24px 0 6px;font-size:19px}h4.sub{color:#8a5a2b;margin:14px 0 2px;font-size:16px}table{border-collapse:collapse;width:100%;margin:6px 0 12px}td,th{border:1px solid #dcdcdc;padding:7px 9px;vertical-align:top;font-size:15px}th{background:#f3ece0;text-align:left}.cch{height:1.05em;vertical-align:-0.12em}'+
@@ -166,7 +207,7 @@ function renderCard(ch, req){
   const _isJuan=/^卷[一二三四五六七八九十百千零〇0-9]/.test(String(d.char||''));
   let _h2=_hl;
   if (_isJuan && d.cname){ const _p=String(d.cname).split(/\s+/).filter(Boolean); if(_p.length>1) _h2=escH(_p[0])+'&nbsp;&nbsp;'+escH(_p.slice(1).join(' ')); }
-  h+=breadcrumbOf(ch, d)+'<a class="back" href="/">← 返回首页</a><h2>'+_h2+' <small>'+escH(d.pinyin||'')+'</small></h2>';
+  h+=breadcrumbOf(ch, d)+'<a class="back" href="/">← 返回首页</a><h2>'+_h2+' <small>'+pyHtml(d.pinyin)+'</small></h2>';
   let _b0=Array.isArray(d.bus)?d.bus[0]:(d.bus||null);
   try { if(!_b0||!_b0.num){ let pr=d.parent, hop=0; while(pr&&hop<3){ const pf=join(CARDDIR,pr+'.json'); if(existsSync(pf)){ const pd=JSON.parse(readFileSync(pf,'utf8')); const pb=Array.isArray(pd.bus)?pd.bus[0]:pd.bus; if(pb&&pb.num){ _b0=pb; break; } pr=pd.parent; } else break; hop++; } } } catch(e){}
   try { const b0=_b0; const _fam=(d.sections||[]).some(x=>x&&x.key==='zizu'&&(x.groups||[]).length); const lv=d.grade||(d.level===1?'一级字根':d.level===2?'二级字根':(d.level===3&&_fam)?'三级字根':d.level===3?'谐声字':(d.level===4&&_fam)?'四级字根':d.level===4?'谐声字':''); let pill=lv; const _rc=(Array.isArray(d.rootChain)&&d.rootChain.length>1)?(' · '+d.rootChain.join(' → ')):''; if(_rc) pill+=_rc; if(b0&&b0.num>0) pill+=' · 第'+b0.num+'部「'+String(b0.name||'').replace(/部$/,'')+'部」'; else if(b0&&b0.name) pill+=' · 「'+b0.name+'部」'; if(pill) h+='<p class="pill">'+pill+'</p>'; } catch(e){}
@@ -252,6 +293,9 @@ function renderCard(ch, req){
                 const t=buLinkTarget(m[1], m[2]);
                 return t ? '<a href="/card/'+encodeURIComponent(t)+'">'+ext(s2)+'</a>' : ext(s2);
               }).join('、');
+            } else if (i===1 && /读音/.test(String(head[1]||''))){
+              // 字族表的「读音」列：有音频的拼音变成可点链接
+              cell = pyHtml(x) || cell;
             } else if (i===0 && String(head[0])==='部目'){
               const m=/^(.+?)部$/.exec(String(x||'').trim());
               if (m) cell=cardAnchor(m[1], cell);
@@ -1638,6 +1682,7 @@ const MIME = new Map([
   ['.jpeg', 'image/jpeg'],
   ['.webp', 'image/webp'],
   ['.gif', 'image/gif'],
+  ['.mp3', 'audio/mpeg'],
   ['.ico', 'image/x-icon'],
   ['.xml', 'application/xml; charset=utf-8'],
   ['.txt', 'text/plain; charset=utf-8'],
