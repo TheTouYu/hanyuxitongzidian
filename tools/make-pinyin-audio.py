@@ -2,12 +2,12 @@
 # -*- coding: utf-8 -*-
 """make-pinyin-audio.py — 给字卡里的拼音生成读音音频（点击即听）。
 
-做法：取「拼音 + 代表字」→ Edge 神经语音合成（默认放慢 -25%）→ 去首尾静音（留 45ms 尾音）
-→ 峰值归一到 0.92 → 24kHz 单声道 mp3 → 写入 web/public/audio/<拼音代号>.mp3，
+做法：取「拼音 + 代表字」→ Edge 神经语音合成（默认女声 Xiaoxiao、放慢 -50%）→ 去首尾静音（留 45ms 尾音）
+→ 峰值归一到 0.92 → 24kHz 单声道 mp3 → 写入 web/public/audio/<拼音代号>.<哈希>.mp3，
 并登记到 index.json（拼音 → 文件）。网页端只认 index.json，没有登记的拼音保持纯文本。
 
-单字合成若按默认语速，一条只有 0.2–0.3 秒，听着短促；`--rate` 放慢到 -25%～-40%
-（单字约 0.5 秒）才像词典里的读音。
+单字合成若按默认语速，一条只有 0.2–0.3 秒，听着短促；2026-12-09 主人定 **女声 + -50%**
+（单字约 0.6–0.7 秒）。文件名带内容哈希，换声音/语速重生成即换 URL，旧缓存不挡新版。
 
 注意：代表字取的是「卡头字 / 字族表该行首字」。单音字没问题；多音字（如 長、行）
 合成时会按引擎默认读音读，可能与卡上拼音不合——这类卡铺开前要人工听一遍，
@@ -18,9 +18,9 @@
     （本机沙箱里 .runtime 不可写，先装在 .tmp-tts 也能跑；装法见本文件末尾注释）
 
 用法：
-    .runtime\\python\\python.exe tools\\make-pinyin-audio.py --card 山
-    .runtime\\python\\python.exe tools\\make-pinyin-audio.py --card 山 --voice zh-CN-YunyangNeural --rate -40%
-    .runtime\\python\\python.exe tools\\make-pinyin-audio.py --card 士 --force --peak 0
+    .runtime\\python\\python.exe tools\\make-pinyin-audio.py --card 山            # 默认女声 -50%
+    .runtime\\python\\python.exe tools\\make-pinyin-audio.py --card 山 --force    # 重生成
+    .runtime\\python\\python.exe tools\\make-pinyin-audio.py --card 山 --voice zh-CN-YunyangNeural --rate=-40%
 """
 import argparse
 import hashlib
@@ -47,6 +47,8 @@ import lameenc  # noqa: E402
 import miniaudio  # noqa: E402
 
 DEFAULT_VOICE = 'zh-CN-XiaoxiaoNeural'
+# 单字默认语速太快（0.2–0.3 秒），听感短促；主人 2026-12-09 定 -50% 女声。
+DEFAULT_RATE = '-50%'
 SAMPLE_RATE = 24000
 BITRATE = 48
 
@@ -189,7 +191,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--card', required=True, help='字卡名（web/public/cards/<名>.json）')
     ap.add_argument('--voice', default=DEFAULT_VOICE, help='Edge 语音名，默认 ' + DEFAULT_VOICE)
-    ap.add_argument('--rate', default='-25%', help='语速（Edge 写法，如 -25%%、+0%%）；单字默认放慢，免得短促')
+    ap.add_argument('--rate', default=DEFAULT_RATE, help='语速（Edge 写法，如 -50%%、+0%%），默认 ' + DEFAULT_RATE)
     ap.add_argument('--force', action='store_true', help='已存在的音频也重新生成')
     ap.add_argument('--peak', type=float, default=0.92, help='峰值归一目标（0–1），0 表示不归一')
     args = ap.parse_args()
