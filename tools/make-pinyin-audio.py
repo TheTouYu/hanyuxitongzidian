@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """make-pinyin-audio.py — 给字卡里的拼音生成读音音频（点击即听）。
 
-做法：取「拼音 + 代表字」→ Edge 神经语音合成 → 去首尾静音 → 24kHz 单声道 mp3
-→ 写入 web/public/audio/<拼音代号>.mp3，并登记到 index.json（拼音 → 文件）。
+做法：取「拼音 + 代表字」→ Edge 神经语音合成 → 去首尾静音 → 峰值归一到 0.92
+→ 24kHz 单声道 mp3 → 写入 web/public/audio/<拼音代号>.mp3，并登记到 index.json（拼音 → 文件）。
 网页端只认 index.json，没有登记的拼音保持纯文本，不影响原有页面。
 
 注意：代表字取的是「卡头字 / 字族表该行首字」。单音字没问题；多音字（如 長、行）
@@ -15,9 +15,9 @@
     （本机沙箱里 .runtime 不可写，先装在 .tmp-tts 也能跑；装法见本文件末尾注释）
 
 用法：
-    .runtime\\python\\python.exe tools\\make-pinyin-audio.py --card 士
-    .runtime\\python\\python.exe tools\\make-pinyin-audio.py --card 士 --force
-    .runtime\\python\\python.exe tools\\make-pinyin-audio.py --card 士 --voice zh-CN-YunyangNeural
+    .runtime\\python\\python.exe tools\\make-pinyin-audio.py --card 山
+    .runtime\\python\\python.exe tools\\make-pinyin-audio.py --card 山 --voice zh-CN-YunyangNeural
+    .runtime\\python\\python.exe tools\\make-pinyin-audio.py --card 士 --force --peak 0
 """
 import argparse
 import json
@@ -114,7 +114,7 @@ def collect_from_card(card_json):
     return out
 
 
-def decode_trim(path, threshold_ratio=0.05, pad_ms=25):
+def decode_trim(path, threshold_ratio=0.05, pad_ms=25, target_peak=0.92):
     """解码成 24k 单声道，按能量裁掉首尾静音，返回 int16 列表。"""
     # 用字节解码：miniaudio 的 decode_file 走 C 的 ANSI fopen，本目录名是中文，
     # 传绝对路径会打不开；decode(bytes) 不受文件名编码影响。
@@ -146,6 +146,12 @@ def decode_trim(path, threshold_ratio=0.05, pad_ms=25):
     for i in range(min(fade, len(clip))):
         clip[i] = int(clip[i] * i / fade)
         clip[-1 - i] = int(clip[-1 - i] * i / fade)
+    # 峰值归一：不同字/不同发音人的 TTS 音量差得远（实测 0.25–0.7），
+    # 统一拉到 target_peak 附近，听感才一致、才「响亮」；0 表示不归一。
+    if target_peak > 0:
+        cur = max(1, max(abs(x) for x in clip))
+        gain = (target_peak * 32767) / cur
+        clip = [max(-32768, min(32767, int(x * gain))) for x in clip]
     return clip
 
 
@@ -181,6 +187,7 @@ def main():
     ap.add_argument('--card', required=True, help='字卡名（web/public/cards/<名>.json）')
     ap.add_argument('--voice', default=DEFAULT_VOICE, help='Edge 语音名，默认 ' + DEFAULT_VOICE)
     ap.add_argument('--force', action='store_true', help='已存在的音频也重新生成')
+    ap.add_argument('--peak', type=float, default=0.92, help='峰值归一目标（0–1），0 表示不归一')
     args = ap.parse_args()
 
     card_path = CARD_DIR / (args.card + '.json')
@@ -210,7 +217,7 @@ def main():
         raw = TMP_DIR / (key + '.raw.mp3')
         try:
             asyncio.run(synth(src, args.voice, raw))
-            clip = decode_trim(raw)
+            clip = decode_trim(raw, target_peak=args.peak)
             encode_mp3(clip, target)
             manifest[py] = fname
             sources[py] = {'char': src, 'voice': args.voice, 'file': fname,
