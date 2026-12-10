@@ -1,7 +1,7 @@
 {
  "char": "盹",
  "head": "盹",
- "pinyin": "",
+ "pinyin": "dǔn",
  "aliases": [],
  "level": 3,
  "parent": "屯",
@@ -31,5 +31,9 @@
     }
    ]
   }
- ]
+ ],
+ "bus": {
+  "num": 288,
+  "name": "屯"
+ }
 }

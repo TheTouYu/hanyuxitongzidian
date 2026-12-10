@@ -1,7 +1,7 @@
 {
  "char": "賰",
  "head": "賰",
- "pinyin": "",
+ "pinyin": "chǔn",
  "aliases": [],
  "level": 3,
  "parent": "旾",
@@ -31,5 +31,9 @@
     }
    ]
   }
- ]
+ ],
+ "bus": {
+  "num": 288,
+  "name": "屯"
+ }
 }

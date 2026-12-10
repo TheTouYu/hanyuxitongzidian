@@ -1,7 +1,7 @@
 {
  "char": "𩄄",
  "head": "𩄄（䨖霽）",
- "pinyin": "",
+ "pinyin": "jì",
  "aliases": [
   "䨖霽",
   "䨖",
@@ -36,5 +36,9 @@
    ]
   }
  ],
- "noRoot": true
+ "noRoot": true,
+ "bus": {
+  "num": 288,
+  "name": "屯"
+ }
 }
