@@ -5,6 +5,7 @@ Primary Context: `default`
 
 ## 现在是什么状态
 
+- 2026-12-11（搜索日志）：`/api/search` 现在把查询写入 `web/data/search.log`（JSONL；IP 脱敏为 `1.2.*.*`，带 bot/内部标记，同 IP 同词 1.5 秒去重，5MB 轮转）。配套 `tools/search-report.mjs`：默认排除 bot/内部，给按天查询数、独立词、无结果数、最常搜、搜不到、最近记录；`--all` 看全部，`--days N` / `--top N` 可调。`web/data/` 本就在 .gitignore，日志不入库。
 - 2026-12-11（gōng/gǒng/gòng）：三条改用**主人提供的录音**（工/拱/贡）切分，声母 g 与鼻音 -ng 都正确。此前试过晓晓/云希本字（-ng 弱）、外部声母+韵母拼读（声母被听成 b）、鼻音移植（变两个音），都不行；真人录音解决。`sources.json` 记「主人提供录音」。
 - 2026-12-10（y/w 归韵母）：按主人「y、w 不发音」，yi/wu/yu/ye/yue/yin/ying/yun/yuan 取该站对应韵母四声（i/u/v/ie/ve/in/ing/vn/yuan），35 条换掉；原来缺的 **yi2–yi4** 随之解决（改用 i2–i4）。外部音源现 **90 条**（零声母 32、zhi/chi/shi/ri/zi/ci/si 28、y/w 系 30），其余 1275 条自家合成。
 - 2026-12-10（外部音源定策）：主人定「后续都按这套外部音源」。该站覆盖的再扩 55 条：zhi/chi/shi/ri/zi/ci/si 与 yi/wu/yu/ye/yue/yuan/yin/yun/ying 的四声。该站缺 yi2–yi4，`yí/yǐ/yì` 仍用自家合成。现共 **87 条外部音源**（32 零声母 + 55），其余 1278 条自家合成。以后新读音若该站有，优先用外部。

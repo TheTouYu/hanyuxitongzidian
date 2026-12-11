@@ -5,13 +5,13 @@
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { readFile, stat } from 'node:fs/promises';
-import { existsSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, statSync, appendFileSync } from 'node:fs';
 import { join, extname, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import zlib from 'node:zlib';
 import { Shop, TIERS, TRIAL_LIMIT, DAILY_CAP, readCookie } from './member.mjs';
-import { createGuard } from './guard.mjs';
+import { createGuard, clientIpOf } from './guard.mjs';
 
 const WEB = fileURLToPath(new URL('.', import.meta.url));
 const ROOT = normalize(join(WEB, '..'));
@@ -344,6 +344,56 @@ const guard = createGuard({
   secret: shop.secret,
   log,
 });
+
+// ---------- 搜索日志（仅供主人看需求，IP 已脱敏） ----------
+const SEARCH_LOG = join(WEB, 'data', 'search.log');
+const SEARCH_LOG_MAX = 5 * 1024 * 1024;
+const SEARCH_BOT_RE = /bot|crawl|spider|curl|wget|python|headless|scrapy|semrush|ahrefs|facebookexternalhit|googlebot|bingbot|yandex|baidu|bytespider/i;
+const SEARCH_DEV_IPS = new Set(['36.148.89.14']); // 我们自己的调试出口
+const _searchSeen = new Map();
+
+function maskIp(ip) {
+  const s = String(ip || '');
+  if (!s) return '';
+  if (s.includes(':')) return s.split(':').slice(0, 3).join(':') + '::';
+  const p = s.split('.');
+  return p.length === 4 ? `${p[0]}.${p[1]}.*.*` : s;
+}
+
+function isPrivateIp(ip) {
+  return /^(127\.|10\.|192\.168\.|169\.254\.|::1$|fc|fd|fe80)/i.test(String(ip || ''));
+}
+
+function logSearch(req, q, total) {
+  try {
+    const text = String(q || '').trim().slice(0, 60);
+    if (!text) return;
+    const ip = (clientIpOf(req) || {}).ip || '';
+    const key = ip + '|' + text;
+    const now = Date.now();
+    if (now - (_searchSeen.get(key) || 0) < 1500) return; // 同一 IP 同一词 1.5 秒内只记一次
+    _searchSeen.set(key, now);
+    if (_searchSeen.size > 2000) _searchSeen.clear();
+    const ua = String((req.headers && req.headers['user-agent']) || '').slice(0, 120);
+    const rec = {
+      t: now,
+      q: text,
+      n: total | 0,
+      hit: (total | 0) > 0,
+      ip: maskIp(ip),
+      bot: SEARCH_BOT_RE.test(ua),
+      internal: isPrivateIp(ip) || SEARCH_DEV_IPS.has(ip),
+      ua,
+    };
+    try {
+      if (existsSync(SEARCH_LOG) && statSync(SEARCH_LOG).size > SEARCH_LOG_MAX) {
+        writeFileSync(SEARCH_LOG + '.1', readFileSync(SEARCH_LOG));
+        writeFileSync(SEARCH_LOG, '');
+      }
+    } catch (e) {}
+    appendFileSync(SEARCH_LOG, JSON.stringify(rec) + '\n');
+  } catch (e) {}
+}
 
 const ADMIN_FILE = join(WEB, 'data', 'admin.key');
 let ADMIN_PW = process.env.ADMIN_PASSWORD || '';
@@ -1932,6 +1982,7 @@ const server = createServer(async (req, res) => {
       const q = url.searchParams.get('q') || '';
       const limit = Math.min(200, Math.max(1, Number(url.searchParams.get('limit')) || 200));
       const out = doSearch(q, limit);
+      logSearch(req, q, out.total);
       return sendJson(res, 200, { ok: true, total: out.total, rows: out.rows });
     }
 
