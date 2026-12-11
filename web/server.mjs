@@ -349,7 +349,13 @@ const guard = createGuard({
 const SEARCH_LOG = join(WEB, 'data', 'search.log');
 const SEARCH_LOG_MAX = 5 * 1024 * 1024;
 const SEARCH_BOT_RE = /bot|crawl|spider|curl|wget|python|headless|scrapy|semrush|ahrefs|facebookexternalhit|googlebot|bingbot|yandex|baidu|bytespider/i;
-const SEARCH_DEV_IPS = new Set(['36.148.89.14']); // 我们自己的调试出口
+// 家里宽带的出口 IP 会漂移（同 36.148.*），按前缀排除；要加别的 IP/前缀，写到 web/data/dev-ips.txt（一行一个）
+const SEARCH_DEV_PREFIXES = ['36.148.'];
+let SEARCH_DEV_EXTRA = [];
+try {
+  const f = join(WEB, 'data', 'dev-ips.txt');
+  if (existsSync(f)) SEARCH_DEV_EXTRA = readFileSync(f, 'utf8').split(/\s+/).filter(Boolean);
+} catch (e) {}
 const _searchSeen = new Map();
 
 function maskIp(ip) {
@@ -362,6 +368,11 @@ function maskIp(ip) {
 
 function isPrivateIp(ip) {
   return /^(127\.|10\.|192\.168\.|169\.254\.|::1$|fc|fd|fe80)/i.test(String(ip || ''));
+}
+
+function isDevIp(ip) {
+  const s = String(ip || '');
+  return SEARCH_DEV_PREFIXES.some((p) => s.startsWith(p)) || SEARCH_DEV_EXTRA.some((p) => s === p || s.startsWith(p));
 }
 
 function logSearch(req, q, total) {
@@ -382,7 +393,7 @@ function logSearch(req, q, total) {
       hit: (total | 0) > 0,
       ip: maskIp(ip),
       bot: SEARCH_BOT_RE.test(ua),
-      internal: isPrivateIp(ip) || SEARCH_DEV_IPS.has(ip),
+      internal: isPrivateIp(ip) || isDevIp(ip),
       ua,
     };
     try {
