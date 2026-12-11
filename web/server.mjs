@@ -406,6 +406,46 @@ function logSearch(req, q, total) {
   } catch (e) {}
 }
 
+// 读 search.log（含轮转的 .1），出给后台用的摘要
+function searchReport(days = 7, includeAll = false) {
+  const rows = [];
+  for (const f of [SEARCH_LOG + '.1', SEARCH_LOG]) {
+    try {
+      for (const line of readFileSync(f, 'utf8').split('\n')) {
+        const s = line.trim();
+        if (!s) continue;
+        try { rows.push(JSON.parse(s)); } catch (e) {}
+      }
+    } catch (e) {}
+  }
+  const cutoff = Date.now() - days * 86400000;
+  let list = rows.filter((r) => (r.t || 0) >= cutoff);
+  if (!includeAll) list = list.filter((r) => !r.internal && !r.bot);
+  const byDay = new Map();
+  const words = new Map();
+  const miss = new Map();
+  for (const r of list) {
+    const d = new Date(r.t).toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' });
+    if (!byDay.has(d)) byDay.set(d, { n: 0, words: new Set(), miss: 0 });
+    const o = byDay.get(d);
+    o.n++;
+    const q = String(r.q || '').trim();
+    o.words.add(q.toLowerCase());
+    if (!r.hit) o.miss++;
+    if (!q) continue;
+    words.set(q, (words.get(q) || 0) + 1);
+    if (!r.hit) miss.set(q, (miss.get(q) || 0) + 1);
+  }
+  const top = (m) => [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 20).map(([q, n]) => ({ q, n }));
+  return {
+    total: list.length,
+    words: words.size,
+    days: [...byDay.entries()].sort().map(([day, o]) => ({ day, n: o.n, words: o.words.size, miss: o.miss })),
+    top: top(words),
+    miss: top(miss),
+  };
+}
+
 const ADMIN_FILE = join(WEB, 'data', 'admin.key');
 let ADMIN_PW = process.env.ADMIN_PASSWORD || '';
 if (!ADMIN_PW) {
@@ -2159,6 +2199,11 @@ const server = createServer(async (req, res) => {
         }
       }
       if (sub === 'stats') return sendJson(res, 200, { ok: true, stats: shop.stats() });
+      if (sub === 'search') {
+        const days = Math.min(90, Math.max(1, Number(url.searchParams.get('days')) || 7));
+        const includeAll = url.searchParams.get('all') === '1';
+        return sendJson(res, 200, { ok: true, report: searchReport(days, includeAll) });
+      }
       if (sub === 'codes' && req.method === 'GET') {
         return sendJson(res, 200, { ok: true, codes: shop.listCodes(url.searchParams.get('status') || '') });
       }
