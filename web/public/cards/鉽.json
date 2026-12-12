@@ -1,13 +1,15 @@
 {
  "char": "鉽",
- "head": "鉽",
+ "head": "鉽（釴）",
  "level": 3,
  "parent": "式",
  "bus": {
   "num": 26,
   "name": "弋"
  },
- "aliases": [],
+ "aliases": [
+  "釴"
+ ],
  "sections": [
   {
    "key": "shiyi",

@@ -1,6 +1,6 @@
 {
  "char": "㽸",
- "head": "㽸",
+ "head": "㽸（瘎）",
  "level": 3,
  "sections": [
   {
@@ -38,5 +38,8 @@
   "name": "冘部"
  },
  "parent": "冘",
- "pinyin": "chén"
+ "pinyin": "chén",
+ "aliases": [
+  "瘎"
+ ]
 }

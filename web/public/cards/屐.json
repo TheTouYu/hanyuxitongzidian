@@ -1,13 +1,16 @@
 {
  "char": "屐",
- "head": "屐",
+ "head": "屐（三國）",
  "level": 3,
  "parent": "支",
  "bus": {
   "num": 13,
   "name": "支"
  },
- "aliases": [],
+ "aliases": [
+  "三",
+  "國"
+ ],
  "sections": [
   {
    "key": "shiyi",

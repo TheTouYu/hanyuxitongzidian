@@ -1,6 +1,6 @@
 {
  "char": "鼁",
- "head": "鼁",
+ "head": "鼁（鼀）",
  "pinyin": "qù",
  "level": 3,
  "bus": {
@@ -31,5 +31,8 @@
    ]
   }
  ],
- "noRoot": true
+ "noRoot": true,
+ "aliases": [
+  "鼀"
+ ]
 }

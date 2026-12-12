@@ -1,6 +1,6 @@
 {
  "char": "餡",
- "head": "餡",
+ "head": "餡（䭑薟）",
  "pinyin": "xiàn",
  "bus": {
   "num": 183,
@@ -8,7 +8,10 @@
  },
  "level": 3,
  "parent": "凵",
- "aliases": [],
+ "aliases": [
+  "䭑",
+  "薟"
+ ],
  "sections": [
   {
    "key": "shiyi",
